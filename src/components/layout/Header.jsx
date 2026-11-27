@@ -26,8 +26,8 @@ const pageTitles = {
     description: "Lihat dan kelola jadwal",
   },
   "/schedule-swaps": {
-    title: "Tukar Jadwal",
-    description: "Lihat dan tanggapi request pertukaran jadwal",
+    title: "Tukar & Pindah Jadwal",
+    description: "Lihat dan tanggapi request tukar & pindah jadwal",
   },
   "/shifts": {
     title: "Shift",

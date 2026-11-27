@@ -30,7 +30,7 @@ export const mainNavigation = [
     icon: CalendarDays,
   },
   {
-    label: "Tukar Jadwal",
+    label: "Tukar & Pindah Jadwal",
     href: "/schedule-swaps",
     icon: ArrowLeftRight,
   },

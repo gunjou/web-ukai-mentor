@@ -194,8 +194,8 @@ export default function NotificationButton() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="min-w-0 truncate text-xs font-semibold text-foreground">
-                      {request.mentor_pengaju?.nama || "Mentor"} mengajukan
-                      tukar jadwal
+                      {request.mentor_pengaju?.nama || "Mentor"} mengajukan{" "}
+                      {request.jenis === "PINDAH" ? "pindah" : "tukar"} jadwal
                     </span>
                     <ArrowRight
                       size={14}

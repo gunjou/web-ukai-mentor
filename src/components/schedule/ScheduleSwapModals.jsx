@@ -110,6 +110,8 @@ export function ScheduleGroupSummary({
 export function ScheduleSwapCreateModal({
   open,
   onClose,
+  jenis,
+  onJenisChange,
   groups,
   selectedGroupId,
   onSourceGroupChange,
@@ -125,12 +127,18 @@ export function ScheduleSwapCreateModal({
   submitting,
   onSubmit,
 }) {
+  const isPindah = jenis === "PINDAH";
+
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Ajukan tukar jadwal"
-      description="Pilih grup jadwal milik Anda, lalu tentukan kandidat yang tersedia."
+      title={isPindah ? "Ajukan pindah jadwal" : "Ajukan tukar jadwal"}
+      description={
+        isPindah
+          ? "Pilih grup jadwal milik Anda, lalu pilih mentor yang akan menerima jadwal tersebut."
+          : "Pilih grup jadwal milik Anda, lalu tentukan kandidat yang tersedia."
+      }
       icon={ArrowLeftRight}
       size="xl"
       footer={
@@ -149,6 +157,28 @@ export function ScheduleSwapCreateModal({
       }
     >
       <div className="space-y-4">
+        <div className="flex gap-1" role="tablist" aria-label="Jenis request">
+          {[
+            ["TUKAR", "Tukar jadwal"],
+            ["PINDAH", "Pindahkan jadwal"],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={jenis === value}
+              onClick={() => jenis !== value && onJenisChange(value)}
+              className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                jenis === value
+                  ? "bg-primary-500 text-white"
+                  : "text-foreground-secondary hover:bg-background-tertiary"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div>
           <label
             htmlFor="source-group"
@@ -160,7 +190,11 @@ export function ScheduleSwapCreateModal({
             id="source-group"
             value={selectedGroupId}
             onChange={(event) => onSourceGroupChange(event.target.value)}
-            placeholder="Pilih jadwal yang ingin ditukar"
+            placeholder={
+              isPindah
+                ? "Pilih jadwal yang ingin dipindahkan"
+                : "Pilih jadwal yang ingin ditukar"
+            }
           >
             {groups.map((group) => (
               <option key={group.id_jadwal} value={group.id_jadwal}>
@@ -193,7 +227,9 @@ export function ScheduleSwapCreateModal({
                 onChange={(event) =>
                   onCandidateSearchChange(event.target.value)
                 }
-                placeholder="Cari mentor, kelas, atau kelompok"
+                placeholder={
+                  isPindah ? "Cari mentor" : "Cari mentor, kelas, atau kelompok"
+                }
                 className="h-10 w-full rounded-lg border border-input-border bg-input pl-9 pr-3 text-sm text-foreground outline-none focus:border-primary-500"
               />
             </div>
@@ -204,19 +240,21 @@ export function ScheduleSwapCreateModal({
               </div>
             ) : candidates.length === 0 ? (
               <p className="rounded-lg bg-background-tertiary p-4 text-center text-sm text-foreground-muted">
-                Tidak ada jadwal yang bisa ditukar.
+                {isPindah
+                  ? "Tidak ada mentor yang bisa menerima jadwal ini."
+                  : "Tidak ada jadwal yang bisa ditukar."}
               </p>
             ) : (
               <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
                 {candidates.map((candidate) => {
-                  const candidateId = String(
-                    candidate.id_jadwal_list?.[0] || candidate.id_jadwal
-                  );
+                  const keyOf = (item) =>
+                    isPindah
+                      ? String(item?.id_mentor)
+                      : String(item?.id_jadwal_list?.[0] || item?.id_jadwal);
+                  const candidateId = keyOf(candidate);
                   const selected =
-                    String(
-                      selectedCandidate?.id_jadwal_list?.[0] ||
-                        selectedCandidate?.id_jadwal
-                    ) === candidateId;
+                    Boolean(selectedCandidate) &&
+                    keyOf(selectedCandidate) === candidateId;
 
                   return (
                     <button
@@ -229,12 +267,24 @@ export function ScheduleSwapCreateModal({
                           : "border-border hover:border-primary-500/40 hover:bg-background-secondary"
                       }`}
                     >
-                      <ScheduleGroupSummary
-                        group={candidate}
-                        mentorName={candidate.nama_mentor}
-                        compact
-                        selected={selected}
-                      />
+                      {isPindah ? (
+                        <span
+                          className={`text-sm font-semibold ${
+                            selected
+                              ? "text-primary-700 dark:text-primary-300"
+                              : "text-foreground"
+                          }`}
+                        >
+                          {candidate.nama_mentor}
+                        </span>
+                      ) : (
+                        <ScheduleGroupSummary
+                          group={candidate}
+                          mentorName={candidate.nama_mentor}
+                          compact
+                          selected={selected}
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -258,7 +308,11 @@ export function ScheduleSwapCreateModal({
             value={reason}
             onChange={(event) => onReasonChange(event.target.value)}
             maxLength={500}
-            placeholder="Sampaikan alasan pertukaran jadwal..."
+            placeholder={
+              isPindah
+                ? "Sampaikan alasan pemindahan jadwal..."
+                : "Sampaikan alasan pertukaran jadwal..."
+            }
             resize="none"
           />
           <p className="mt-1 text-right text-[11px] text-foreground-muted">
@@ -283,12 +337,18 @@ export function ScheduleSwapDetailModal({
   responseNote,
   onResponseNoteChange,
 }) {
+  const isPindah = detail?.jenis === "PINDAH";
+
   return (
     <Modal
       open={loading || Boolean(detail)}
       onClose={onClose}
       title={detail ? `Detail request` : "Memuat detail request"}
-      description={"Lihat detail request tukar jadwal"}
+      description={
+        isPindah
+          ? "Lihat detail request pindah jadwal"
+          : "Lihat detail request tukar jadwal"
+      }
       icon={ArrowLeftRight}
       size="xl"
       footer={
@@ -321,7 +381,7 @@ export function ScheduleSwapDetailModal({
                   onClick={() => onRespond("terima")}
                 >
                   <Check size={15} />
-                  Terima & tukar
+                  {isPindah ? "Terima jadwal" : "Terima & tukar"}
                 </Button>
               </>
             )}
@@ -338,7 +398,7 @@ export function ScheduleSwapDetailModal({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm text-foreground-secondary">
               {detail.mentor_pengaju?.nama || "Mentor pengaju"}{" "}
-              <span className="mx-1">↔</span>{" "}
+              <span className="mx-1">{isPindah ? "→" : "↔"}</span>{" "}
               {detail.mentor_tujuan?.nama || "Mentor tujuan"}
             </span>
             <span
@@ -359,12 +419,23 @@ export function ScheduleSwapDetailModal({
             </div>
             <div>
               <h3 className="mb-2 text-xs font-semibold text-foreground">
-                Jadwal tujuan
+                {isPindah ? "Penerima jadwal" : "Jadwal tujuan"}
               </h3>
-              <ScheduleGroupSummary
-                group={detail.grup_tujuan}
-                mentorName={detail.mentor_tujuan?.nama}
-              />
+              {isPindah ? (
+                <div className="rounded-xl border border-border bg-background-secondary p-4 text-sm">
+                  <p className="font-semibold text-foreground">
+                    {detail.mentor_tujuan?.nama || "Mentor tujuan"}
+                  </p>
+                  <p className="mt-1 text-xs text-foreground-muted">
+                    Menerima jadwal tanpa memberi jadwal pengganti.
+                  </p>
+                </div>
+              ) : (
+                <ScheduleGroupSummary
+                  group={detail.grup_tujuan}
+                  mentorName={detail.mentor_tujuan?.nama}
+                />
+              )}
             </div>
           </div>
           {detail.alasan && (

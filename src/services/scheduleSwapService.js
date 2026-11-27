@@ -17,6 +17,10 @@ export async function getScheduleSwapCandidates(params) {
   return api(`/jadwal/tukar/kandidat${buildQuery(params)}`);
 }
 
+export async function getScheduleTransferCandidates(params) {
+  return api(`/jadwal/tukar/kandidat-mentor${buildQuery(params)}`);
+}
+
 export async function createScheduleSwap(payload) {
   return api("/jadwal/tukar", {
     method: "POST",

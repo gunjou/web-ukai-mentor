@@ -18,6 +18,7 @@ import {
   getScheduleSwapCandidates,
   getScheduleSwapDetail,
   getScheduleSwaps,
+  getScheduleTransferCandidates,
   respondToScheduleSwap,
 } from "../services/scheduleSwapService";
 import { getSchedulesGroup } from "../services/scheduleService";
@@ -99,6 +100,7 @@ function normalizeGroups(response) {
 
 function RequestCard({ request, onOpen }) {
   const status = request.status || "PENDING";
+  const isPindah = request.jenis === "PINDAH";
   const statusLabel = STATUS_LABELS[status] || status;
 
   return (
@@ -111,6 +113,9 @@ function RequestCard({ request, onOpen }) {
         <div>
           <p className="font-semibold text-foreground">
             {request.arah === "masuk" ? "Request masuk" : "Request saya"}
+            <span className="ml-2 rounded-full bg-background-tertiary px-2 py-0.5 text-[10px] font-medium text-foreground-muted">
+              {isPindah ? "Pindah" : "Tukar"}
+            </span>
             {/* <span className="ml-2 text-[11px] font-normal text-foreground-muted">
               #{request.id_request}
             </span> */}
@@ -134,10 +139,14 @@ function RequestCard({ request, onOpen }) {
           Asal: {formatScheduleDate(request.grup_asal?.tanggal)} ·{" "}
           {formatTime(request.grup_asal?.waktu_mulai)}
         </span>
-        <span>
-          Tujuan: {formatScheduleDate(request.grup_tujuan?.tanggal)} ·{" "}
-          {formatTime(request.grup_tujuan?.waktu_mulai)}
-        </span>
+        {isPindah ? (
+          <span>Dipindahkan ke: {request.mentor_tujuan?.nama || "Mentor"}</span>
+        ) : (
+          <span>
+            Tujuan: {formatScheduleDate(request.grup_tujuan?.tanggal)} ·{" "}
+            {formatTime(request.grup_tujuan?.waktu_mulai)}
+          </span>
+        )}
       </div>
       {request.alasan && (
         <p className="mt-3 line-clamp-2 text-xs text-foreground-secondary">
@@ -161,6 +170,7 @@ export default function ScheduleSwapPage() {
   const [meta, setMeta] = useState(null);
 
   const [createOpen, setCreateOpen] = useState(false);
+  const [jenis, setJenis] = useState("TUKAR");
   const [selectedGroupId, setSelectedGroupId] = useState("");
   const [candidates, setCandidates] = useState([]);
   const [candidateSearch, setCandidateSearch] = useState("");
@@ -250,7 +260,7 @@ export default function ScheduleSwapPage() {
     });
   }, [candidateSearch, candidates]);
 
-  async function loadCandidates(idJadwal) {
+  async function loadCandidates(idJadwal, targetJenis = jenis) {
     setSelectedGroupId(idJadwal);
     setSelectedCandidate(null);
     setCandidates([]);
@@ -262,21 +272,29 @@ export default function ScheduleSwapPage() {
 
     try {
       setCandidateLoading(true);
-      const response = await getScheduleSwapCandidates({
-        id_jadwal: idJadwal,
-      });
+      const fetchCandidates =
+        targetJenis === "PINDAH"
+          ? getScheduleTransferCandidates
+          : getScheduleSwapCandidates;
+      const response = await fetchCandidates({ id_jadwal: idJadwal });
       const result = getResponseData(response);
       setCandidates(Array.isArray(result?.kandidat) ? result.kandidat : []);
     } catch (error) {
       console.error("Failed to load schedule swap candidates:", error);
-      toast.error(error.message || "Gagal memuat kandidat tukar jadwal.");
+      toast.error(error.message || "Gagal memuat kandidat.");
     } finally {
       setCandidateLoading(false);
     }
   }
 
+  function changeJenis(value) {
+    setJenis(value);
+    loadCandidates(selectedGroupId, value);
+  }
+
   function openCreateModal() {
     setCreateOpen(true);
+    setJenis("TUKAR");
     setSelectedGroupId("");
     setCandidates([]);
     setSelectedCandidate(null);
@@ -292,14 +310,26 @@ export default function ScheduleSwapPage() {
 
     try {
       setSubmitting(true);
+      const target =
+        jenis === "PINDAH"
+          ? { id_mentor_tujuan: Number(selectedCandidate.id_mentor) }
+          : {
+              id_jadwal_tujuan: Number(
+                selectedCandidate.id_jadwal_list?.[0] ||
+                  selectedCandidate.id_jadwal
+              ),
+            };
       await createScheduleSwap({
+        jenis,
         id_jadwal_asal: Number(sourceGroup.id_jadwal),
-        id_jadwal_tujuan: Number(
-          selectedCandidate.id_jadwal_list?.[0] || selectedCandidate.id_jadwal
-        ),
+        ...target,
         alasan: reason.trim(),
       });
-      toast.success("Request tukar jadwal berhasil dikirim.");
+      toast.success(
+        jenis === "PINDAH"
+          ? "Request pindah jadwal berhasil dikirim."
+          : "Request tukar jadwal berhasil dikirim."
+      );
       setCreateOpen(false);
       setRequestType("keluar");
       setStatusFilter("PENDING");
@@ -307,7 +337,7 @@ export default function ScheduleSwapPage() {
       await loadGroups();
     } catch (error) {
       console.error("Failed to create schedule swap request:", error);
-      toast.error(error.message || "Gagal mengirim request tukar jadwal.");
+      toast.error(error.message || "Gagal mengirim request.");
     } finally {
       setSubmitting(false);
     }
@@ -357,12 +387,13 @@ export default function ScheduleSwapPage() {
         action,
         action === "batal" ? undefined : { catatan_respon: responseNote.trim() }
       );
+      const label = detail.jenis === "PINDAH" ? "pindah" : "tukar";
       toast.success(
         action === "terima"
-          ? "Tukar jadwal berhasil."
+          ? `${label === "pindah" ? "Pindah" : "Tukar"} jadwal berhasil.`
           : action === "tolak"
-          ? "Request tukar jadwal ditolak."
-          : "Request tukar jadwal dibatalkan."
+          ? `Request ${label} jadwal ditolak.`
+          : `Request ${label} jadwal dibatalkan.`
       );
       setDetail(null);
       await Promise.all([loadRequests(), loadGroups()]);
@@ -394,8 +425,8 @@ export default function ScheduleSwapPage() {
   return (
     <div className="space-y-5">
       <AppPageHeader
-        title="Tukar Jadwal"
-        description="Ajukan pertukaran satu grup jadwal dengan mentor lain, atau tanggapi request yang masuk."
+        title="Tukar & Pindah Jadwal"
+        description="Tukar grup jadwal dengan mentor lain, pindahkan grup jadwal Anda ke mentor lain, atau tanggapi request yang masuk."
         action={
           <div className="flex w-full gap-2 sm:w-auto">
             <Button variant="outline" onClick={refresh} disabled={loading}>
@@ -404,7 +435,7 @@ export default function ScheduleSwapPage() {
             </Button>
             <Button onClick={openCreateModal}>
               <ArrowLeftRight size={15} />
-              Ajukan tukar
+              Ajukan request
             </Button>
           </div>
         }
@@ -511,6 +542,8 @@ export default function ScheduleSwapPage() {
       <ScheduleSwapCreateModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
+        jenis={jenis}
+        onJenisChange={changeJenis}
         groups={groups}
         selectedGroupId={selectedGroupId}
         onSourceGroupChange={loadCandidates}
