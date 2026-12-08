@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, CalendarDays } from "lucide-react";
+import { ChevronLeft, ChevronRight, CalendarDays, Paperclip } from "lucide-react";
 
 import { useMemo, useState } from "react";
 
@@ -17,6 +17,7 @@ import {
 
 import { cn } from "../../utils/cn";
 import { isOwnMentorSchedule } from "../../utils/schedule";
+import { getGroupLampiranCount } from "../../services/jadwalMateriService";
 
 export default function ScheduleCalendar({
   schedules = [],
@@ -32,6 +33,7 @@ export default function ScheduleCalendar({
   onScheduleClick,
   onSummaryClick,
   currentMentorName,
+  lampiranCounts = {},
   showOwnSchedulesFilter = false,
   showOwnSchedulesOnly = false,
   onShowOwnSchedulesOnlyChange,
@@ -566,6 +568,10 @@ export default function ScheduleCalendar({
                 )
               );
 
+              const dayHasLampiran = allDaySchedules.some(
+                (group) => getGroupLampiranCount(group, lampiranCounts) > 0
+              );
+
               const isToday = isSameDate(day, today);
 
               const isSelected = selectedDate && isSameDate(day, selectedDate);
@@ -726,6 +732,11 @@ export default function ScheduleCalendar({
                           Anda mengajar
                         </span>
                       )}
+                      {dayHasLampiran && (
+                        <span className="mt-1 inline-flex items-center gap-0.5 font-semibold text-success">
+                          <Paperclip size={10} /> Ada materi
+                        </span>
+                      )}
                     </button>
                   )}
 
@@ -746,6 +757,7 @@ export default function ScheduleCalendar({
                           schedule={schedule}
                           onClick={onScheduleClick}
                           currentMentorName={currentMentorName}
+                          lampiranCount={getGroupLampiranCount(schedule, lampiranCounts)}
                         />
                       ))}
                     </div>

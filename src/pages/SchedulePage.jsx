@@ -10,6 +10,8 @@ import LoadingSpinner from "../components/ui/LoadingSpinner";
 import ScheduleCalendar from "../components/schedule/ScheduleCalendar";
 import ScheduleDetailModal from "../components/schedule/ScheduleDetailModal";
 import ScheduleRescheduleModal from "../components/schedule/ScheduleRescheduleModal";
+import ScheduleMaterialModal from "../components/schedule/ScheduleMaterialModal";
+import { getJumlahLampiran } from "../services/jadwalMateriService";
 
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/AuthContext";
@@ -75,6 +77,30 @@ export default function SchedulePage() {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
 
   const [rescheduleModalOpen, setRescheduleModalOpen] = useState(false);
+
+  // group jadwal yang sedang dibuka modal lampiran materinya
+  const [materialGroup, setMaterialGroup] = useState(null);
+
+  // { "<id_jadwal>": jumlah materi terlampir } untuk indikator kalender
+  const [lampiranCounts, setLampiranCounts] = useState({});
+
+  const loadLampiranCounts = useCallback(async () => {
+    const ids = schedules.flatMap((group) =>
+      (group.classes || []).map((item) => item.id_jadwal).filter(Boolean),
+    );
+    try {
+      // shortcut: maks 500 jadwal per request (batas backend), cukup untuk 1 bulan
+      setLampiranCounts(await getJumlahLampiran([...new Set(ids)].slice(0, 500)));
+    } catch (err) {
+      // indikator opsional: gagal cukup dicatat, kalender tetap jalan
+      console.error("Failed to load lampiran counts:", err);
+      setLampiranCounts({});
+    }
+  }, [schedules]);
+
+  useEffect(() => {
+    loadLampiranCounts();
+  }, [loadLampiranCounts]);
 
   /*
    * null  = status wali kelas belum dicek
@@ -722,6 +748,7 @@ export default function SchedulePage() {
             onScheduleClick={handleScheduleClick}
             onSummaryClick={handleSummaryClick}
             currentMentorName={user?.nama}
+            lampiranCounts={lampiranCounts}
             showOwnSchedulesFilter={isWaliKelas === true}
             showOwnSchedulesOnly={showOwnSchedulesOnly}
             onShowOwnSchedulesOnlyChange={setShowOwnSchedulesOnly}
@@ -744,6 +771,31 @@ export default function SchedulePage() {
           isWaliKelas ? canRescheduleWaliKelasSchedule : undefined
         }
         currentMentorName={user?.nama}
+        lampiranCounts={lampiranCounts}
+        onOpenMaterial={(group) => {
+          setDetailModalOpen(false);
+          setMaterialGroup(group);
+        }}
+        canManageMaterial={(group) =>
+          // wali kelas juga melihat jadwal mentor lain: hanya group milik sendiri
+          isWaliKelas
+            ? (group.classes || []).every((item) =>
+                isOwnMentorSchedule(item, user?.nama),
+              )
+            : true
+        }
+      />
+
+      {/* =====================================
+          LAMPIRAN MATERI MODAL
+          ===================================== */}
+
+      <ScheduleMaterialModal
+        open={Boolean(materialGroup)}
+        group={materialGroup}
+        onClose={() => setMaterialGroup(null)}
+        currentUser={user}
+        onChanged={loadLampiranCounts}
       />
 
       {/* =====================================

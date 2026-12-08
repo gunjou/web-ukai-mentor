@@ -6,7 +6,10 @@ import {
   CalendarClock,
   FileText,
   Layers3,
+  Paperclip,
+  ExternalLink,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import {
   formatTime,
@@ -20,6 +23,10 @@ import {
 } from "../../utils/schedule";
 
 import Button from "../ui/Button";
+import {
+  getGroupLampiranCount,
+  getLampiranGroup,
+} from "../../services/jadwalMateriService";
 import Modal from "../ui/Modal";
 
 export default function ScheduleDetailModal({
@@ -29,6 +36,9 @@ export default function ScheduleDetailModal({
   onReschedule,
   canRescheduleSchedule,
   currentMentorName,
+  onOpenMaterial,
+  canManageMaterial,
+  lampiranCounts = {},
 }) {
   if (!schedule) {
     return null;
@@ -163,11 +173,30 @@ export default function ScheduleDetailModal({
       <div className="mt-4 space-y-3">
         {groups.map((group, groupIndex) => (
           <div key={`${group.id_jadwal || groupIndex}`}>
-            {isMultiSchedule && (
-              <p className="mb-2 text-xs font-semibold text-foreground-secondary">
-                {formatTime(group.waktu_mulai)} -{" "}
-                {formatTime(group.waktu_selesai)} WIB
-              </p>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              {isMultiSchedule ? (
+                <p className="text-xs font-semibold text-foreground-secondary">
+                  {formatTime(group.waktu_mulai)} -{" "}
+                  {formatTime(group.waktu_selesai)} WIB
+                </p>
+              ) : (
+                <span />
+              )}
+              {/* Lampiran berlaku untuk semua kelas di group ini */}
+              {onOpenMaterial && (canManageMaterial?.(group) ?? true) && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => onOpenMaterial(group)}
+                >
+                  <Paperclip size={14} />
+                  Lampiran Materi
+                </Button>
+              )}
+            </div>
+            {getGroupLampiranCount(group, lampiranCounts) > 0 && (
+              <GroupLampiranList group={group} />
             )}
             <div className="space-y-3">
               {(group.classes || []).map((item, index) => (
@@ -652,6 +681,68 @@ function ScheduleTimeBox({ title, date, start, end }) {
         {" - "}
         {formatTime(end)} WIB
       </p>
+    </div>
+  );
+}
+
+/*
+ * ==========================================
+ * LAMPIRAN MATERI (read-only) PER GROUP
+ * Hanya dirender bila summary menyebut ada lampiran (jadwal milik mentor).
+ * ==========================================
+ */
+
+function GroupLampiranList({ group }) {
+  const [items, setItems] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const ids = (group.classes || []).map((item) => item.id_jadwal).filter(Boolean);
+    getLampiranGroup(ids)
+      .then((data) => active && setItems(data))
+      .catch(() => active && setItems([]));
+    return () => {
+      active = false;
+    };
+  }, [group]);
+
+  return (
+    <div className="mb-3 rounded-xl border border-success/30 bg-success-light/40 p-3">
+      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-success">
+        <Paperclip size={13} />
+        Lampiran Materi{items ? ` (${items.length})` : ""}
+      </p>
+
+      {items === null ? (
+        <div className="h-8 animate-pulse rounded-lg bg-background-tertiary" aria-busy="true" />
+      ) : items.length === 0 ? (
+        <p className="text-xs text-foreground-muted">Belum ada materi terlampir.</p>
+      ) : (
+        <ul className="space-y-1.5">
+          {items.map((item) => {
+            const Icon = item.tipe_materi === "video" ? Video : FileText;
+            const href = /^https?:\/\//.test(item.url_file || "") ? item.url_file : null;
+            return (
+              <li key={item.id_materi} className="flex items-center gap-2 text-sm">
+                <Icon size={14} className="shrink-0 text-foreground-secondary" />
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-w-0 items-center gap-1 font-medium text-foreground hover:text-primary-600"
+                  >
+                    <span className="truncate">{item.judul}</span>
+                    <ExternalLink size={11} className="shrink-0" />
+                  </a>
+                ) : (
+                  <span className="truncate font-medium text-foreground">{item.judul}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

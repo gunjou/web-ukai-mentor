@@ -1,4 +1,4 @@
-import { MapPin, Video, CalendarClock, Layers3 } from "lucide-react";
+import { MapPin, Video, CalendarClock, Layers3, Paperclip } from "lucide-react";
 
 import {
   formatTime,
@@ -13,6 +13,7 @@ export default function ScheduleEvent({
   schedule,
   onClick,
   currentMentorName,
+  lampiranCount = 0,
 }) {
   const classes = schedule?.classes || [];
 
@@ -145,6 +146,19 @@ export default function ScheduleEvent({
             <p className="text-[10px] font-bold leading-tight">
               {formatTime(startTime)} - {formatTime(endTime)}
             </p>
+
+            {/* LAMPIRAN MATERI */}
+
+            {lampiranCount > 0 && (
+              <span
+                className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full bg-success/15 px-1.5 py-0.5 text-[8px] font-bold text-success"
+                title={`${lampiranCount} materi terlampir`}
+                aria-label={`${lampiranCount} materi terlampir`}
+              >
+                <Paperclip size={9} />
+                {lampiranCount}
+              </span>
+            )}
 
             {/* COUNT */}
 
