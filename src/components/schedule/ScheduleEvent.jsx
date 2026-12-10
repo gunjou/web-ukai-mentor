@@ -8,6 +8,7 @@ import {
   isRescheduled,
   isOwnMentorSchedule,
 } from "../../utils/schedule";
+import { getBoosterName } from "../../utils/target";
 
 export default function ScheduleEvent({
   schedule,
@@ -198,7 +199,7 @@ export default function ScheduleEvent({
                   leading-tight
                 "
               >
-                • {item.nama_kelas || item.nama_kelompok || "-"}
+                • {item.nama_kelas || item.nama_kelompok || getBoosterName(item) || "-"}
               </p>
             ))}
 

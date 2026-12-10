@@ -28,6 +28,7 @@ import {
   getLampiranGroup,
 } from "../../services/jadwalMateriService";
 import Modal from "../ui/Modal";
+import { getBoosterName } from "../../utils/target";
 
 export default function ScheduleDetailModal({
   open,
@@ -312,7 +313,7 @@ function ScheduleClassCard({
                 text-foreground
               "
             >
-              {schedule.nama_kelas || schedule.nama_kelompok || "-"}
+              {schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "-"}
             </h3>
             {isOwnSchedule && (
               <span className="mt-1 inline-flex rounded-full bg-primary-100 px-2 py-0.5 text-[10px] font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">

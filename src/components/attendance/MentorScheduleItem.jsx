@@ -5,6 +5,7 @@ import {
   getScheduleEndTime,
   formatTime,
 } from "../../utils/schedule";
+import { getBoosterName } from "../../utils/target";
 
 export default function MentorScheduleItem({
   schedule,
@@ -71,7 +72,7 @@ export default function MentorScheduleItem({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="truncate text-sm font-semibold text-foreground">
-              {schedule.nama_kelas || "Tanpa nama kelas"}
+              {schedule.nama_kelas || getBoosterName(schedule) || "Tanpa nama kelas"}
             </p>
 
             {attendanceStatus === "checked-in" && selected && (

@@ -4,6 +4,7 @@ import { useToast } from "../context/ToastContext";
 
 import { getSchedules } from "../services/scheduleService";
 import { getParticipantAttendance } from "../services/attendanceService";
+import { getBoosterName } from "../utils/target";
 
 export default function useDashboard() {
   const toast = useToast();
@@ -314,7 +315,7 @@ export default function useDashboard() {
 
           waktu_mulai: schedule.waktu_mulai_efektif || schedule.waktu_mulai,
 
-          nama_kelas: schedule.nama_kelas || "-",
+          nama_kelas: schedule.nama_kelas || getBoosterName(schedule) || "-",
 
           nama_mentor: schedule.nickname_mentor || schedule.nama_mentor || "-",
 

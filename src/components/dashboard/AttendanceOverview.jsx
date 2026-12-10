@@ -11,6 +11,7 @@ import {
 } from "recharts";
 
 import Card from "../ui/Card";
+import { getBoosterName } from "../../utils/target";
 
 export default function AttendanceOverview({ data = [], loading = false }) {
   return (
@@ -100,7 +101,7 @@ export default function AttendanceOverview({ data = [], loading = false }) {
                     return label;
                   }
 
-                  return `${label} • ${item.nama_kelas || item.nama_kelompok}`;
+                  return `${label} • ${item.nama_kelas || item.nama_kelompok || getBoosterName(item)}`;
                 }}
               />
 

@@ -21,6 +21,7 @@ import {
   getScheduleStartTime,
 } from "../../utils/schedule";
 import { formatDateTime } from "../../utils/date";
+import { getBoosterName } from "../../utils/target";
 
 const MINIMUM_TEACHING_DURATION = 2 * 60 * 60 * 1000;
 const WIB_TIME_ZONE = "Asia/Jakarta";
@@ -178,7 +179,7 @@ export default function MentorAttendancePanel({
 
         <div className="flex items-center gap-2">
           <h2 className="min-w-0 truncate text-base font-semibold text-foreground">
-            {schedule.nama_kelas || schedule.nama_kelompok || "-"}
+            {schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "-"}
           </h2>
 
           {schedules.length > 1 && (
@@ -303,7 +304,7 @@ function GroupedScheduleInfo({ schedules }) {
           >
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
             <span className="min-w-0 truncate">
-              {item.nama_kelas || "Tanpa nama kelas"}
+              {item.nama_kelas || getBoosterName(item) || "Tanpa nama kelas"}
             </span>
           </div>
         ))}

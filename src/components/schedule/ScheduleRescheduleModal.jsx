@@ -12,6 +12,7 @@ import {
 
 import { rescheduleSchedule } from "../../services/scheduleService";
 import { useToast } from "../../context/ToastContext";
+import { getBoosterName } from "../../utils/target";
 
 /*
  * ==========================================
@@ -308,7 +309,7 @@ export default function ScheduleRescheduleModal({
               text-foreground
             "
           >
-            {schedule?.nama_kelas || "-"}
+            {schedule?.nama_kelas || getBoosterName(schedule) || "-"}
           </p>
 
           <p

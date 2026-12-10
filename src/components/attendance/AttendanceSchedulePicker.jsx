@@ -7,6 +7,7 @@ import {
   getScheduleStartTime,
   getScheduleEndTime,
 } from "../../utils/schedule";
+import { getBoosterName } from "../../utils/target";
 
 function formatDate(date) {
   if (!date) return "-";
@@ -110,6 +111,7 @@ export default function AttendanceSchedulePicker({
               <option key={schedule.id_jadwal} value={schedule.id_jadwal}>
                 {schedule.nama_kelas ||
                   schedule.nama_kelompok ||
+                  getBoosterName(schedule) ||
                   "Tanpa nama kelas"}{" "}
                 - {formatDate(display.date)} - {formatTime(display.startTime)} -{" "}
                 {formatTime(display.endTime)}

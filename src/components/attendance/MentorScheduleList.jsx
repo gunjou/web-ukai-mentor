@@ -13,6 +13,7 @@ import {
   getScheduleStartTime,
   getScheduleEndTime,
 } from "../../utils/schedule";
+import { getBoosterName } from "../../utils/target";
 
 function groupSchedules(schedules) {
   const groups = new Map();
@@ -324,7 +325,7 @@ function ScheduleGroupItem({
                         }
                       `}
                     >
-                      {schedule.nama_kelas || schedule.nama_kelompok || "-"}
+                      {schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "-"}
                     </p>
 
                     {isSelected && (
@@ -472,7 +473,7 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
                 }
               `}
             >
-              {schedule.nama_kelas || "Tanpa nama kelas"}
+              {schedule.nama_kelas || getBoosterName(schedule) || "Tanpa nama kelas"}
             </p>
 
             {/* CHECK-IN BADGE */}

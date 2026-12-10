@@ -10,6 +10,7 @@ import {
   getScheduleStartTime,
   isRescheduled,
 } from "./schedule";
+import { getBoosterName } from "./target";
 
 // ============================================================
 // CONSTANTS
@@ -182,7 +183,7 @@ function buildScheduleRows(schedules) {
       `${formatTime(getScheduleStartTime(schedule))} - ${formatTime(
         getScheduleEndTime(schedule),
       )}`,
-      schedule.nama_kelas || schedule.nama_kelompok || "-",
+      schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "-",
       schedule.nickname_mentor || schedule.nama_mentor || "-",
       schedule.topik?.trim() || "-",
       getMeetingType(schedule),

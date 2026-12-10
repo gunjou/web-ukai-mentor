@@ -30,6 +30,7 @@ import {
 } from "../utils/schedule";
 import { toDateKey } from "../utils/calendar";
 import { exportWaliKelasSchedulePdf } from "../utils/schedulePdf";
+import { getClassFilterKey } from "../utils/target";
 
 /*
  * Opsi filter kelas wali kelas diambil dari
@@ -321,7 +322,7 @@ export default function SchedulePage() {
       ownClasses.forEach((item) => {
         const targetId = item.id_kelompok
           ? `k${item.id_kelompok}`
-          : item.id_paketkelas;
+          : getClassFilterKey(item);
 
         if (targetId) {
           map[key].kelasIds.add(String(targetId));
@@ -395,7 +396,7 @@ export default function SchedulePage() {
     return schedules.filter((schedule) => {
       const matchesClass =
         classFilter === "all" ||
-        String(schedule.id_paketkelas) === String(classFilter);
+        getClassFilterKey(schedule) === String(classFilter);
 
       const matchesMeetingType =
         meetingType === "all" || getMeetingType(schedule) === meetingType;

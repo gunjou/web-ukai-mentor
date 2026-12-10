@@ -17,7 +17,7 @@ import PageHeader from "../components/ui/AppPageHeader";
 import ParticipantClassPicker from "../components/participants/ParticipantClassPicker";
 
 import {
-  getMentorClasses,
+  getMentorClassesWithBooster,
   getTryoutArrearsMonitoring,
 } from "../services/participantService";
 
@@ -84,7 +84,7 @@ export default function TryoutArrearsPage({
       setClassLoading(true);
       setError("");
 
-      const data = await getMentorClasses();
+      const data = await getMentorClassesWithBooster();
       const availableClasses = Array.isArray(data) ? data : [];
 
       setClasses(availableClasses);

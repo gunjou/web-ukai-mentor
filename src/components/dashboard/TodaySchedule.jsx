@@ -2,6 +2,7 @@ import { Clock3, Users, ArrowRight, CalendarDays } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import Card from "../ui/Card";
+import { getBoosterName } from "../../utils/target";
 
 export default function TodaySchedule({ schedules = [] }) {
   /*
@@ -144,7 +145,7 @@ function ScheduleItem({ schedule }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <p className="truncate text-sm font-medium text-foreground">
-            {schedule.nama_kelas || schedule.nama_kelompok || "-"}
+            {schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "-"}
           </p>
 
           {isToday && (
@@ -187,7 +188,7 @@ function ScheduleItem({ schedule }) {
           <span className="flex items-center gap-1 text-xs text-foreground-muted">
             <Users size={12} />
 
-            {schedule.nama_kelas ? "Peserta" : "-"}
+            {schedule.nama_kelas || getBoosterName(schedule) ? "Peserta" : "-"}
           </span>
 
           <span className="text-[10px] font-medium text-foreground-muted">

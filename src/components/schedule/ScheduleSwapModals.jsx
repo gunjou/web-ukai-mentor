@@ -13,6 +13,7 @@ import Modal from "../ui/Modal";
 import Select from "../ui/Select";
 import Textarea from "../ui/Textarea";
 import { formatScheduleDate, formatTime } from "../../utils/schedule";
+import { getBoosterName } from "../../utils/target";
 
 export function ScheduleGroupSummary({
   group,
@@ -97,7 +98,7 @@ export function ScheduleGroupSummary({
                   : "text-foreground-secondary"
               }`}
             >
-              {schedule.nama_kelas || schedule.nama_kelompok || "Jadwal"}
+              {schedule.nama_kelas || schedule.nama_kelompok || getBoosterName(schedule) || "Jadwal"}
               {schedule.topik ? ` · ${schedule.topik}` : ""}
             </li>
           ))}

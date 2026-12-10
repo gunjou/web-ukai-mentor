@@ -18,6 +18,7 @@ import {
 import { cn } from "../../utils/cn";
 import { isOwnMentorSchedule } from "../../utils/schedule";
 import { getGroupLampiranCount } from "../../services/jadwalMateriService";
+import { getBoosterName, getClassFilterKey } from "../../utils/target";
 
 export default function ScheduleCalendar({
   schedules = [],
@@ -108,16 +109,20 @@ export default function ScheduleCalendar({
     const map = new Map();
 
     source.forEach((schedule) => {
-      if (!schedule?.id_paketkelas) {
+      const id = getClassFilterKey(schedule);
+
+      if (!id) {
         return;
       }
-
-      const id = String(schedule.id_paketkelas);
 
       if (!map.has(id)) {
         map.set(id, {
           value: id,
-          label: schedule.nama_kelas || schedule.nama_kelompok || `Kelas ${id}`,
+          label:
+            schedule.nama_kelas ||
+            schedule.nama_kelompok ||
+            getBoosterName(schedule) ||
+            `Kelas ${id}`,
         });
       }
     });

@@ -2,6 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 import { drawPdfHeader } from "./pdfHeader";
+import { getBoosterName } from "./target";
 
 // ============================================================
 // CONSTANTS
@@ -158,7 +159,7 @@ function drawScheduleInfo(doc, schedule, effectiveDate, startTime, endTime) {
   const rows = [
     [
       "Kelas",
-      schedule.nama_kelas || "-",
+      schedule.nama_kelas || getBoosterName(schedule) || "-",
       "Mentor",
       schedule.nickname_mentor || schedule.nama_mentor || "-",
     ],
@@ -354,7 +355,7 @@ function drawGeneratedAt(doc, pageHeight) {
 }
 
 function createFileName(schedule, effectiveDate) {
-  const safeClassName = (schedule.nama_kelas || "kelas")
+  const safeClassName = (schedule.nama_kelas || schedule.nama_booster_kelompok || schedule.nama_booster || "kelas")
     .replace(/[^a-z0-9]+/gi, "-")
     .replace(/^-|-$/g, "")
     .toLowerCase();

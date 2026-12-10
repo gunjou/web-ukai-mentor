@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import Card from "../ui/Card";
 import Badge from "../ui/Badge";
+import { getBoosterName } from "../../utils/target";
 
 const statusConfig = {
   HADIR: {
@@ -218,7 +219,7 @@ function AttendanceRow({ attendance }) {
 
       <td className="px-5 py-3.5">
         <span className="text-sm text-foreground-secondary">
-          {attendance.nama_kelas || attendance.nama_kelompok || "-"}
+          {attendance.nama_kelas || attendance.nama_kelompok || getBoosterName(attendance) || "-"}
         </span>
       </td>
 

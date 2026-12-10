@@ -21,6 +21,7 @@ import {
   getLampiranGroup,
   hapusMateriLampiran,
 } from "../../services/jadwalMateriService";
+import { getBoosterName } from "../../utils/target";
 
 /*
  * ==========================================
@@ -179,7 +180,7 @@ export default function ScheduleMaterialModal({
   if (!group) return null;
 
   const namaKelas = classes
-    .map((item) => item.nama_kelas || item.nama_kelompok)
+    .map((item) => item.nama_kelas || item.nama_kelompok || getBoosterName(item))
     .filter(Boolean)
     .join(", ");
 

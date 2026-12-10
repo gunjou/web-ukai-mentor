@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import {
-  getMentorClasses,
+  getMentorClassesWithBooster,
   getClassParticipants,
 } from "../services/participantService";
 
@@ -30,7 +30,7 @@ export default function useParticipants() {
       setClassLoading(true);
       setError(null);
 
-      const data = await getMentorClasses();
+      const data = await getMentorClassesWithBooster();
 
       setClasses(Array.isArray(data) ? data : []);
 
