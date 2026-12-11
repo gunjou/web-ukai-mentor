@@ -250,7 +250,6 @@ export default function ScheduleSwapPage() {
           schedule.nama_kelas,
           schedule.nama_kelompok,
           schedule.nama_booster,
-          schedule.nama_booster_kelompok,
           schedule.topik,
         ]),
       ]

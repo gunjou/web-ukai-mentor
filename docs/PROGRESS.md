@@ -1,6 +1,7 @@
 # Progres — web-ukai-mentor
 
 ## Sekarang
+- **2026-12-11: kelompok booster dihapus** — `utils/target.js`, `attendancePdf.js`, `ScheduleSwapPage.jsx` tidak memakai `nama_booster_kelompok`/`id_booster_kelompok` lagi. Di-commit & push 2026-12-11.
 - Status: **dukungan Booster selesai** & lolos uji browser 2026-12-10 (mentor uji, data uji 0).
 - Di-commit 2026-12-10 (sudah di-push ke origin/main 2026-12-10). File yang sengaja tidak di-commit user tetap dibiarkan.
 - ⚠️ `src/utils/api.js` diubah ke `http://127.0.0.1:5001` untuk dev lokal — **jangan ikut di-commit/deploy**.

@@ -3,10 +3,6 @@
  * sehingga tampilan jadwal kelas & kelompok lama tidak berubah.
  */
 export function getBoosterName(item) {
-  if (item?.nama_booster_kelompok) {
-    return `${item.nama_booster_kelompok} (Kelompok Booster)`;
-  }
-
   if (item?.nama_booster) {
     return `${item.nama_booster} (Booster)`;
   }
@@ -20,7 +16,6 @@ export function getBoosterName(item) {
  */
 export function getClassFilterKey(item) {
   if (item?.id_paketkelas) return String(item.id_paketkelas);
-  if (item?.id_booster_kelompok) return `bk${item.id_booster_kelompok}`;
   if (item?.id_booster) return `b${item.id_booster}`;
   return "";
 }
