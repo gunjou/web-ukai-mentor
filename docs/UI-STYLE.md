@@ -88,7 +88,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 - Sidebar merah 252px + hero merah membentuk satu bingkai. Area kerja `surface` bersudut kiri-atas membulat (28px HP, 36px desktop), kartu pertama menimpa hero 48px.
 - Sidebar: logo + "Syndrome Ukai", keterangan "Mentor". Menu aktif = pil kuning teks gelap. Watermark logo putih opacity .07.
 - Hero: hanya judul (= nama menu) tanpa keterangan, maksimal 1 tombol utama (+1 sekunder). Kanan atas: notifikasi, tema, akun sebagai tombol bulat 40px seragam (di bawah 1280px pindah ke bar atas).
-- Halaman daftar setinggi layar, hanya isi daftar yang scroll. Halaman bukan daftar: area kerja yang scroll.
+- Halaman daftar setinggi layar, hanya isi daftar yang scroll. Halaman bukan daftar: area kerja yang scroll. Di HP, pilihan konteks (mis. sesi) di atas isi dan digeser ke samping; pencarian & filter daftar panjang menempel saat digulir.
 
 | Lebar | Navigasi | Daftar data |
 |---|---|---|
@@ -103,7 +103,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 - **Filter**: 2–4 pilihan tetap → kontrol segmen; banyak pilihan → filter pil. Tab hanya untuk berpindah isi yang berbeda, aktif = garis bawah kuning.
 - **Tabel**: satu komponen untuk semua daftar, otomatis jadi kartu di bawah 1024px. Kepala kolom 11.5px kapital; angka rata kanan; kosong = `-`; aksi paling kanan.
 - **Badge**: latar `*-50` + teks & garis senada. Kehadiran: HADIR `success`, IZIN `warning`, SAKIT `info`, ALPHA `danger`, belum absen `neutral`.
-- **Kartu jadwal**: blok tanggal kiri (hari, tanggal besar, bulan) dipisah garis putus-putus; kanan jam besar, badge tipe (ONLINE `info`, OFFLINE `brand`), mentor, chip kelas (maksimal 6, lalu "+N lainnya" yang bisa diklik). Terpilih/tujuan = nada kuning lembut.
+- **Kartu jadwal**: blok tanggal kiri (hari, tanggal besar, bulan) dipisah garis putus-putus; kanan jam besar, badge tipe (ONLINE `info`, OFFLINE `brand`), mentor, chip kelas (maksimal 6, lalu "+N lainnya" untuk membuka dan "Ringkas" untuk menutup). Terpilih/tujuan = nada kuning lembut.
 - **Modal**: kotak ikon 48px `accent-50` + eyebrow (konteks) + judul (aksi) + 1 kalimat keterangan. Isi scroll di dalam. Footer kanan: Batal, lalu aksi utama; hanya info → "Tutup". Esc/klik latar menutup, kecuali sedang menyimpan. Lebar: `sm` konfirmasi, `md` form pendek, `lg` form dengan daftar, `xl` detail.
 - **Lapisan**: modal, konfirmasi, dan laci memakai `<dialog>` (selalu teratas, tanpa z-index); dropdown & pratinjau 80, toast 100 (sementara 10000, di atas modal lama). Error saat modal terbuka tampil sebagai alert di dalam modal, karena toast tertutup modal.
 - **Memuat**: skeleton berbentuk isi; spinner hanya di tombol. **Kosong**: apa yang terjadi + saran. **Gagal**: alert + "Coba Lagi".

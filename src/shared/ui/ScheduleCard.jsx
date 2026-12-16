@@ -1,10 +1,7 @@
-import { useState } from "react";
-
 import { cn } from "../../utils/cn";
 import { formatDate } from "../lib/week";
 import Badge from "./Badge";
-
-const MAX_CLASSES = 6;
+import ClassChips from "./ClassChips";
 
 // date: "YYYY-MM-DD". children = aksi kartu (mis. tombol check-in).
 export default function ScheduleCard({
@@ -17,10 +14,7 @@ export default function ScheduleCard({
   selected = false,
   children,
 }) {
-  const [expanded, setExpanded] = useState(false);
   const day = new Date(date);
-  const visible = expanded ? classes : classes.slice(0, MAX_CLASSES);
-  const hidden = classes.length - visible.length;
 
   return (
     <article
@@ -49,27 +43,7 @@ export default function ScheduleCard({
         </div>
         <p className="mt-0.5 text-sm text-fg-muted">{mentor}</p>
 
-        <ul className="mt-3 flex flex-wrap gap-1.5">
-          {visible.map((name) => (
-            <li
-              key={name}
-              className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium"
-            >
-              {name}
-            </li>
-          ))}
-          {hidden > 0 && (
-            <li>
-              <button
-                type="button"
-                onClick={() => setExpanded(true)}
-                className="rounded-full px-2.5 py-1 text-xs font-bold underline underline-offset-2"
-              >
-                +{hidden} lainnya
-              </button>
-            </li>
-          )}
-        </ul>
+        <ClassChips classes={classes} />
 
         {children && <div className="mt-4">{children}</div>}
       </div>

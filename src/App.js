@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "./app/layout/AppLayout";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 
-import DashboardPage from "./pages/DashboardPage";
+import TodayPage from "./features/today/pages/TodayPage";
 import AttendancePage from "./pages/AttendancePage";
 import MentorAttendancePage from "./pages/MentorAttendancePage";
 import LoginPage from "./features/auth/pages/LoginPage";
@@ -78,7 +78,7 @@ function AppRoutes() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<TodayPage />} />
 
           <Route path="/attendance" element={<AttendancePage />} />
 

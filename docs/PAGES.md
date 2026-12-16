@@ -13,7 +13,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 | Menu | Route | Halaman |
 |---|---|---|
 | – | `/login` | LoginPage (baru, `features/auth`) |
-| Dashboard | `/dashboard` | DashboardPage |
+| Hari Ini | `/dashboard` | TodayPage (baru, `features/today`) |
 | My Attendance | `/my-attendance` | MentorAttendancePage |
 | Schedules | `/schedules` | SchedulePage |
 | Tukar & Pindah Jadwal | `/schedule-swaps` | ScheduleSwapPage |
@@ -28,7 +28,15 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 ### Login
 Sudah versi baru. Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
 
-### Dashboard
+### Hari Ini
+Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out masih membuka Absensi Mentor dengan sesi yang sama terpilih.
+
+**Wajib dijaga**
+- Sesi yang dibuka otomatis: berlangsung → belum check-out → berikutnya → terakhir selesai. Setelah mentor mencatat, sesi tidak pindah sendiri.
+- Kehadiran tersimpan saat status diketuk; hapus catatan memakai konfirmasi.
+- Balasan gagal → periksa data sebenarnya dulu, baru tampilkan error (`useToday`).
+
+### Dashboard (lama, sudah diganti Hari Ini; file belum dihapus)
 - Sapaan + tanggal; 4 kartu jadwal **hari ini** (total peserta, hadir, izin/sakit, alpha; `-` bila tidak ada jadwal).
 - Grafik batang kehadiran **semua** jadwal; 2 jadwal terdekat (hari ini dulu, lalu mendatang).
 - 5 absensi terbaru dari satu jadwal terpilih (jadwal pertama hari ini; bila tidak ada, jadwal paling lama).

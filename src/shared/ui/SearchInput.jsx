@@ -1,8 +1,10 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
-export default function SearchInput({ label, ...props }) {
+import { cn } from "../../utils/cn";
+
+export default function SearchInput({ label, className, ...props }) {
   return (
-    <div className="relative w-full sm:w-64">
+    <div className={cn("relative w-full sm:w-64", className)}>
       <MagnifyingGlassIcon
         size={16}
         aria-hidden="true"

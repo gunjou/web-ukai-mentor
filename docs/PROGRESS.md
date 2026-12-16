@@ -3,14 +3,17 @@
 ## Sekarang
 - Tahap: **refactor 9 menu → 3** (`docs/SCOPE.md`) dengan struktur per fitur (`CLAUDE.md` Arsitektur). Login selesai & disetujui user (`src/features/auth`), jadi contoh struktur untuk fitur berikutnya. Kerja di branch `refactor/3-menu`, bukan `main`.
 - Layout baru (`src/app/layout`) membungkus semua halaman lama; komponen dasar di `src/shared/ui`, dilihat di `/ui` (hanya development); ikon Phosphor. Layout lama sudah dihapus.
-- Langkah persis berikutnya: contoh tampilan Hari Ini memakai komponen itu (terang & gelap).
+- Hari Ini (`src/features/today`) sudah terpasang di `/dashboard`, **menunggu persetujuan user**. Baru diuji dengan API tiruan. Kehadiran peserta hari ini sudah dicatat langsung di sini; tombol check-in masih membuka Absensi Mentor dengan sesi yang sama terpilih.
+- Langkah persis berikutnya: setelah disetujui, hapus Dashboard lama, lalu pindahkan check-in/out ke Hari Ini.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
 - [ ] Login: coba dengan akun asli (baru diuji dengan API tiruan)
 - [ ] Uji otomatis di browser: blokir semua host selain localhost, karena `.env` mengarah ke server luar
-- [ ] Hari Ini: contoh tampilan → alur & struktur kode → kode → uji → hapus halaman lama
-- [ ] Jadwal: urutan sama
+- [ ] Hari Ini: coba dengan akun asli → hapus Dashboard lama → check-in/out di halaman ini → hapus Absensi Mentor
+- [ ] User melaporkan kehadiran peserta tidak bisa dicatat/diubah (2026-12-16): pastikan server memakai backend ≥ `20c097d`, lalu coba lagi
+- [ ] Kelas private: API status & kehadiran peserta membalas 404 (query backend belum mencakupnya)
+- [ ] Jadwal: urutan sama; kehadiran jadwal lampau + PDF pindah ke sini, baru kemudian hapus Kehadiran Peserta
 - [ ] Kelas: urutan sama
 - [ ] Terakhir: pindahkan `App.js` ke `src/app/`, `utils/api.js` & `utils/auth.js` ke `src/shared/lib/`, hapus token & folder lama
 - [ ] Deploy versi booster (manual oleh user, setelah backend); tukar jadwal & PDF booster belum diuji

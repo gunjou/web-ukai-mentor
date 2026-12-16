@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { useLocation } from "react-router-dom";
+
 import { useToast } from "../context/ToastContext";
 
 import { getSchedules } from "../services/scheduleService";
@@ -20,6 +22,8 @@ const GPS_SAMPLING_MS = 12000;
 
 export default function useMentorAttendance() {
   const toast = useToast();
+  // Sesi yang dibuka dari halaman Hari Ini
+  const requestedId = useLocation().state?.id_jadwal;
 
   const [schedules, setSchedules] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -136,9 +140,12 @@ export default function useMentorAttendance() {
 
   useEffect(() => {
     if (!selectedSchedule && todaySchedules.length > 0) {
-      setSelectedSchedule(todaySchedules[0]);
+      setSelectedSchedule(
+        todaySchedules.find((item) => item.id_jadwal === requestedId) ??
+          todaySchedules[0],
+      );
     }
-  }, [todaySchedules, selectedSchedule]);
+  }, [todaySchedules, selectedSchedule, requestedId]);
 
   /*
    * ==========================================
