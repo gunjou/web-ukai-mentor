@@ -2,7 +2,9 @@
 
 Aplikasi mentor UKAI Syndrome: dashboard, jadwal, absensi mentor & peserta, tukar/pindah jadwal, peserta, tunggakan tryout, progress materi, rekap kelas. Mendukung jadwal & peserta **booster**.
 
-## Arsitektur
+**Sedang direfactor total**: 9 menu → 3 (Hari Ini, Jadwal, Kelas), tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`. Kode dan menu yang ada sekarang hanya referensi.
+
+## Arsitektur (kode saat ini)
 - React 19 + CRA, react-router-dom 7, fetch wrapper `src/utils/api.js`, Tailwind, lucide-react, recharts, jspdf.
 - Backend: Flask `../api-ukai-syndrome` (jadwal v1, absensi, `/booster/mentor/me`).
 - Lapisan: `pages/` → `hooks/` → `services/` (panggil API) ; UI dasar di `components/ui/`.
@@ -10,15 +12,31 @@ Aplikasi mentor UKAI Syndrome: dashboard, jadwal, absensi mentor & peserta, tuka
 
 ## Aturan kerja (wajib)
 - **Konfirmasi dulu** sebelum apa pun yang mengubah kode/alur/data (edit, commit, uji yang menulis DB). Membaca file boleh.
-- Fitur yang sudah jalan tidak boleh berubah perilaku; perubahan baru dibuat sebagai fallback/cabang tambahan.
+- Fitur yang sudah jalan hanya referensi; boleh diubah, digabung, atau dihapus sesuai `docs/SCOPE.md` (keputusan user 2026-12-16). Yang tetap berlaku: aturan "Wajib dijaga" di `docs/PAGES.md` untuk fitur yang dipertahankan.
 - Jangan salin kode antar aplikasi (web-ukai-syndrome ↔ web-ukai-mentor ↔ web-ukai-peserta); memanggil API boleh.
 - Tidak menambah dependency tanpa persetujuan. Jangan tampilkan isi `.env`.
 - Data uji (prefix `__T…`) wajib dihapus permanen setelah uji (sisa 0).
 - Respons singkat, Bahasa Indonesia, **setiap respons diakhiri opsi langkah berikutnya** (1/2/3).
-- Setelah tiap tugas: perbarui `docs/PROGRESS.md` (Sekarang + Todo).
+- Setelah tiap tugas: perbarui `docs/PROGRESS.md` (Sekarang + Todo) dan tambah 1 baris ke `docs/log/YYYY-MM.md`.
 
 ## Perintah
 - Jalan: `npm start` (port 3000). Lint: sama seperti web-ukai-syndrome (`eslint-config-react-app`).
 
-## Urutan baca
-1. File ini. 2. `docs/PROGRESS.md`. 3. Status bersama fitur booster: `../api-ukai-syndrome/docs/PROGRESS.md`.
+## Dokumen: baca hanya yang dibutuhkan
+Handoff "Sekarang" dari PROGRESS sudah tampil otomatis di awal sesi.
+
+| Saat | Baca |
+|---|---|
+| Sebelum mengubah kode | `docs/SCOPE.md` |
+| Menyentuh tampilan | `docs/UI-STYLE.md` |
+| Menyentuh service/API | `docs/API.md`, grep endpoint-nya |
+| Mengerjakan suatu halaman | `docs/PAGES.md`, bagian halaman itu saja |
+| Menyentuh booster | `../api-ukai-syndrome/docs/BOOSTER.md`, per bagian |
+| Menelusuri riwayat/alasan | `docs/log/`, lewat `grep`/`tail` |
+
+## Hemat token
+- Cari dulu dengan `grep`, lalu baca barisnya saja. File > 300 baris tidak dibaca utuh. Output perintah dibatasi (`head`, `--stat`).
+- Jangan baca ulang file yang sudah ada di konteks, dan jangan menjalankan subagent kecuali diminta.
+- Satu fakta di satu dokumen; dokumen lain cukup menunjuk. Jangan menulis yang sudah terlihat dari kode atau `git log`.
+- Batas: CLAUDE.md ≤ 60 baris, PROGRESS ≤ 30, dokumen lain ≤ 120, log 1 baris per langkah. Todo yang selesai dihapus setelah dicatat di log.
+- Satu sesi untuk satu menu/tugas; ganti tugas → perbarui PROGRESS lalu mulai sesi baru.
