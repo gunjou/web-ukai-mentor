@@ -1,12 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import DashboardLayout from "./components/layout/DashboardLayout";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
+import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 
 import DashboardPage from "./pages/DashboardPage";
 import AttendancePage from "./pages/AttendancePage";
 import MentorAttendancePage from "./pages/MentorAttendancePage";
-import LoginPage from "./pages/LoginPage";
+import LoginPage from "./features/auth/pages/LoginPage";
 import SchedulePage from "./pages/SchedulePage";
 import PesertaPage from "./pages/PesertaPage";
 import TryoutArrearsPage from "./pages/TryoutArrearsPage";
@@ -14,8 +14,7 @@ import MateriProgressPage from "./pages/MateriProgressPage";
 import ScheduleSwapPage from "./pages/ScheduleSwapPage";
 import ClassRecapPage from "./pages/ClassRecapPage";
 
-import { ToastProvider } from "./context/ToastContext";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./features/auth/context/AuthContext";
 
 function RootRedirect() {
   const { isAuthenticated, loading } = useAuth();
@@ -93,11 +92,9 @@ function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ToastProvider>
-        <AuthProvider>
-          <AppRoutes />
-        </AuthProvider>
-      </ToastProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }

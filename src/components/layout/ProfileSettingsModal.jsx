@@ -6,7 +6,7 @@ import {
   updatePassword,
   updateProfile,
 } from "../../services/profileService";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../features/auth/context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import Button from "../ui/Button";
 import Input from "../ui/Input";

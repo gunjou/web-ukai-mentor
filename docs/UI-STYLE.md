@@ -8,10 +8,11 @@ Berlaku untuk halaman hasil refactor (`SCOPE.md`). Halaman lama tidak diubah gay
 ## Aturan utama
 1. **Nama token, warna, ukuran, dan radius sama** dengan acuan. Kode komponen ditulis sendiri di sini, tidak disalin.
 2. Di halaman tidak ada hex atau kelas warna lepas (`bg-blue-500`, `text-gray-700`, `bg-white`); pakai token.
-3. Polos dan rapi: tanpa gradien hias, glow, garis aksen berwarna, emoji, atau ikon berlebihan.
+3. Polos dan rapi: tanpa gradien hias, glow, garis aksen berwarna, emoji, atau ikon berlebihan. Juga tanpa watermark di luar sidebar, sapaan kosong, dan ikon/kalimat yang hanya mengulang label.
 4. **Merah = identitas atau bahaya, bukan aktif/terpilih.** Aktif/terpilih = teks gelap tebal + kuning lembut.
 5. **Teks putih di atas kuning dilarang**; pakai `ink`.
-6. Style berubah di acuan → dokumen ini ikut diperbarui. Style baru tidak dibuat hanya untuk aplikasi ini.
+6. **Proporsi 60-30-10** per layar (perkiraan): 60% netral (`surface`, `card`), 30% `brand` (bingkai, hero), maksimal 10% `accent` (aksi utama, penanda aktif/hari ini).
+7. Style berubah di acuan → dokumen ini ikut diperbarui. Style baru tidak dibuat hanya untuk aplikasi ini.
 
 ## Token
 
@@ -116,3 +117,4 @@ Bahasa Indonesia, kalimat pendek. Tombol = kata kerja ("Simpan", "Ajukan Tukar")
 - Ikon tetap `lucide-react` (sudah terpasang, bentuk garis serupa); acuan memakai `react-icons/fi`. Tidak menambah dependency.
 - Sakelar & kotak centang aktif memakai kuning. Komponen acuan masih merah, padahal aturannya sendiri melarang merah untuk status aktif.
 - Tombol check-in/out di HP boleh selebar layar agar mudah ditekan.
+- Login memakai isian dan tombol Masuk yang menyatu dalam satu bingkai, dengan proporsi dibalik: 60% `brand`, 30% netral, 10% `accent` (permintaan user 2026-12-16); form lain tetap mengikuti standar di atas.

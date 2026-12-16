@@ -2,78 +2,48 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
 } from "react";
 
 const ThemeContext = createContext(null);
 
-const STORAGE_KEY = "kasvero-theme";
-
-function getSystemTheme() {
-  if (typeof window !== "undefined" && window.matchMedia) {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  return "light";
-}
+// Kunci sama dengan skrip di public/index.html
+const STORAGE_KEY = "ukai-mentor-theme";
 
 function getInitialTheme() {
-  if (typeof window === "undefined") {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
     return "light";
   }
-
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
-
-  if (savedTheme === "light" || savedTheme === "dark") {
-    return savedTheme;
-  }
-
-  return getSystemTheme();
 }
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme);
 
-  const applyTheme = useCallback((nextTheme) => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
 
-    root.classList.toggle("dark", nextTheme === "dark");
-
-    root.style.colorScheme = nextTheme;
-  }, []);
-
-  useEffect(() => {
-    applyTheme(theme);
-
-    localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme, applyTheme]);
+    root.classList.toggle("dark", theme === "dark");
+    root.style.colorScheme = theme;
+  }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
-  }, []);
+    const nextTheme = theme === "dark" ? "light" : "dark";
 
-  const setLightTheme = useCallback(() => {
-    setTheme("light");
-  }, []);
-
-  const setDarkTheme = useCallback(() => {
-    setTheme("dark");
-  }, []);
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {
+      // Storage tidak tersedia: tema tetap berganti, hanya tidak diingat.
+    }
+  }, [theme]);
 
   const value = useMemo(
-    () => ({
-      theme,
-      isDark: theme === "dark",
-      isLight: theme === "light",
-      toggleTheme,
-      setLightTheme,
-      setDarkTheme,
-    }),
-    [theme, toggleTheme, setLightTheme, setDarkTheme]
+    () => ({ isDark: theme === "dark", toggleTheme }),
+    [theme, toggleTheme]
   );
 
   return (

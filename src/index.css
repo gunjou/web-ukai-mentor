@@ -176,6 +176,48 @@
 }
 
 /* ========================================
+   Token baru (docs/UI-STYLE.md) untuk halaman hasil refactor
+======================================== */
+:root {
+  --brand: #a11d1d;
+  --brand-fg: #f3dada;
+  --accent: #eab308;
+  --accent-hover: #facc15;
+  --accent-dark: #a16207;
+  --accent-50: #fefbe8;
+  --ink: #1f1a1a;
+  --fg: #1f1a1a;
+  --fg-subtle: #736b68;
+  --surface: #f7f6f5;
+  --line: #e9e6e3;
+  --danger-50: #fff2f1;
+  --danger-text: #b00326;
+  --focus: #1c80f0;
+}
+
+.dark {
+  --brand: #6b1717;
+  --accent-dark: #facc15;
+  --accent-50: #2f2710;
+  --fg: #f5f1ef;
+  --fg-subtle: #a1958f;
+  --surface: #171313;
+  --line: #3a3130;
+  --danger-50: #38181c;
+  --danger-text: #f87f8a;
+  --focus: #5aa5f7;
+}
+
+/* Pembungkus halaman baru: font, fokus, dan --card yang namanya bentrok dengan token lama */
+.theme-ukai {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark .theme-ukai {
+  --card: #211b1b;
+}
+
+/* ========================================
    Global
 ======================================== */
 
@@ -276,6 +318,10 @@ button:disabled {
 :focus-visible {
   outline: 2px solid var(--color-primary-500);
   outline-offset: 2px;
+}
+
+.theme-ukai :focus-visible {
+  outline-color: var(--focus);
 }
 
 @keyframes toast-in {

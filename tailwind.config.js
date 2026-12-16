@@ -20,6 +20,21 @@ export default {
           900: "var(--color-primary-900)",
         },
 
+        // Token baru (docs/UI-STYLE.md), dipakai halaman hasil refactor
+        brand: "var(--brand)",
+        "brand-fg": "var(--brand-fg)",
+        accent: "var(--accent)",
+        "accent-hover": "var(--accent-hover)",
+        "accent-dark": "var(--accent-dark)",
+        "accent-50": "var(--accent-50)",
+        ink: "var(--ink)",
+        fg: "var(--fg)",
+        "fg-subtle": "var(--fg-subtle)",
+        surface: "var(--surface)",
+        line: "var(--line)",
+        "danger-50": "var(--danger-50)",
+        "danger-text": "var(--danger-text)",
+
         background: "var(--background)",
         "background-secondary": "var(--background-secondary)",
         "background-tertiary": "var(--background-tertiary)",

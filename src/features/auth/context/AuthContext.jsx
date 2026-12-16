@@ -5,7 +5,7 @@ import {
   getAccessToken,
   getStoredUser,
   saveAuthSession,
-} from "../utils/auth";
+} from "../../../utils/auth";
 
 const AuthContext = createContext(null);
 

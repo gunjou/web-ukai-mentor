@@ -12,7 +12,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 
 | Menu | Route | Halaman |
 |---|---|---|
-| – | `/login` | LoginPage |
+| – | `/login` | LoginPage (baru, `features/auth`) |
 | Dashboard | `/dashboard` | DashboardPage |
 | My Attendance | `/my-attendance` | MentorAttendancePage |
 | Schedules | `/schedules` | SchedulePage |
@@ -26,7 +26,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 ## Halaman
 
 ### Login
-Email + password → simpan sesi → dashboard. Akun selain mentor ditolak.
+Sudah versi baru. Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
 
 ### Dashboard
 - Sapaan + tanggal; 4 kartu jadwal **hari ini** (total peserta, hadir, izin/sakit, alpha; `-` bila tidak ada jadwal).

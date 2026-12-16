@@ -14,7 +14,7 @@ import ScheduleMaterialModal from "../components/schedule/ScheduleMaterialModal"
 import { getJumlahLampiran } from "../services/jadwalMateriService";
 
 import { useToast } from "../context/ToastContext";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../features/auth/context/AuthContext";
 
 import {
   getSchedulesGroup,
