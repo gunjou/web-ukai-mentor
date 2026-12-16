@@ -1,10 +1,10 @@
 import {
-  CalendarDays,
-  Clock3,
-  CheckCircle2,
-  Monitor,
-  MapPin,
-} from "lucide-react";
+  CalendarBlankIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  MapPinIcon,
+  MonitorIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -76,7 +76,7 @@ export default function MentorScheduleList({
               dark:text-primary-400
             "
           >
-            <CalendarDays size={18} />
+            <CalendarBlankIcon size={18} />
           </div>
 
           <div className="min-w-0">
@@ -211,7 +211,7 @@ function ScheduleGroupItem({
             }
           `}
         >
-          {isOnline ? <Monitor size={18} /> : <MapPin size={18} />}
+          {isOnline ? <MonitorIcon size={18} /> : <MapPinIcon size={18} />}
         </div>
 
         {/* GROUP CONTENT */}
@@ -267,12 +267,12 @@ function ScheduleGroupItem({
           >
             {isOnline ? (
               <>
-                <Monitor size={12} />
+                <MonitorIcon size={12} />
                 <span>Online</span>
               </>
             ) : (
               <>
-                <MapPin size={12} />
+                <MapPinIcon size={12} />
                 <span>Offline</span>
               </>
             )}
@@ -329,7 +329,7 @@ function ScheduleGroupItem({
                     </p>
 
                     {isSelected && (
-                      <CheckCircle2
+                      <CheckCircleIcon
                         size={14}
                         className="shrink-0 text-primary-600 dark:text-primary-400"
                       />
@@ -450,7 +450,7 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
             }
           `}
         >
-          {isOnline ? <Monitor size={18} /> : <MapPin size={18} />}
+          {isOnline ? <MonitorIcon size={18} /> : <MapPinIcon size={18} />}
         </div>
 
         {/* CONTENT */}
@@ -493,7 +493,7 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
                   text-success
                 "
               >
-                <CheckCircle2 size={11} />
+                <CheckCircleIcon size={11} />
                 Check-in
               </span>
             )}
@@ -515,7 +515,7 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
                   text-foreground-muted
                 "
               >
-                <CheckCircle2 size={11} />
+                <CheckCircleIcon size={11} />
                 Selesai
               </span>
             )}
@@ -540,7 +540,7 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
               }
             `}
           >
-            <Clock3 size={13} />
+            <ClockIcon size={13} />
 
             <span>
               {formatTime(getScheduleStartTime(schedule))} -{" "}
@@ -562,12 +562,12 @@ function ScheduleItem({ schedule, selected, now, attendanceStatus, onClick }) {
           >
             {isOnline ? (
               <>
-                <Monitor size={12} />
+                <MonitorIcon size={12} />
                 <span>Online</span>
               </>
             ) : (
               <>
-                <MapPin size={12} />
+                <MapPinIcon size={12} />
                 <span>Offline</span>
               </>
             )}
@@ -687,7 +687,7 @@ function EmptySchedule() {
           text-foreground-muted
         "
       >
-        <CalendarDays size={22} />
+        <CalendarBlankIcon size={22} />
       </div>
 
       <h3

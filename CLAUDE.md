@@ -5,11 +5,11 @@ Aplikasi mentor UKAI Syndrome: dashboard, jadwal, absensi mentor & peserta, tuka
 **Sedang direfactor total**: 9 menu → 3 (Hari Ini, Jadwal, Kelas), tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`. Kode dan menu yang ada sekarang hanya referensi.
 
 ## Arsitektur (kode saat ini)
-- React 19 + CRA, react-router-dom 7, fetch wrapper `src/utils/api.js`, Tailwind, lucide-react, recharts, jspdf.
+- React 19 + CRA, react-router-dom 7, fetch wrapper `src/utils/api.js`, Tailwind, @phosphor-icons/react (ikon), recharts, jspdf.
 - Backend: Flask `../api-ukai-syndrome` (jadwal v1, absensi, `/booster/mentor/me`).
-- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes>/{pages,components,hooks,services,utils,context}` dan `src/shared/{ui,lib,hooks}` untuk yang dipakai lintas fitur. Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`.
+- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes|ui-kit>/{pages,components,hooks,services,utils,context}` `src/shared/{ui,lib,hooks}` untuk yang dipakai lintas fitur, dan `src/app/layout` untuk bingkai aplikasi (menu di `navigation.js`). Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`. Komponen baru di `shared/ui` ikut ditampilkan di `features/ui-kit` (`/ui`, hanya development).
 - Struktur lama: `pages/` → `hooks/` → `services/`, UI di `components/ui/`. Tidak ditambah; dihapus bertahap setelah penggantinya disetujui.
-- Halaman baru dibungkus kelas `theme-ukai` (font, fokus, `card` gelap; `src/index.css`).
+- Halaman tampil di dalam `shared/ui/PageFrame`; judul & tombolnya lewat `<PageHero>`. Halaman tanpa bingkai (Login) dibungkus kelas `theme-ukai` (fokus, reduced-motion).
 - Booster: `src/utils/target.js` (`getBoosterName` = fallback nama setelah kelas/kelompok, `getClassFilterKey`); picker kelas+booster di `services/participantService.js` (id booster berprefix `b`).
 
 ## Aturan kerja (wajib)

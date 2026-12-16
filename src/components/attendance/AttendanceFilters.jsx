@@ -1,4 +1,7 @@
-import { Search, RotateCcw } from "lucide-react";
+import {
+  ArrowCounterClockwiseIcon,
+  MagnifyingGlassIcon,
+} from "@phosphor-icons/react";
 
 import Input from "../ui/Input";
 import Select from "../ui/Select";
@@ -20,7 +23,7 @@ export default function AttendanceFilters({
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.5fr)_180px_180px_180px_auto]">
         {/* Search */}
         <div className="relative">
-          <Search
+          <MagnifyingGlassIcon
             size={17}
             className="
               pointer-events-none
@@ -77,7 +80,7 @@ export default function AttendanceFilters({
 
         {/* Reset */}
         <Button type="button" variant="outline" onClick={onReset}>
-          <RotateCcw size={16} />
+          <ArrowCounterClockwiseIcon size={16} />
           Reset
         </Button>
       </div>

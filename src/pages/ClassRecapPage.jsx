@@ -1,12 +1,12 @@
 import {
-  AlertCircle,
-  BookOpen,
-  CalendarRange,
-  FileDown,
-  RefreshCw,
-  Search,
-  Users,
-} from "lucide-react";
+  ArrowsClockwiseIcon,
+  BookOpenIcon,
+  CalendarDotsIcon,
+  FilePdfIcon,
+  MagnifyingGlassIcon,
+  UsersIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import Card from "../components/ui/Card";
@@ -138,7 +138,6 @@ export default function ClassRecapPage() {
     <div className="space-y-5">
       <PageHeader
         title="Rekap Kelas"
-        description="Rekap kehadiran peserta pada kelas yang Anda walikan, pertemuan online dan offline."
         action={
           <div className="flex w-full gap-2 sm:w-auto">
             <Button
@@ -148,7 +147,7 @@ export default function ClassRecapPage() {
               disabled={loadingClasses || loading || !selectedClass}
               className="flex-1 sm:flex-none"
             >
-              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+              <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
               Refresh
             </Button>
             <Button
@@ -157,7 +156,7 @@ export default function ClassRecapPage() {
               disabled={!selectedClass || loading || exporting || !rows.length}
               className="flex-1 sm:flex-none"
             >
-              <FileDown size={15} />
+              <FilePdfIcon size={15} />
               {exporting ? "Mengunduh..." : "Export PDF"}
             </Button>
           </div>
@@ -170,7 +169,7 @@ export default function ClassRecapPage() {
         </Card>
       ) : classes.length === 0 ? (
         <Card className="flex min-h-[200px] flex-col items-center justify-center p-6 text-center">
-          <AlertCircle size={30} className="text-foreground-muted" />
+          <WarningCircleIcon size={30} className="text-foreground-muted" />
           <p className="mt-3 text-sm font-medium text-foreground">
             {error ? "Gagal memuat kelas" : "Anda bukan wali kelas"}
           </p>
@@ -190,14 +189,14 @@ export default function ClassRecapPage() {
 
           {error && (
             <Card className="flex items-start gap-3 border-danger/20 bg-danger-light p-4">
-              <AlertCircle size={18} className="mt-0.5 shrink-0 text-danger" />
+              <WarningCircleIcon size={18} className="mt-0.5 shrink-0 text-danger" />
               <p className="text-sm text-danger">{error}</p>
             </Card>
           )}
 
           {!selectedClass ? (
             <Card className="flex min-h-[260px] flex-col items-center justify-center p-6 text-center">
-              <BookOpen size={32} className="text-foreground-muted" />
+              <BookOpenIcon size={32} className="text-foreground-muted" />
               <p className="mt-3 text-sm font-medium text-foreground">
                 Pilih kelas terlebih dahulu
               </p>
@@ -240,12 +239,12 @@ function RecapSummary({ meta, bulan, onBulanChange, disabled }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="grid flex-1 gap-3 sm:grid-cols-3 lg:max-w-[640px]">
           <SummaryItem
-            icon={Users}
+            icon={UsersIcon}
             label="Total peserta"
             value={meta?.total_peserta ?? 0}
           />
           <SummaryItem
-            icon={CalendarRange}
+            icon={CalendarDotsIcon}
             label="Kehadiran (terlaksana)"
             value={
               <Badge variant={persentaseVariant(persentase)}>
@@ -254,7 +253,7 @@ function RecapSummary({ meta, bulan, onBulanChange, disabled }) {
             }
           />
           <SummaryItem
-            icon={CalendarRange}
+            icon={CalendarDotsIcon}
             label="Kehadiran (keseluruhan)"
             value={`${persentaseKeseluruhan}%`}
           />
@@ -333,7 +332,7 @@ function RecapTable({ rows }) {
           </p>
         </div>
         <div className="relative w-full sm:w-[280px]">
-          <Search
+          <MagnifyingGlassIcon
             size={15}
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
           />
@@ -350,7 +349,7 @@ function RecapTable({ rows }) {
 
       {filteredRows.length === 0 ? (
         <div className="flex min-h-[220px] flex-col items-center justify-center p-6 text-center">
-          <Users size={32} className="text-foreground-muted" />
+          <UsersIcon size={32} className="text-foreground-muted" />
           <p className="mt-3 text-sm font-medium text-foreground">
             Tidak ada peserta
           </p>

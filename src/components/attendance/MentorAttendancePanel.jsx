@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  AlertCircle,
-  CalendarDays,
-  Camera,
-  CheckCircle2,
-  Clock3,
-  LogIn,
-  LogOut,
-  MapPin,
-  RefreshCw,
-  X,
-} from "lucide-react";
+  ArrowsClockwiseIcon,
+  CalendarBlankIcon,
+  CameraIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  MapPinIcon,
+  SignInIcon,
+  SignOutIcon,
+  WarningCircleIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 import Button from "../ui/Button";
@@ -133,7 +133,7 @@ export default function MentorAttendancePanel({
   if (!schedule) {
     return (
       <Card className="flex min-h-[350px] flex-col items-center justify-center p-6 text-center">
-        <CalendarDays size={32} className="text-foreground-muted" />
+        <CalendarBlankIcon size={32} className="text-foreground-muted" />
         <h2 className="mt-3 text-sm font-semibold text-foreground">
           Pilih jadwal
         </h2>
@@ -190,7 +190,7 @@ export default function MentorAttendancePanel({
         </div>
 
         <div className="mt-2 flex items-center gap-2 text-xs text-foreground-secondary">
-          <Clock3 size={14} />
+          <ClockIcon size={14} />
           <span>
             {formatTime(getScheduleStartTime(schedule))} -{" "}
             {formatTime(getScheduleEndTime(schedule))} WIB
@@ -318,7 +318,7 @@ function CompletedAttendanceState({ attendanceDetail }) {
   return (
     <div className="rounded-xl border border-success/30 bg-success-light p-4">
       <div className="flex items-start gap-3">
-        <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-success" />
+        <CheckCircleIcon size={22} className="mt-0.5 shrink-0 text-success" />
 
         <div className="min-w-0">
           <p className="text-sm font-semibold text-success">Absensi selesai</p>
@@ -349,7 +349,7 @@ function CompletedAttendanceState({ attendanceDetail }) {
 function UpcomingNotice({ schedule }) {
   return (
     <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning-light p-3">
-      <Clock3 size={17} className="mt-0.5 shrink-0 text-warning" />
+      <ClockIcon size={17} className="mt-0.5 shrink-0 text-warning" />
 
       <div className="min-w-0">
         <p className="text-sm font-semibold text-warning">
@@ -368,7 +368,7 @@ function UpcomingNotice({ schedule }) {
 function FinishedNotice() {
   return (
     <div className="flex items-start gap-3 rounded-xl border border-border bg-background-tertiary p-3">
-      <AlertCircle
+      <WarningCircleIcon
         size={17}
         className="mt-0.5 shrink-0 text-foreground-muted"
       />
@@ -396,7 +396,7 @@ function LocationSection({
     <div className="rounded-xl border border-border p-3">
       <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background-tertiary text-foreground-muted">
-          <MapPin size={17} />
+          <MapPinIcon size={17} />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -422,9 +422,9 @@ function LocationSection({
           disabled={locationLoading || submitting}
         >
           {locationLoading ? (
-            <RefreshCw size={14} className="animate-spin" />
+            <ArrowsClockwiseIcon size={14} className="animate-spin" />
           ) : (
-            <MapPin size={14} />
+            <MapPinIcon size={14} />
           )}
           {location ? "Perbarui" : "Ambil"}
         </Button>
@@ -618,7 +618,7 @@ function EvidenceSection({ evidence, submitting, onEvidenceChange }) {
         <div className="flex items-center justify-between border-b border-border px-3 py-3">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-foreground-muted">
-              <Camera size={16} />
+              <CameraIcon size={16} />
             </div>
 
             <div>
@@ -635,7 +635,7 @@ function EvidenceSection({ evidence, submitting, onEvidenceChange }) {
             className="flex h-8 w-8 items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-card hover:text-foreground"
             aria-label="Tutup kamera"
           >
-            <X size={17} />
+            <XIcon size={17} />
           </button>
         </div>
 
@@ -678,7 +678,7 @@ function EvidenceSection({ evidence, submitting, onEvidenceChange }) {
     <div className="rounded-xl border border-border p-3">
       <div className="flex items-start gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background-tertiary text-foreground-muted">
-          <Camera size={17} />
+          <CameraIcon size={17} />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -708,7 +708,7 @@ function EvidenceSection({ evidence, submitting, onEvidenceChange }) {
         disabled={submitting}
         className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-background-tertiary disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <Camera size={15} />
+        <CameraIcon size={15} />
         {evidence ? "Ambil Ulang Foto" : "Buka Kamera"}
       </button>
 
@@ -746,7 +746,7 @@ function CheckInButton({
       onClick={onCheckIn}
       disabled={submitting || !canCheckIn || missingRequiredData}
     >
-      <LogIn size={16} />
+      <SignInIcon size={16} />
       {submitting ? "Memproses..." : label}
     </Button>
   );
@@ -801,7 +801,7 @@ function CheckOutButton({
         onClick={handleCheckOut}
         disabled={!isEnabled}
       >
-        <LogOut size={16} />
+        <SignOutIcon size={16} />
         {submitting ? "Memproses..." : label}
       </Button>
 

@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import Toast from "../components/ui/Toast";
+import Toast from "../shared/ui/Toast";
 
 const ToastContext = createContext(null);
 

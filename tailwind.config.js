@@ -33,6 +33,16 @@ export default {
         surface: "var(--surface)",
         line: "var(--line)",
         "danger-50": "var(--danger-50)",
+        "brand-dark": "var(--brand-dark)",
+        "brand-50": "var(--brand-50)",
+        "brand-text": "var(--brand-text)",
+        "fg-muted": "var(--fg-muted)",
+        "success-50": "var(--success-50)",
+        "success-text": "var(--success-text)",
+        "info-50": "var(--info-50)",
+        "info-text": "var(--info-text)",
+        "warning-50": "var(--warning-50)",
+        "warning-text": "var(--warning-text)",
         "danger-text": "var(--danger-text)",
 
         background: "var(--background)",
@@ -64,12 +74,6 @@ export default {
 
         info: "var(--info)",
         "info-light": "var(--info-light)",
-
-        sidebar: "var(--sidebar)",
-        "sidebar-foreground": "var(--sidebar-foreground)",
-        "sidebar-foreground-active": "var(--sidebar-foreground-active)",
-        "sidebar-hover": "var(--sidebar-hover)",
-        "sidebar-border": "var(--sidebar-border)",
       },
 
       borderRadius: {

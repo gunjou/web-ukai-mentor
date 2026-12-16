@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowsClockwiseIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -70,7 +70,6 @@ export default function MentorAttendancePage() {
 
       <PageHeader
         title="Absensi Mentor"
-        description="Lakukan check-in dan check-out untuk jadwal mengajar Anda."
         action={
           <Button
             type="button"
@@ -79,7 +78,7 @@ export default function MentorAttendancePage() {
             disabled={loading}
             className="w-full sm:w-auto"
           >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+            <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
             Refresh
           </Button>
         }
@@ -112,7 +111,7 @@ export default function MentorAttendancePage() {
             text-center
           "
         >
-          <AlertCircle size={32} className="text-danger" />
+          <WarningCircleIcon size={32} className="text-danger" />
 
           <h2
             className="
@@ -136,7 +135,7 @@ export default function MentorAttendancePage() {
           </p>
 
           <Button className="mt-4" onClick={loadSchedules} disabled={loading}>
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+            <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
             Coba Lagi
           </Button>
         </Card>

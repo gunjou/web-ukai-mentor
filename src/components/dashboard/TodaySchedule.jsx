@@ -1,4 +1,9 @@
-import { Clock3, Users, ArrowRight, CalendarDays } from "lucide-react";
+import {
+  ArrowRightIcon,
+  CalendarBlankIcon,
+  ClockIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
 import Card from "../ui/Card";
@@ -47,7 +52,7 @@ export default function TodaySchedule({ schedules = [] }) {
           "
         >
           Lihat semua
-          <ArrowRight size={14} />
+          <ArrowRightIcon size={14} />
         </Link>
       </div>
 
@@ -70,7 +75,7 @@ export default function TodaySchedule({ schedules = [] }) {
             text-center
           "
         >
-          <CalendarDays size={28} className="text-foreground-muted" />
+          <CalendarBlankIcon size={28} className="text-foreground-muted" />
 
           <p className="mt-3 text-sm font-medium text-foreground">
             Tidak ada jadwal
@@ -137,7 +142,7 @@ function ScheduleItem({ schedule }) {
           dark:text-primary-400
         "
       >
-        <Clock3 size={18} />
+        <ClockIcon size={18} />
       </div>
 
       {/* CONTENT */}
@@ -186,7 +191,7 @@ function ScheduleItem({ schedule }) {
           </span>
 
           <span className="flex items-center gap-1 text-xs text-foreground-muted">
-            <Users size={12} />
+            <UsersIcon size={12} />
 
             {schedule.nama_kelas || getBoosterName(schedule) ? "Peserta" : "-"}
           </span>

@@ -1,4 +1,4 @@
-import { Users } from "lucide-react";
+import { UsersIcon } from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -21,7 +21,7 @@ export default function ParticipantSummary({ meta, selectedClass }) {
             dark:text-primary-400
           "
         >
-          <Users size={20} />
+          <UsersIcon size={20} />
         </div>
 
         <div className="min-w-0">

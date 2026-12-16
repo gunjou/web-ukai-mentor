@@ -1,9 +1,9 @@
 import {
-  Clock3,
-  CalendarDays,
-  UserRound,
-  BriefcaseBusiness,
-} from "lucide-react";
+  BriefcaseIcon,
+  CalendarBlankIcon,
+  ClockIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 
 import Modal from "../ui/Modal";
 import Badge from "../ui/Badge";
@@ -136,36 +136,36 @@ export default function AttendanceDetailModal({
         {/* Detail Grid */}
         <div className="grid gap-5 sm:grid-cols-2">
           <DetailItem
-            icon={CalendarDays}
+            icon={CalendarBlankIcon}
             label="Tanggal"
             value={formatDate(attendance.date)}
           />
 
           <DetailItem
-            icon={BriefcaseBusiness}
+            icon={BriefcaseIcon}
             label="Shift"
             value={attendance.shift}
           />
 
           <DetailItem
-            icon={Clock3}
+            icon={ClockIcon}
             label="Jadwal"
             value={attendance.schedule}
           />
 
           <DetailItem
-            icon={Clock3}
+            icon={ClockIcon}
             label="Jam Masuk"
             value={attendance.checkIn ? formatTime(attendance.checkIn) : "-"}
           />
 
           <DetailItem
-            icon={Clock3}
+            icon={ClockIcon}
             label="Jam Pulang"
             value={attendance.checkOut ? formatTime(attendance.checkOut) : "-"}
           />
 
-          <DetailItem icon={UserRound} label="Status" value={status.label} />
+          <DetailItem icon={UserIcon} label="Status" value={status.label} />
         </div>
       </div>
     </Modal>

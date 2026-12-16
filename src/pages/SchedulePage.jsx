@@ -1,4 +1,8 @@
-import { CalendarDays, FileDown, RefreshCw } from "lucide-react";
+import {
+  ArrowsClockwiseIcon,
+  CalendarBlankIcon,
+  FilePdfIcon,
+} from "@phosphor-icons/react";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -597,7 +601,6 @@ export default function SchedulePage() {
 
       <AppPageHeader
         title="Jadwal Pertemuan"
-        description="Kelola dan pantau jadwal pertemuan kelas."
         action={
           <div className="flex items-center gap-2">
             {isWaliKelas && (
@@ -606,7 +609,7 @@ export default function SchedulePage() {
                 onClick={handleExportPdf}
                 disabled={loading || exporting}
               >
-                <FileDown size={16} />
+                <FilePdfIcon size={16} />
                 {exporting ? "Mengexport..." : "Export PDF"}
               </Button>
             )}
@@ -616,7 +619,7 @@ export default function SchedulePage() {
               onClick={handleRefresh}
               disabled={loading}
             >
-              <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
+              <ArrowsClockwiseIcon size={16} className={loading ? "animate-spin" : ""} />
               Refresh
             </Button>
           </div>
@@ -663,7 +666,7 @@ export default function SchedulePage() {
               text-danger
             "
           >
-            <CalendarDays size={22} />
+            <CalendarBlankIcon size={22} />
           </div>
 
           <h2

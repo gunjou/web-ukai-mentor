@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, Clock3, FileText } from "lucide-react";
+import {
+  CalendarBlankIcon,
+  ClockIcon,
+  FileTextIcon,
+} from "@phosphor-icons/react";
 
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
@@ -209,7 +213,7 @@ export default function AttendanceCorrectionModal({
           </label>
 
           <div className="relative">
-            <CalendarDays
+            <CalendarBlankIcon
               size={17}
               className="
                 pointer-events-none
@@ -247,7 +251,7 @@ export default function AttendanceCorrectionModal({
             </label>
 
             <div className="relative">
-              <Clock3
+              <ClockIcon
                 size={17}
                 className="
                   pointer-events-none
@@ -285,7 +289,7 @@ export default function AttendanceCorrectionModal({
             </label>
 
             <div className="relative">
-              <Clock3
+              <ClockIcon
                 size={17}
                 className="
                   pointer-events-none
@@ -347,7 +351,7 @@ export default function AttendanceCorrectionModal({
           </label>
 
           <div className="relative">
-            <FileText
+            <FileTextIcon
               size={17}
               className="
                 pointer-events-none

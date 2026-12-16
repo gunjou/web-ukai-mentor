@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock3 } from "lucide-react";
+import { CheckCircleIcon, ClockIcon } from "@phosphor-icons/react";
 
 import {
   getScheduleStartTime,
@@ -66,7 +66,7 @@ export default function MentorScheduleItem({
             }
           `}
         >
-          <Clock3 size={17} />
+          <ClockIcon size={17} />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export default function MentorScheduleItem({
                     text-success
                   "
               >
-                <CheckCircle2 size={11} />
+                <CheckCircleIcon size={11} />
                 Check-in
               </span>
             )}
@@ -112,7 +112,7 @@ export default function MentorScheduleItem({
                     text-foreground-muted
                   "
               >
-                <CheckCircle2 size={11} />
+                <CheckCircleIcon size={11} />
                 Selesai
               </span>
             )}

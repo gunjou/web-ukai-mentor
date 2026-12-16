@@ -2,8 +2,8 @@
 
 Tujuan: satu standar tampilan lintas aplikasi UKAI. Komponen boleh berbeda, **style tetap sama**.
 Sumber: `../web-ukai-syndrome` branch `main`, commit `c9da80e` (`docs/UI-STYLE.md`, `docs/UI-STANDARD.md`, `src/components/ui`), dibaca 2026-12-16.
-Cara melihat acuan tanpa pindah branch: `git -C ../web-ukai-syndrome show main:<path>`; contoh hidup: route `/komponen-ui`.
-Berlaku untuk halaman hasil refactor (`SCOPE.md`). Halaman lama tidak diubah gayanya.
+Cara melihat acuan tanpa pindah branch: `git -C ../web-ukai-syndrome show main:<path>`; contoh hidup: route `/komponen-ui`. Contoh hidup aplikasi ini: `/ui` (khusus development), komponennya di `src/shared/ui`.
+Berlaku untuk halaman hasil refactor (`SCOPE.md`). Isi halaman lama tidak diubah gayanya, tetapi bingkai, huruf, dan warna netralnya sudah ikut token ini.
 
 ## Aturan utama
 1. **Nama token, warna, ukuran, dan radius sama** dengan acuan. Kode komponen ditulis sendiri di sini, tidak disalin.
@@ -42,7 +42,7 @@ Tidak ada di acuan; palet di bawah khusus aplikasi ini. Tema terang tetap sama d
 - Pilihan user disimpan di `localStorage` kunci `ukai-mentor-theme` (`light`/`dark`) dan dipakai saat dibuka lagi. Nilai lain atau storage tidak tersedia → terang.
 - Kunci lama `kasvero-theme` tidak dibaca: kode lama mengisinya otomatis dari setelan perangkat, jadi isinya belum tentu pilihan user.
 - Tema dipasang sebelum halaman tampil, supaya tidak berkedip terang dulu. Keluar akun tidak menghapus pilihan tema.
-- Tombol ganti tema di header, berlabel.
+- Tombol ganti tema di header, ikon saja dengan label untuk pembaca layar dan tooltip.
 
 **Cara kerja**: kelas `dark` di `<html>` mengganti nilai token (variabel CSS). Halaman cukup memakai token; `dark:` di halaman hanya untuk pengecualian yang tidak bisa ditangani token.
 
@@ -87,7 +87,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 ## Kerangka halaman ("bingkai brand")
 - Sidebar merah 252px + hero merah membentuk satu bingkai. Area kerja `surface` bersudut kiri-atas membulat (28px HP, 36px desktop), kartu pertama menimpa hero 48px.
 - Sidebar: logo + "Syndrome Ukai", keterangan "Mentor". Menu aktif = pil kuning teks gelap. Watermark logo putih opacity .07.
-- Hero: judul = nama menu, ringkasan singkat, maksimal 1 tombol utama (+1 sekunder).
+- Hero: hanya judul (= nama menu) tanpa keterangan, maksimal 1 tombol utama (+1 sekunder). Kanan atas: notifikasi, tema, akun sebagai tombol bulat 40px seragam (di bawah 1280px pindah ke bar atas).
 - Halaman daftar setinggi layar, hanya isi daftar yang scroll. Halaman bukan daftar: area kerja yang scroll.
 
 | Lebar | Navigasi | Daftar data |
@@ -105,7 +105,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 - **Badge**: latar `*-50` + teks & garis senada. Kehadiran: HADIR `success`, IZIN `warning`, SAKIT `info`, ALPHA `danger`, belum absen `neutral`.
 - **Kartu jadwal**: blok tanggal kiri (hari, tanggal besar, bulan) dipisah garis putus-putus; kanan jam besar, badge tipe (ONLINE `info`, OFFLINE `brand`), mentor, chip kelas (maksimal 6, lalu "+N lainnya" yang bisa diklik). Terpilih/tujuan = nada kuning lembut.
 - **Modal**: kotak ikon 48px `accent-50` + eyebrow (konteks) + judul (aksi) + 1 kalimat keterangan. Isi scroll di dalam. Footer kanan: Batal, lalu aksi utama; hanya info → "Tutup". Esc/klik latar menutup, kecuali sedang menyimpan. Lebar: `sm` konfirmasi, `md` form pendek, `lg` form dengan daftar, `xl` detail.
-- **Lapisan**: modal 60, modal di dalam modal 70, dropdown & pratinjau 80, konfirmasi 90, toast 100.
+- **Lapisan**: modal, konfirmasi, dan laci memakai `<dialog>` (selalu teratas, tanpa z-index); dropdown & pratinjau 80, toast 100 (sementara 10000, di atas modal lama). Error saat modal terbuka tampil sebagai alert di dalam modal, karena toast tertutup modal.
 - **Memuat**: skeleton berbentuk isi; spinner hanya di tombol. **Kosong**: apa yang terjadi + saran. **Gagal**: alert + "Coba Lagi".
 - **Konfirmasi & toast**: buatan sendiri dengan gaya di atas, bukan `window.confirm`/`alert`.
 - Animasi singkat dan mati bila `prefers-reduced-motion`.
@@ -114,7 +114,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 Bahasa Indonesia, kalimat pendek. Tombol = kata kerja ("Simpan", "Ajukan Tukar"). Tidak campur Inggris di menu dan judul.
 
 ## Perbedaan yang disengaja
-- Ikon tetap `lucide-react` (sudah terpasang, bentuk garis serupa); acuan memakai `react-icons/fi`. Tidak menambah dependency.
+- Ikon memakai Phosphor (`@phosphor-icons/react`, impor nama berakhiran `Icon`), permintaan user 2026-12-16; acuan memakai `react-icons/fi`. Ketebalan: `bold` umum (bawaan di `index.js`), `fill` menu aktif & toast, `duotone` kepala modal.
 - Sakelar & kotak centang aktif memakai kuning. Komponen acuan masih merah, padahal aturannya sendiri melarang merah untuk status aktif.
 - Tombol check-in/out di HP boleh selebar layar agar mudah ditekan.
 - Login memakai isian dan tombol Masuk yang menyatu dalam satu bingkai, dengan proporsi dibalik: 60% `brand`, 30% netral, 10% `accent` (permintaan user 2026-12-16); form lain tetap mengikuti standar di atas.

@@ -1,4 +1,10 @@
-import { MapPin, Video, CalendarClock, Layers3, Paperclip } from "lucide-react";
+import {
+  CalendarDotsIcon,
+  MapPinIcon,
+  PaperclipIcon,
+  StackIcon,
+  VideoCameraIcon,
+} from "@phosphor-icons/react";
 
 import {
   formatTime,
@@ -133,11 +139,11 @@ export default function ScheduleEvent({
 
       <div className="flex items-start gap-1.5">
         {isMixed ? (
-          <Layers3 size={13} className="mt-0.5 shrink-0" />
+          <StackIcon size={13} className="mt-0.5 shrink-0" />
         ) : isOnline ? (
-          <Video size={13} className="mt-0.5 shrink-0" />
+          <VideoCameraIcon size={13} className="mt-0.5 shrink-0" />
         ) : (
-          <MapPin size={13} className="mt-0.5 shrink-0" />
+          <MapPinIcon size={13} className="mt-0.5 shrink-0" />
         )}
 
         <div className="min-w-0 flex-1">
@@ -156,7 +162,7 @@ export default function ScheduleEvent({
                 title={`${lampiranCount} materi terlampir`}
                 aria-label={`${lampiranCount} materi terlampir`}
               >
-                <Paperclip size={9} />
+                <PaperclipIcon size={9} />
                 {lampiranCount}
               </span>
             )}

@@ -1,12 +1,12 @@
 import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  BookOpenCheck,
-  PieChart as PieChartIcon,
-  RefreshCw,
-  Search,
-} from "lucide-react";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowsClockwiseIcon,
+  BookOpenTextIcon,
+  ChartPieSliceIcon,
+  MagnifyingGlassIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -88,7 +88,6 @@ export default function MateriProgressPage() {
     <div className="space-y-5">
       <PageHeader
         title="Progress Materi"
-        description="Monitor progress materi peserta berdasarkan paket kelas."
         action={
           <Button
             type="button"
@@ -97,7 +96,7 @@ export default function MateriProgressPage() {
             disabled={loadingClasses || loading || !selectedClass}
             className="w-full sm:w-auto"
           >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+            <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
             Refresh
           </Button>
         }
@@ -109,7 +108,7 @@ export default function MateriProgressPage() {
         </Card>
       ) : classes.length === 0 ? (
         <Card className="flex min-h-[200px] flex-col items-center justify-center p-6 text-center">
-          <AlertCircle size={30} className="text-foreground-muted" />
+          <WarningCircleIcon size={30} className="text-foreground-muted" />
           <p className="mt-3 text-sm font-medium text-foreground">
             Belum ada kelas
           </p>
@@ -127,7 +126,7 @@ export default function MateriProgressPage() {
 
           {error && (
             <Card className="flex items-start gap-3 border-danger/20 bg-danger-light p-4">
-              <AlertCircle size={18} className="mt-0.5 shrink-0 text-danger" />
+              <WarningCircleIcon size={18} className="mt-0.5 shrink-0 text-danger" />
               <p className="text-sm text-danger">{error}</p>
             </Card>
           )}
@@ -220,7 +219,7 @@ function MateriChart({ progress, hasData }) {
     <div className="border-b border-border px-5 py-5">
       <div className="mb-4 flex items-start gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
-          <PieChartIcon size={18} />
+          <ChartPieSliceIcon size={18} />
         </div>
         <div>
           <h4 className="text-sm font-semibold text-foreground">
@@ -306,7 +305,7 @@ function MateriTable({ rows }) {
           </p>
         </div>
         <div className="relative w-full sm:w-[280px]">
-          <Search
+          <MagnifyingGlassIcon
             size={15}
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
           />
@@ -321,7 +320,7 @@ function MateriTable({ rows }) {
       </div>
       {total === 0 ? (
         <div className="flex min-h-[220px] flex-col items-center justify-center p-6 text-center">
-          <BookOpenCheck size={32} className="text-foreground-muted" />
+          <BookOpenTextIcon size={32} className="text-foreground-muted" />
           <p className="mt-3 text-sm font-medium text-foreground">
             Tidak ada peserta
           </p>
@@ -468,7 +467,7 @@ function Pagination({
           disabled={currentPage <= 1}
           onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
         >
-          <ArrowLeft size={14} />
+          <ArrowLeftIcon size={14} />
         </PaginationButton>
         {pages.map((page) => (
           <button
@@ -491,7 +490,7 @@ function Pagination({
             setCurrentPage((page) => Math.min(totalPages, page + 1))
           }
         >
-          <ArrowRight size={14} />
+          <ArrowRightIcon size={14} />
         </PaginationButton>
       </div>
     </div>

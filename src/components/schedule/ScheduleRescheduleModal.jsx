@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { CalendarClock, CalendarDays, Clock3 } from "lucide-react";
+import {
+  CalendarBlankIcon,
+  CalendarDotsIcon,
+  ClockIcon,
+} from "@phosphor-icons/react";
 
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
@@ -235,7 +239,7 @@ export default function ScheduleRescheduleModal({
       onClose={handleClose}
       title="Reschedule Jadwal"
       description="Ubah tanggal dan waktu pertemuan."
-      icon={CalendarClock}
+      icon={CalendarDotsIcon}
       size="md"
       closeOnBackdrop={!saving}
       closeOnEscape={!saving}
@@ -265,7 +269,7 @@ export default function ScheduleRescheduleModal({
             loading={saving}
             disabled={saving}
           >
-            <CalendarClock size={16} />
+            <CalendarDotsIcon size={16} />
             Simpan Reschedule
           </Button>
         </div>
@@ -338,7 +342,7 @@ export default function ScheduleRescheduleModal({
               gap-2
             "
           >
-            <Clock3 size={15} className="text-foreground-muted" />
+            <ClockIcon size={15} className="text-foreground-muted" />
 
             <p
               className="
@@ -377,7 +381,7 @@ export default function ScheduleRescheduleModal({
               </label>
 
               <div className="relative">
-                <CalendarDays
+                <CalendarBlankIcon
                   size={16}
                   className="
                     pointer-events-none

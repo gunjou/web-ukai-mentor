@@ -1,4 +1,4 @@
-import { RotateCcw } from "lucide-react";
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 
 import Button from "../ui/Button";
 
@@ -122,7 +122,7 @@ export default function ScheduleFilters({
           "
           title="Reset filter"
         >
-          <RotateCcw size={13} className={hasFilter ? "" : "opacity-50"} />
+          <ArrowCounterClockwiseIcon size={13} className={hasFilter ? "" : "opacity-50"} />
 
           <span className="hidden sm:inline">Reset</span>
         </Button>

@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 import { cn } from "../../utils/cn";
@@ -68,9 +68,9 @@ export default function AttendanceStatCard({
       {trend !== undefined && (
         <div className="mt-4 flex items-center gap-1 text-xs">
           {positive ? (
-            <ArrowUpRight size={14} className="text-success" />
+            <ArrowUpRightIcon size={14} className="text-success" />
           ) : (
-            <ArrowDownRight size={14} className="text-danger" />
+            <ArrowDownRightIcon size={14} className="text-danger" />
           )}
 
           <span

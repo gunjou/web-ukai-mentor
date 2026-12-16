@@ -1,4 +1,8 @@
-import { AlertCircle, RefreshCw, FileDown } from "lucide-react";
+import {
+  ArrowsClockwiseIcon,
+  FilePdfIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -84,7 +88,6 @@ export default function AttendancePage() {
 
       <PageHeader
         title="Kehadiran Peserta"
-        description="Kelola kehadiran peserta berdasarkan jadwal."
         action={
           <>
             <Button
@@ -94,7 +97,7 @@ export default function AttendancePage() {
               disabled={exportDisabled}
               className="w-full sm:w-auto"
             >
-              <FileDown size={15} />
+              <FilePdfIcon size={15} />
               Export PDF
             </Button>
 
@@ -105,7 +108,7 @@ export default function AttendancePage() {
               disabled={scheduleLoading || loading}
               className="w-full sm:w-auto"
             >
-              <RefreshCw
+              <ArrowsClockwiseIcon
                 size={15}
                 className={scheduleLoading || loading ? "animate-spin" : ""}
               />
@@ -142,7 +145,7 @@ export default function AttendancePage() {
             text-center
           "
         >
-          <AlertCircle size={32} className="text-danger" />
+          <WarningCircleIcon size={32} className="text-danger" />
 
           <h2
             className="
@@ -166,7 +169,7 @@ export default function AttendancePage() {
           </p>
 
           <Button className="mt-4" onClick={handleRefresh}>
-            <RefreshCw size={15} />
+            <ArrowsClockwiseIcon size={15} />
             Coba Lagi
           </Button>
         </Card>
@@ -182,7 +185,7 @@ export default function AttendancePage() {
             text-center
           "
         >
-          <AlertCircle size={30} className="text-foreground-muted" />
+          <WarningCircleIcon size={30} className="text-foreground-muted" />
 
           <p className="mt-3 text-sm font-medium text-foreground">
             Belum ada jadwal
@@ -225,7 +228,7 @@ export default function AttendancePage() {
                 p-4
               "
             >
-              <AlertCircle size={18} className="mt-0.5 shrink-0 text-danger" />
+              <WarningCircleIcon size={18} className="mt-0.5 shrink-0 text-danger" />
 
               <div>
                 <p className="text-sm font-medium text-danger">

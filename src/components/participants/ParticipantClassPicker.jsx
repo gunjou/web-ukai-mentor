@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown } from "lucide-react";
+import { BookOpenIcon, CaretDownIcon } from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -28,7 +28,7 @@ export default function ParticipantClassPicker({
               dark:text-primary-400
             "
           >
-            <BookOpen size={18} />
+            <BookOpenIcon size={18} />
           </div>
 
           <div>
@@ -82,7 +82,7 @@ export default function ParticipantClassPicker({
             )}
           </select>
 
-          <ChevronDown
+          <CaretDownIcon
             size={16}
             className="
               pointer-events-none

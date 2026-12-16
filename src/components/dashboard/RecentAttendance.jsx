@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3, UserRound } from "lucide-react";
+import { ArrowRightIcon, ClockIcon, UserIcon } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
 import Card from "../ui/Card";
@@ -89,7 +89,7 @@ export default function RecentAttendance({ participants = [] }) {
   "
         >
           Lihat semua
-          <ArrowRight size={14} />
+          <ArrowRightIcon size={14} />
         </Link>
       </div>
 
@@ -109,7 +109,7 @@ export default function RecentAttendance({ participants = [] }) {
             text-center
           "
         >
-          <UserRound size={30} className="text-foreground-muted" />
+          <UserIcon size={30} className="text-foreground-muted" />
 
           <p className="mt-3 text-sm font-medium text-foreground">
             Belum ada absensi
@@ -227,7 +227,7 @@ function AttendanceRow({ attendance }) {
 
       <td className="px-5 py-3.5">
         <div className="flex items-center gap-1.5 text-sm text-foreground-secondary">
-          <Clock3 size={14} />
+          <ClockIcon size={14} />
 
           <div>
             <p>{formatDate(attendance.check_in_at)}</p>

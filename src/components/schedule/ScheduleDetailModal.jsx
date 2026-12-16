@@ -1,14 +1,14 @@
 import {
-  CalendarDays,
-  Clock3,
-  MapPin,
-  Video,
-  CalendarClock,
-  FileText,
-  Layers3,
-  Paperclip,
-  ExternalLink,
-} from "lucide-react";
+  ArrowSquareOutIcon,
+  CalendarBlankIcon,
+  CalendarDotsIcon,
+  ClockIcon,
+  FileTextIcon,
+  MapPinIcon,
+  PaperclipIcon,
+  StackIcon,
+  VideoCameraIcon,
+} from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 
 import {
@@ -70,7 +70,7 @@ export default function ScheduleDetailModal({
           ? `${groups.length} jadwal, ${totalClasses} kelas`
           : `${totalClasses} kelas dalam satu waktu pertemuan`
       }
-      icon={CalendarDays}
+      icon={CalendarBlankIcon}
       size="md"
       contentClassName="max-h-[70vh]"
       footer={
@@ -108,7 +108,7 @@ export default function ScheduleDetailModal({
               text-info
             "
           >
-            <Layers3 size={18} />
+            <StackIcon size={18} />
           </div>
 
           <div className="min-w-0 flex-1">
@@ -191,7 +191,7 @@ export default function ScheduleDetailModal({
                   variant="outline"
                   onClick={() => onOpenMaterial(group)}
                 >
-                  <Paperclip size={14} />
+                  <PaperclipIcon size={14} />
                   Lampiran Materi
                 </Button>
               )}
@@ -332,18 +332,18 @@ function ScheduleClassCard({
 
       <div className="mt-4 space-y-2">
         <InfoRow
-          icon={FileText}
+          icon={FileTextIcon}
           label="Nama Mentor"
           value={schedule.nama_mentor || "-"}
         />
         <InfoRow
-          icon={CalendarDays}
+          icon={CalendarBlankIcon}
           label="Tanggal efektif"
           value={formatScheduleDate(scheduleDate)}
         />
 
         <InfoRow
-          icon={Clock3}
+          icon={ClockIcon}
           label="Waktu efektif"
           value={`
             ${formatTime(startTime)}
@@ -352,10 +352,10 @@ function ScheduleClassCard({
           `}
         />
 
-        <InfoRow icon={FileText} label="Topik" value={schedule.topik || "-"} />
+        <InfoRow icon={FileTextIcon} label="Topik" value={schedule.topik || "-"} />
 
         <InfoRow
-          icon={FileText}
+          icon={FileTextIcon}
           label="Catatan"
           value={schedule.catatan || "-"}
         />
@@ -377,7 +377,7 @@ function ScheduleClassCard({
           "
         >
           <div className="flex items-start gap-2.5">
-            <CalendarClock size={16} className="mt-0.5 shrink-0 text-warning" />
+            <CalendarDotsIcon size={16} className="mt-0.5 shrink-0 text-warning" />
 
             <div className="min-w-0">
               <p
@@ -469,7 +469,7 @@ function ScheduleClassCard({
             variant={rescheduled ? "outline" : "default"}
             onClick={() => onReschedule(schedule)}
           >
-            <CalendarClock size={14} />
+            <CalendarDotsIcon size={14} />
             {rescheduled ? "Ubah Reschedule" : "Reschedule"}
           </Button>
         )}
@@ -576,7 +576,7 @@ function MeetingTypeBadge({ type }) {
         }
       `}
     >
-      {isOffline ? <MapPin size={12} /> : <Video size={12} />}
+      {isOffline ? <MapPinIcon size={12} /> : <VideoCameraIcon size={12} />}
 
       {type}
     </div>
@@ -710,7 +710,7 @@ function GroupLampiranList({ group }) {
   return (
     <div className="mb-3 rounded-xl border border-success/30 bg-success-light/40 p-3">
       <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-success">
-        <Paperclip size={13} />
+        <PaperclipIcon size={13} />
         Lampiran Materi{items ? ` (${items.length})` : ""}
       </p>
 
@@ -721,7 +721,7 @@ function GroupLampiranList({ group }) {
       ) : (
         <ul className="space-y-1.5">
           {items.map((item) => {
-            const Icon = item.tipe_materi === "video" ? Video : FileText;
+            const Icon = item.tipe_materi === "video" ? VideoCameraIcon : FileTextIcon;
             const href = /^https?:\/\//.test(item.url_file || "") ? item.url_file : null;
             return (
               <li key={item.id_materi} className="flex items-center gap-2 text-sm">
@@ -734,7 +734,7 @@ function GroupLampiranList({ group }) {
                     className="inline-flex min-w-0 items-center gap-1 font-medium text-foreground hover:text-primary-600"
                   >
                     <span className="truncate">{item.judul}</span>
-                    <ExternalLink size={11} className="shrink-0" />
+                    <ArrowSquareOutIcon size={11} className="shrink-0" />
                   </a>
                 ) : (
                   <span className="truncate font-medium text-foreground">{item.judul}</span>

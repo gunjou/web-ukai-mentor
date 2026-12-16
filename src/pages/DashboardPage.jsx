@@ -1,6 +1,11 @@
-import { Users, UserCheck, Clock3, UserX } from "lucide-react";
+import {
+  ClockIcon,
+  UserCheckIcon,
+  UserMinusIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 
-import WelcomeHeader from "../components/dashboard/WelcomeHeader";
+import PageHero from "../shared/ui/PageHero";
 import AttendanceStatCard from "../components/dashboard/AttendanceStatCard";
 import AttendanceOverview from "../components/dashboard/AttendanceOverview";
 import TodaySchedule from "../components/dashboard/TodaySchedule";
@@ -58,7 +63,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-4">
-      <WelcomeHeader name={selectedSchedule?.nickname_mentor || "Mentor"} />
+      <PageHero title="Dashboard" />
       {/* ======================================
           ERROR
           ====================================== */}
@@ -113,7 +118,7 @@ export default function DashboardPage() {
                   ? "Peserta pada jadwal hari ini"
                   : "Tidak ada jadwal hari ini"
               }
-              icon={Users}
+              icon={UsersIcon}
               color="primary"
             />
 
@@ -125,7 +130,7 @@ export default function DashboardPage() {
                   ? "Kehadiran peserta"
                   : "Tidak ada jadwal hari ini"
               }
-              icon={UserCheck}
+              icon={UserCheckIcon}
               color="success"
             />
 
@@ -137,7 +142,7 @@ export default function DashboardPage() {
                   ? `${izin} izin · ${sakit} sakit`
                   : "Tidak ada jadwal hari ini"
               }
-              icon={Clock3}
+              icon={ClockIcon}
               color="warning"
             />
 
@@ -147,7 +152,7 @@ export default function DashboardPage() {
               description={
                 hasScheduleToday ? "Peserta alpha" : "Tidak ada jadwal hari ini"
               }
-              icon={UserX}
+              icon={UserMinusIcon}
               color="danger"
             />
           </div>

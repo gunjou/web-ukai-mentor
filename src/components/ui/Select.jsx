@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { cn } from "../../utils/cn";
 
 const Select = forwardRef(
@@ -57,7 +57,7 @@ const Select = forwardRef(
           {children}
         </select>
 
-        <ChevronDown
+        <CaretDownIcon
           size={18}
           className="
             pointer-events-none

@@ -1,117 +1,20 @@
-import { cn } from "../../utils/cn";
+import PageHero from "../../shared/ui/PageHero";
 
-export default function AppPageHeader({
-  title,
-  description,
-  icon: Icon,
-  action,
-  children,
-  className,
-}) {
+/*
+ * Jembatan halaman lama ke hero baru: judul pindah ke hero dan tombol lamanya
+ * disamakan bentuknya. Dihapus bersama halaman lama terakhir.
+ */
+export default function AppPageHeader({ title, action }) {
   return (
-    <header className={cn("w-full min-w-0", "mb-4 sm:mb-5 lg:mb-6", className)}>
-      <div
-        className="
-          flex
-          w-full
-          min-w-0
-          flex-col
-          gap-3
-          sm:gap-4
-          lg:flex-row
-          lg:items-center
-          lg:justify-between
-        "
-      >
-        {/* =====================================
-            LEFT
-            ===================================== */}
-
-        <div className="flex min-w-0 flex-1 items-start gap-3">
-          {/* ICON */}
-
-          {Icon && (
-            <div
-              className="
-                flex
-                h-10
-                w-10
-                shrink-0
-                items-center
-                justify-center
-                rounded-xl
-                bg-primary-50
-                text-primary-600
-                dark:bg-primary-900/30
-                dark:text-primary-400
-              "
-            >
-              <Icon size={20} />
-            </div>
-          )}
-
-          {/* TITLE + DESCRIPTION */}
-
-          <div className="min-w-0 flex-1">
-            <h1
-              className="
-                break-words
-                text-lg
-                font-bold
-                leading-tight
-                tracking-tight
-                text-foreground
-
-                sm:text-xl
-                lg:text-2xl
-              "
-            >
-              {title}
-            </h1>
-
-            {description && (
-              <p
-                className="
-                  mt-1
-                  max-w-2xl
-                  text-xs
-                  leading-relaxed
-                  text-foreground-secondary
-
-                  sm:text-sm
-                "
-              >
-                {description}
-              </p>
-            )}
-
-            {children}
-          </div>
-        </div>
-
-        {/* =====================================
-            ACTION
-            ===================================== */}
-
-        {action && (
-          <div
-            className="
-              flex
-              w-full
-              min-w-0
-              flex-wrap
-              items-center
-              gap-2
-
-              lg:w-auto
-              lg:shrink-0
-              lg:justify-end
-            "
-          >
+    <PageHero
+      title={title}
+      action={
+        action && (
+          <div className="flex flex-wrap gap-2 [&_.bg-primary-500]:bg-accent [&_.bg-primary-500]:text-ink [&_button]:h-10 [&_button]:!w-auto [&_button]:!flex-none [&_button]:rounded-full [&_button]:bg-card [&_button]:font-semibold [&_button]:text-fg">
             {action}
           </div>
-        )}
-      </div>
-    </header>
+        )
+      }
+    />
   );
 }

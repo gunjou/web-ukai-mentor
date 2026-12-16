@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react";
 
 import { cn } from "../../utils/cn";
 
@@ -271,7 +271,7 @@ export default function Modal({
                   "
                   aria-label="Tutup modal"
                 >
-                  <X size={18} />
+                  <XIcon size={18} />
                 </button>
               )}
             </div>

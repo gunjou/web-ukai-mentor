@@ -1,10 +1,10 @@
 import {
-  Users,
-  CheckCircle2,
-  FileCheck2,
-  HeartPulse,
-  XCircle,
-} from "lucide-react";
+  CheckCircleIcon,
+  FileTextIcon,
+  HeartbeatIcon,
+  UsersIcon,
+  XCircleIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -13,35 +13,35 @@ export default function AttendanceSummary({ meta }) {
     {
       label: "Total",
       value: meta?.total ?? 0,
-      icon: Users,
+      icon: UsersIcon,
       iconClass: "text-blue-500",
       bgClass: "bg-blue-50",
     },
     {
       label: "Hadir",
       value: meta?.hadir ?? 0,
-      icon: CheckCircle2,
+      icon: CheckCircleIcon,
       iconClass: "text-green-500",
       bgClass: "bg-green-50",
     },
     {
       label: "Izin",
       value: meta?.izin ?? 0,
-      icon: FileCheck2,
+      icon: FileTextIcon,
       iconClass: "text-yellow-500",
       bgClass: "bg-yellow-50",
     },
     {
       label: "Sakit",
       value: meta?.sakit ?? 0,
-      icon: HeartPulse,
+      icon: HeartbeatIcon,
       iconClass: "text-orange-500",
       bgClass: "bg-orange-50",
     },
     {
       label: "Alpha",
       value: meta?.alpha ?? 0,
-      icon: XCircle,
+      icon: XCircleIcon,
       iconClass: "text-red-500",
       bgClass: "bg-red-50",
     },
@@ -76,7 +76,7 @@ export default function AttendanceSummary({ meta }) {
                   ${item.iconClass}
                 `}
               >
-                <Icon size={17} strokeWidth={2.2} />
+                <Icon size={17} />
               </div>
 
               <div className="min-w-0">

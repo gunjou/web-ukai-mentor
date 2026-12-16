@@ -1,4 +1,4 @@
-import { AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowsClockwiseIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -35,7 +35,6 @@ export default function PesertaPage() {
 
       <PageHeader
         title="Peserta"
-        description="Kelola dan lihat peserta pada kelas yang diampu."
         action={
           <Button
             type="button"
@@ -44,7 +43,7 @@ export default function PesertaPage() {
             disabled={classLoading || loading}
             className="w-full sm:w-auto"
           >
-            <RefreshCw
+            <ArrowsClockwiseIcon
               size={15}
               className={classLoading || loading ? "animate-spin" : ""}
             />
@@ -80,7 +79,7 @@ export default function PesertaPage() {
             text-center
           "
         >
-          <AlertCircle size={32} className="text-danger" />
+          <WarningCircleIcon size={32} className="text-danger" />
 
           <h2 className="mt-3 text-base font-semibold text-foreground">
             Gagal memuat data
@@ -89,7 +88,7 @@ export default function PesertaPage() {
           <p className="mt-1 text-sm text-foreground-muted">{error}</p>
 
           <Button className="mt-4" onClick={handleRefresh}>
-            <RefreshCw size={15} />
+            <ArrowsClockwiseIcon size={15} />
             Coba Lagi
           </Button>
         </Card>
@@ -105,7 +104,7 @@ export default function PesertaPage() {
             text-center
           "
         >
-          <AlertCircle size={30} className="text-foreground-muted" />
+          <WarningCircleIcon size={30} className="text-foreground-muted" />
 
           <p className="mt-3 text-sm font-medium text-foreground">
             Belum ada kelas
@@ -148,7 +147,7 @@ export default function PesertaPage() {
                 p-4
               "
             >
-              <AlertCircle size={18} className="mt-0.5 shrink-0 text-danger" />
+              <WarningCircleIcon size={18} className="mt-0.5 shrink-0 text-danger" />
 
               <div>
                 <p className="text-sm font-medium text-danger">

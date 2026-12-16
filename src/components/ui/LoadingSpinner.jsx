@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
 
 import { cn } from "../../utils/cn";
 
@@ -21,7 +21,7 @@ export default function LoadingSpinner({
       role="status"
       aria-label={label}
     >
-      <Loader2
+      <CircleNotchIcon
         size={sizes[size] || sizes.md}
         className="animate-spin text-primary-500"
       />

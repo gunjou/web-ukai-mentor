@@ -1,4 +1,4 @@
-import { BarChart3 } from "lucide-react";
+import { ChartBarIcon } from "@phosphor-icons/react";
 
 import {
   Bar,
@@ -42,7 +42,7 @@ export default function AttendanceOverview({ data = [], loading = false }) {
             dark:text-primary-400
           "
         >
-          <BarChart3 size={18} />
+          <ChartBarIcon size={18} />
         </div>
       </div>
 

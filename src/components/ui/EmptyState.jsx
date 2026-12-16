@@ -1,10 +1,10 @@
-import { Inbox, Search } from "lucide-react";
+import { MagnifyingGlassIcon, TrayIcon } from "@phosphor-icons/react";
 
 import Button from "./Button";
 
 const icons = {
-  default: Inbox,
-  search: Search,
+  default: TrayIcon,
+  search: MagnifyingGlassIcon,
 };
 
 export default function EmptyState({

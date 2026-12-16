@@ -1,4 +1,9 @@
-import { ChevronLeft, ChevronRight, CalendarDays, Paperclip } from "lucide-react";
+import {
+  CalendarBlankIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  PaperclipIcon,
+} from "@phosphor-icons/react";
 
 import { useMemo, useState } from "react";
 
@@ -349,7 +354,7 @@ export default function ScheduleCalendar({
               aria-label="Bulan sebelumnya"
               className="h-8 w-8"
             >
-              <ChevronLeft size={16} />
+              <CaretLeftIcon size={16} />
             </Button>
 
             <div
@@ -381,7 +386,7 @@ export default function ScheduleCalendar({
               aria-label="Bulan berikutnya"
               className="h-8 w-8"
             >
-              <ChevronRight size={16} />
+              <CaretRightIcon size={16} />
             </Button>
 
             {/* Desktop Today */}
@@ -398,7 +403,7 @@ export default function ScheduleCalendar({
                 sm:inline-flex
               "
             >
-              <CalendarDays size={14} />
+              <CalendarBlankIcon size={14} />
               Hari ini
             </Button>
           </div>
@@ -418,7 +423,7 @@ export default function ScheduleCalendar({
               sm:hidden
             "
           >
-            <CalendarDays size={14} />
+            <CalendarBlankIcon size={14} />
             Hari ini
           </Button>
 
@@ -739,7 +744,7 @@ export default function ScheduleCalendar({
                       )}
                       {dayHasLampiran && (
                         <span className="mt-1 inline-flex items-center gap-0.5 font-semibold text-success">
-                          <Paperclip size={10} /> Ada materi
+                          <PaperclipIcon size={10} /> Ada materi
                         </span>
                       )}
                     </button>
@@ -818,9 +823,9 @@ export default function ScheduleCalendar({
           sm:hidden
         "
       >
-        <ChevronLeft size={12} />
+        <CaretLeftIcon size={12} />
         Geser kalender untuk melihat hari lainnya
-        <ChevronRight size={12} />
+        <CaretRightIcon size={12} />
       </div>
     </div>
   );

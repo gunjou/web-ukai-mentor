@@ -1,4 +1,8 @@
-import { CalendarPlus, ClipboardCheck, UsersRound } from "lucide-react";
+import {
+  CalendarPlusIcon,
+  FingerprintIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react";
 import { useNavigate } from "react-router-dom";
 
 import Card from "../ui/Card";
@@ -21,7 +25,7 @@ export default function QuickActions() {
           className="justify-start"
           onClick={() => navigate("/schedules")}
         >
-          <CalendarPlus size={17} />
+          <CalendarPlusIcon size={17} />
           Lihat Jadwal
         </Button>
 
@@ -30,7 +34,7 @@ export default function QuickActions() {
           className="justify-start"
           onClick={() => navigate("/my-attendence")}
         >
-          <ClipboardCheck size={17} />
+          <FingerprintIcon size={17} />
           Absensi Saya
         </Button>
 
@@ -39,7 +43,7 @@ export default function QuickActions() {
           className="justify-start"
           onClick={() => navigate("/attendence")}
         >
-          <UsersRound size={17} />
+          <UsersThreeIcon size={17} />
           Absensi
         </Button>
       </div>

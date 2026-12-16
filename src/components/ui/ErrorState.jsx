@@ -1,4 +1,4 @@
-import { AlertCircle, RefreshCcw } from "lucide-react";
+import { ArrowsClockwiseIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 import Button from "./Button";
 
@@ -32,7 +32,7 @@ export default function ErrorState({
           text-danger
         "
       >
-        <AlertCircle size={22} />
+        <WarningCircleIcon size={22} />
       </div>
 
       <h3 className="mt-4 text-sm font-semibold text-foreground">{title}</h3>
@@ -43,7 +43,7 @@ export default function ErrorState({
 
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-5" onClick={onRetry}>
-          <RefreshCcw size={14} />
+          <ArrowsClockwiseIcon size={14} />
           Coba Lagi
         </Button>
       )}

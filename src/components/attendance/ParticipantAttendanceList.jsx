@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock3, User } from "lucide-react";
+import { CheckCircleIcon, ClockIcon, UserIcon } from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -8,7 +8,7 @@ export default function ParticipantAttendanceList({ participants }) {
   if (!participants?.length) {
     return (
       <Card className="p-8 text-center">
-        <User size={32} className="mx-auto text-foreground-muted" />
+        <UserIcon size={32} className="mx-auto text-foreground-muted" />
 
         <p className="mt-3 text-sm font-medium text-foreground">
           Belum ada peserta
@@ -88,7 +88,7 @@ function ParticipantRow({ participant }) {
             text-foreground-muted
           "
         >
-          <User size={16} />
+          <UserIcon size={16} />
         </div>
 
         <div className="min-w-0">
@@ -105,7 +105,7 @@ function ParticipantRow({ participant }) {
       <div className="flex items-center gap-4">
         {participant.check_in_at && (
           <div className="flex items-center gap-1.5 text-xs text-foreground-muted">
-            <Clock3 size={13} />
+            <ClockIcon size={13} />
 
             <span>{formatDateTime(participant.check_in_at)}</span>
           </div>
@@ -138,21 +138,21 @@ function getStatusConfig(status) {
     case "HADIR":
       return {
         label: "Hadir",
-        icon: CheckCircle2,
+        icon: CheckCircleIcon,
         className: "bg-success-light text-success",
       };
 
     case "IZIN":
       return {
         label: "Izin",
-        icon: Clock3,
+        icon: ClockIcon,
         className: "bg-warning-light text-warning",
       };
 
     case "SAKIT":
       return {
         label: "Sakit",
-        icon: Clock3,
+        icon: ClockIcon,
         className: "bg-info-light text-info",
       };
 
@@ -160,7 +160,7 @@ function getStatusConfig(status) {
     default:
       return {
         label: "Alpha",
-        icon: Clock3,
+        icon: ClockIcon,
         className: "bg-background-tertiary text-foreground-muted",
       };
   }

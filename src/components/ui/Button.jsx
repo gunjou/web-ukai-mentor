@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
 
 import { cn } from "../../utils/cn";
 
@@ -71,7 +71,7 @@ export default function Button({
       )}
       {...props}
     >
-      {loading && <Loader2 size={16} className="animate-spin" />}
+      {loading && <CircleNotchIcon size={16} className="animate-spin" />}
 
       {children}
     </button>

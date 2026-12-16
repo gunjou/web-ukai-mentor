@@ -1,4 +1,9 @@
-import { Users, UserCheck, Clock3, UserX } from "lucide-react";
+import {
+  ClockIcon,
+  UserCheckIcon,
+  UserMinusIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 import AttendanceStatCard from "./AttendanceStatCard";
 export default function DashboardStats({ statistics }) {
   const stats = [
@@ -6,28 +11,28 @@ export default function DashboardStats({ statistics }) {
       title: "Total Peserta",
       value: statistics.totalParticipants,
       description: "Peserta pada jadwal hari ini",
-      icon: Users,
+      icon: UsersIcon,
       color: "primary",
     },
     {
       title: "Hadir",
       value: statistics.present,
       description: "Kehadiran hari ini",
-      icon: UserCheck,
+      icon: UserCheckIcon,
       color: "success",
     },
     {
       title: "Terlambat",
       value: statistics.late,
       description: "Belum tersedia dari API",
-      icon: Clock3,
+      icon: ClockIcon,
       color: "warning",
     },
     {
       title: "Tidak Hadir",
       value: statistics.absent,
       description: "Status alpha hari ini",
-      icon: UserX,
+      icon: UserMinusIcon,
       color: "danger",
     },
   ];

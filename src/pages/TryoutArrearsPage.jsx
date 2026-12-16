@@ -1,12 +1,12 @@
 import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  ClipboardList,
-  PieChart as PieChartIcon,
-  RefreshCw,
-  Search,
-} from "lucide-react";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowsClockwiseIcon,
+  ChartPieSliceIcon,
+  ExamIcon,
+  MagnifyingGlassIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -23,7 +23,6 @@ import {
 
 export default function TryoutArrearsPage({
   monitoringTitle = "Tunggakan Tryout",
-  monitoringDescription = "Monitor tunggakan soal tryout berdasarkan paket kelas.",
   summaryTitle = "Ringkasan Tunggakan Tryout",
   chartTitle = "Statistik Progress Tryout",
   chartDescription = "Ringkasan rata-rata progress seluruh peserta.",
@@ -116,7 +115,6 @@ export default function TryoutArrearsPage({
     <div className="space-y-5">
       <PageHeader
         title={monitoringTitle}
-        description={monitoringDescription}
         action={
           <Button
             type="button"
@@ -125,7 +123,7 @@ export default function TryoutArrearsPage({
             disabled={classLoading || loading || !selectedClass}
             className="w-full sm:w-auto"
           >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+            <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
             Refresh
           </Button>
         }
@@ -137,7 +135,7 @@ export default function TryoutArrearsPage({
         </Card>
       ) : classes.length === 0 ? (
         <Card className="flex min-h-[200px] flex-col items-center justify-center p-6 text-center">
-          <AlertCircle size={30} className="text-foreground-muted" />
+          <WarningCircleIcon size={30} className="text-foreground-muted" />
           <p className="mt-3 text-sm font-medium text-foreground">
             Belum ada kelas
           </p>
@@ -155,7 +153,7 @@ export default function TryoutArrearsPage({
 
           {error && (
             <Card className="flex items-start gap-3 border-danger/20 bg-danger-light p-4">
-              <AlertCircle size={18} className="mt-0.5 shrink-0 text-danger" />
+              <WarningCircleIcon size={18} className="mt-0.5 shrink-0 text-danger" />
               <p className="text-sm text-danger">{error}</p>
             </Card>
           )}
@@ -303,7 +301,7 @@ function MonitoringResults({
           </div>
 
           <div className="relative w-full sm:w-[280px]">
-            <Search
+            <MagnifyingGlassIcon
               size={15}
               className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
             />
@@ -319,7 +317,7 @@ function MonitoringResults({
 
         {total === 0 ? (
           <div className="flex min-h-[220px] flex-col items-center justify-center p-6 text-center">
-            <ClipboardList size={32} className="text-foreground-muted" />
+            <ExamIcon size={32} className="text-foreground-muted" />
             <p className="mt-3 text-sm font-medium text-foreground">
               Tidak ada peserta
             </p>
@@ -395,7 +393,7 @@ function MonitoringResults({
                     setCurrentPage((page) => Math.max(1, page - 1))
                   }
                 >
-                  <ArrowLeft size={14} />
+                  <ArrowLeftIcon size={14} />
                 </PaginationButton>
                 {pageNumbers.map((page) => (
                   <button
@@ -418,7 +416,7 @@ function MonitoringResults({
                     setCurrentPage((page) => Math.min(totalPages, page + 1))
                   }
                 >
-                  <ArrowRight size={14} />
+                  <ArrowRightIcon size={14} />
                 </PaginationButton>
               </div>
             </div>
@@ -448,7 +446,7 @@ function SummaryChart({ summary, title, description }) {
     <div className="border-b border-border px-5 py-5">
       <div className="mb-4 flex items-start gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
-          <PieChartIcon size={18} />
+          <ChartPieSliceIcon size={18} />
         </div>
         <div>
           <h4 className="text-sm font-semibold text-foreground">{title}</h4>

@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ExternalLink,
-  FileText,
-  Link2,
-  Paperclip,
-  Plus,
-  Trash2,
-  Users,
-  Video,
-} from "lucide-react";
+  ArrowLeftIcon,
+  ArrowSquareOutIcon,
+  FileTextIcon,
+  LinkSimpleIcon,
+  PaperclipIcon,
+  PlusIcon,
+  TrashIcon,
+  UsersIcon,
+  VideoCameraIcon,
+} from "@phosphor-icons/react";
 
 import Button from "../ui/Button";
 import Input from "../ui/Input";
@@ -192,7 +192,7 @@ export default function ScheduleMaterialModal({
       description={`${formatScheduleDate(group.tanggal)} · ${formatTime(
         group.waktu_mulai,
       )} - ${formatTime(group.waktu_selesai)} WIB`}
-      icon={Paperclip}
+      icon={PaperclipIcon}
       size="md"
       contentClassName="max-h-[70vh]"
       footer={
@@ -212,7 +212,7 @@ export default function ScheduleMaterialModal({
               loading={saving}
               disabled={saving}
             >
-              <Paperclip size={14} />
+              <PaperclipIcon size={14} />
               Simpan &amp; Lampirkan
             </Button>
           </div>
@@ -222,7 +222,7 @@ export default function ScheduleMaterialModal({
             className="w-full"
             onClick={() => setShowForm(true)}
           >
-            <Plus size={16} />
+            <PlusIcon size={16} />
             Buat materi baru
           </Button>
         )
@@ -231,7 +231,7 @@ export default function ScheduleMaterialModal({
       <div className="space-y-5">
         {/* INFO KELAS */}
         <div className="flex items-start gap-2 rounded-xl bg-background-tertiary px-3.5 py-2.5 text-xs text-foreground-secondary">
-          <Users size={14} className="mt-0.5 shrink-0 text-foreground-muted" />
+          <UsersIcon size={14} className="mt-0.5 shrink-0 text-foreground-muted" />
           <p>
             Berlaku untuk{" "}
             <span className="font-semibold text-foreground">
@@ -281,7 +281,7 @@ export default function ScheduleMaterialModal({
               </div>
             ) : lampiran.length === 0 ? (
               <div className="flex flex-col items-center rounded-xl border-2 border-dashed border-border px-4 py-6 text-center">
-                <Paperclip size={20} className="text-foreground-muted" />
+                <PaperclipIcon size={20} className="text-foreground-muted" />
                 <p className="mt-2 text-sm font-medium text-foreground-secondary">
                   Belum ada materi terlampir
                 </p>
@@ -318,7 +318,7 @@ export default function ScheduleMaterialModal({
                 className="flex h-7 w-7 items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-background-tertiary hover:text-foreground"
                 aria-label="Kembali ke daftar materi"
               >
-                <ArrowLeft size={16} />
+                <ArrowLeftIcon size={16} />
               </button>
               <h3
                 id="lampiran-buat"
@@ -398,8 +398,8 @@ export default function ScheduleMaterialModal({
                   aria-label="Tipe materi"
                 >
                   {[
-                    ["document", "Dokumen", FileText],
-                    ["video", "Video", Video],
+                    ["document", "Dokumen", FileTextIcon],
+                    ["video", "Video", VideoCameraIcon],
                   ].map(([val, label, Icon]) => (
                     <label
                       key={val}
@@ -433,7 +433,7 @@ export default function ScheduleMaterialModal({
                     size="sm"
                     aria-label="Link materi"
                     placeholder="https://drive.google.com/file/d/..."
-                    leftIcon={<Link2 size={14} />}
+                    leftIcon={<LinkSimpleIcon size={14} />}
                     value={form.url_file}
                     onChange={(e) => setField("url_file", e.target.value)}
                   />
@@ -468,7 +468,7 @@ export default function ScheduleMaterialModal({
 
 function MaterialRow({ item, totalJadwal, canDelete, deleting, onDelete }) {
   const video = item.tipe_materi === "video";
-  const Icon = video ? Video : FileText;
+  const Icon = video ? VideoCameraIcon : FileTextIcon;
 
   return (
     <li className="group flex items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:bg-background-tertiary">
@@ -490,7 +490,7 @@ function MaterialRow({ item, totalJadwal, canDelete, deleting, onDelete }) {
             className="inline-flex max-w-full items-center gap-1 text-sm font-semibold text-foreground hover:text-primary-600"
           >
             <span className="truncate">{item.judul}</span>
-            <ExternalLink
+            <ArrowSquareOutIcon
               size={12}
               className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
             />
@@ -517,7 +517,7 @@ function MaterialRow({ item, totalJadwal, canDelete, deleting, onDelete }) {
           aria-label={`Hapus materi ${item.judul}`}
           title="Hapus materi"
         >
-          <Trash2 size={16} />
+          <TrashIcon size={16} />
         </button>
       )}
     </li>

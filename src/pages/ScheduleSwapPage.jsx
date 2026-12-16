@@ -1,4 +1,4 @@
-import { ArrowLeftRight, RefreshCw } from "lucide-react";
+import { ArrowsClockwiseIcon, SwapIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -427,15 +427,14 @@ export default function ScheduleSwapPage() {
     <div className="space-y-5">
       <AppPageHeader
         title="Tukar & Pindah Jadwal"
-        description="Tukar grup jadwal dengan mentor lain, pindahkan grup jadwal Anda ke mentor lain, atau tanggapi request yang masuk."
         action={
           <div className="flex w-full gap-2 sm:w-auto">
             <Button variant="outline" onClick={refresh} disabled={loading}>
-              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+              <ArrowsClockwiseIcon size={15} className={loading ? "animate-spin" : ""} />
               Refresh
             </Button>
             <Button onClick={openCreateModal}>
-              <ArrowLeftRight size={15} />
+              <SwapIcon size={15} />
               Ajukan request
             </Button>
           </div>

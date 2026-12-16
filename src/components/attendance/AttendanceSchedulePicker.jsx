@@ -1,4 +1,8 @@
-import { CalendarDays, Clock3, ChevronDown } from "lucide-react";
+import {
+  CalendarBlankIcon,
+  CaretDownIcon,
+  ClockIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 
@@ -61,7 +65,7 @@ export default function AttendanceSchedulePicker({
             text-foreground-muted
           "
         >
-          <CalendarDays size={17} />
+          <CalendarBlankIcon size={17} />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -120,7 +124,7 @@ export default function AttendanceSchedulePicker({
           })}
         </select>
 
-        <ChevronDown
+        <CaretDownIcon
           size={16}
           className="
             pointer-events-none
@@ -144,13 +148,13 @@ export default function AttendanceSchedulePicker({
             text-foreground-secondary
           "
         >
-          <CalendarDays size={14} />
+          <CalendarBlankIcon size={14} />
 
           <span>{formatDate(getScheduleDisplay(selectedSchedule).date)}</span>
 
           <span className="text-foreground-muted">•</span>
 
-          <Clock3 size={14} />
+          <ClockIcon size={14} />
 
           <span>
             {formatTime(getScheduleDisplay(selectedSchedule).startTime)} -{" "}

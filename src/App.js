@@ -1,6 +1,7 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import DashboardLayout from "./components/layout/DashboardLayout";
+import AppLayout from "./app/layout/AppLayout";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 
 import DashboardPage from "./pages/DashboardPage";
@@ -15,6 +16,12 @@ import ScheduleSwapPage from "./pages/ScheduleSwapPage";
 import ClassRecapPage from "./pages/ClassRecapPage";
 
 import { AuthProvider, useAuth } from "./features/auth/context/AuthContext";
+
+// Katalog komponen, hanya saat development; tidak ikut terbawa ke hasil build.
+const UiPage =
+  process.env.NODE_ENV === "development"
+    ? lazy(() => import("./features/ui-kit/pages/UiPage"))
+    : null;
 
 function RootRedirect() {
   const { isAuthenticated, loading } = useAuth();
@@ -54,12 +61,23 @@ function AppRoutes() {
 
       <Route path="/login" element={<LoginPage />} />
 
+      {UiPage && (
+        <Route
+          path="/ui/:section?"
+          element={
+            <Suspense fallback={null}>
+              <UiPage />
+            </Suspense>
+          }
+        />
+      )}
+
       {/* =====================================
           PROTECTED DASHBOARD
           ===================================== */}
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<DashboardLayout />}>
+        <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
 
           <Route path="/attendance" element={<AttendancePage />} />

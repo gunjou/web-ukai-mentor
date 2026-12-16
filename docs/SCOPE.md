@@ -15,6 +15,8 @@ Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih b
 
 Tetap ada di luar menu: login, notifikasi request tukar, profil, ganti password, tema terang/gelap (default terang, pilihan disimpan di `localStorage`; rincian `UI-STYLE.md`).
 
+Khusus development: menu **UI** (`/ui`), katalog komponen; tidak ikut ke hasil build (permintaan user 2026-12-16).
+
 ## Dihapus
 - Kartu statistik, grafik, absensi terbaru, dan Aksi Cepat di Dashboard.
 - Halaman Materi Progress dan Tunggakan Tryout, termasuk grafik donatnya.

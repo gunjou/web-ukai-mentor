@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Mail, Search, Users } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  EnvelopeSimpleIcon,
+  MagnifyingGlassIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 import LoadingSpinner from "../ui/LoadingSpinner";
@@ -170,7 +176,7 @@ export default function ParticipantTable({
         {/* SEARCH */}
 
         <div className="relative w-full sm:w-[280px]">
-          <Search
+          <MagnifyingGlassIcon
             size={15}
             className="
               pointer-events-none
@@ -224,7 +230,7 @@ export default function ParticipantTable({
             text-center
           "
         >
-          <Users size={32} className="text-foreground-muted" />
+          <UsersIcon size={32} className="text-foreground-muted" />
 
           <p className="mt-3 text-sm font-medium text-foreground">
             Tidak ada peserta
@@ -396,7 +402,7 @@ export default function ParticipantTable({
                 "
                 aria-label="Halaman sebelumnya"
               >
-                <ArrowLeft size={14} />
+                <ArrowLeftIcon size={14} />
               </button>
 
               {/* PAGE NUMBERS */}
@@ -462,7 +468,7 @@ export default function ParticipantTable({
                 "
                 aria-label="Halaman berikutnya"
               >
-                <ArrowRight size={14} />
+                <ArrowRightIcon size={14} />
               </button>
             </div>
           </div>
@@ -532,7 +538,7 @@ function ParticipantRow({ participant, number }) {
 
       <td className="px-5 py-3.5">
         <div className="flex items-center gap-2 text-sm text-foreground-secondary">
-          <Mail size={14} className="shrink-0 text-foreground-muted" />
+          <EnvelopeSimpleIcon size={14} className="shrink-0 text-foreground-muted" />
 
           <span className="truncate">{participant.email || "-"}</span>
         </div>

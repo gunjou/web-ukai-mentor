@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  CheckCircle2,
-  Clock3,
-  UserRound,
-  Plus,
-  Pencil,
-  Trash2,
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  MapPin,
-} from "lucide-react";
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  MagnifyingGlassIcon,
+  MapPinIcon,
+  PencilSimpleIcon,
+  PlusIcon,
+  TrashIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 
 import Card from "../ui/Card";
 import Button from "../ui/Button";
@@ -361,7 +361,7 @@ export default function AttendanceTable({
             {/* SEARCH */}
 
             <div className="relative">
-              <Search
+              <MagnifyingGlassIcon
                 size={14}
                 className="
                   absolute
@@ -399,7 +399,7 @@ export default function AttendanceTable({
             {/* TOTAL */}
 
             <div className="flex items-center gap-2 text-xs text-foreground-muted">
-              <UserRound size={14} />
+              <UserIcon size={14} />
 
               <span>{participants.length} peserta</span>
             </div>
@@ -414,7 +414,7 @@ export default function AttendanceTable({
                 loading || submitting || availableParticipants.length === 0
               }
             >
-              <Plus size={15} />
+              <PlusIcon size={15} />
               Tambah Absen
             </Button>
           </div>
@@ -427,7 +427,7 @@ export default function AttendanceTable({
         {loading ? (
           <div className="flex min-h-[250px] items-center justify-center">
             <div className="flex items-center gap-2 text-sm text-foreground-muted">
-              <Clock3 size={16} className="animate-spin" />
+              <ClockIcon size={16} className="animate-spin" />
               Memuat kehadiran peserta...
             </div>
           </div>
@@ -443,7 +443,7 @@ export default function AttendanceTable({
               text-center
             "
           >
-            <UserRound size={32} className="text-foreground-muted" />
+            <UserIcon size={32} className="text-foreground-muted" />
 
             <p className="mt-3 text-sm font-medium text-foreground">
               Belum ada peserta
@@ -465,7 +465,7 @@ export default function AttendanceTable({
               text-center
             "
           >
-            <Search size={30} className="text-foreground-muted" />
+            <MagnifyingGlassIcon size={30} className="text-foreground-muted" />
 
             <p className="mt-3 text-sm font-medium text-foreground">
               Peserta tidak ditemukan
@@ -726,7 +726,7 @@ export default function AttendanceTable({
                     setCurrentPage((page) => Math.max(1, page - 1))
                   }
                 >
-                  <ChevronLeft size={15} />
+                  <CaretLeftIcon size={15} />
                 </Button>
 
                 {pageNumbers.map((page) => (
@@ -751,7 +751,7 @@ export default function AttendanceTable({
                     setCurrentPage((page) => Math.min(totalPages, page + 1))
                   }
                 >
-                  <ChevronRight size={15} />
+                  <CaretRightIcon size={15} />
                 </Button>
               </div>
             </div>
@@ -857,7 +857,7 @@ function AttendanceRow({ participant, index, onEdit, onDelete, submitting }) {
       <td className="px-4 py-3">
         {checkInDate ? (
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-success" />
+            <CheckCircleIcon size={14} className="text-success" />
 
             <span className="text-xs text-foreground-secondary">
               {checkInDate}
@@ -873,7 +873,7 @@ function AttendanceRow({ participant, index, onEdit, onDelete, submitting }) {
       <td className="px-4 py-3">
         {checkInTime ? (
           <div className="flex items-center gap-2">
-            <Clock3 size={14} className="text-foreground-muted" />
+            <ClockIcon size={14} className="text-foreground-muted" />
 
             <span className="text-xs text-foreground-secondary">
               {checkInTime}
@@ -889,7 +889,7 @@ function AttendanceRow({ participant, index, onEdit, onDelete, submitting }) {
       <td className="px-4 py-3">
         {participant.location_accuracy != null ? (
           <div className="flex items-center gap-1.5">
-            <MapPin size={13} className="text-foreground-muted" />
+            <MapPinIcon size={13} className="text-foreground-muted" />
 
             <span className="text-xs text-foreground-secondary">
               {Number(participant.location_accuracy).toFixed(2)} m
@@ -924,7 +924,7 @@ function AttendanceRow({ participant, index, onEdit, onDelete, submitting }) {
               disabled={submitting}
               title="Ubah absensi"
             >
-              <Pencil size={14} />
+              <PencilSimpleIcon size={14} />
             </Button>
 
             <Button
@@ -935,7 +935,7 @@ function AttendanceRow({ participant, index, onEdit, onDelete, submitting }) {
               disabled={submitting}
               title="Hapus absensi"
             >
-              <Trash2 size={14} />
+              <TrashIcon size={14} />
             </Button>
           </div>
         ) : (

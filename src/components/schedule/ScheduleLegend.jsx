@@ -1,4 +1,8 @@
-import { MapPin, Video, CalendarClock } from "lucide-react";
+import {
+  CalendarDotsIcon,
+  MapPinIcon,
+  VideoCameraIcon,
+} from "@phosphor-icons/react";
 
 export default function ScheduleLegend() {
   return (
@@ -41,7 +45,7 @@ export default function ScheduleLegend() {
             dark:text-primary-400
           "
         >
-          <MapPin size={11} />
+          <MapPinIcon size={11} />
         </span>
 
         <span className="text-[11px] text-foreground-secondary">Offline</span>
@@ -58,7 +62,7 @@ export default function ScheduleLegend() {
             text-info
           "
         >
-          <Video size={11} />
+          <VideoCameraIcon size={11} />
         </span>
 
         <span className="text-[11px] text-foreground-secondary">Online</span>
@@ -78,7 +82,7 @@ export default function ScheduleLegend() {
             text-warning
           "
         >
-          <CalendarClock size={11} />
+          <CalendarDotsIcon size={11} />
 
           <span
             className="

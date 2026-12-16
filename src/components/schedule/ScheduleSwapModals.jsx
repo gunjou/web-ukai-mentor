@@ -1,11 +1,11 @@
 import {
-  ArrowLeftRight,
-  CalendarDays,
-  Check,
-  Clock3,
-  Search,
-  X,
-} from "lucide-react";
+  CalendarBlankIcon,
+  CheckIcon,
+  ClockIcon,
+  MagnifyingGlassIcon,
+  SwapIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 import Button from "../ui/Button";
 import LoadingSpinner from "../ui/LoadingSpinner";
@@ -56,7 +56,7 @@ export function ScheduleGroupSummary({
               : "text-foreground-secondary"
           }`}
         >
-          <CalendarDays size={15} />
+          <CalendarBlankIcon size={15} />
           {formatScheduleDate(group.tanggal)}
         </span>
         <span
@@ -66,7 +66,7 @@ export function ScheduleGroupSummary({
               : "text-foreground-secondary"
           }`}
         >
-          <Clock3 size={15} />
+          <ClockIcon size={15} />
           {formatTime(group.waktu_mulai)}–{formatTime(group.waktu_selesai)} WIB
         </span>
         <span
@@ -140,7 +140,7 @@ export function ScheduleSwapCreateModal({
           ? "Pilih grup jadwal milik Anda, lalu pilih mentor yang akan menerima jadwal tersebut."
           : "Pilih grup jadwal milik Anda, lalu tentukan kandidat yang tersedia."
       }
-      icon={ArrowLeftRight}
+      icon={SwapIcon}
       size="xl"
       footer={
         <div className="flex justify-end gap-2">
@@ -219,7 +219,7 @@ export function ScheduleSwapCreateModal({
         {selectedGroupId && (
           <section className="space-y-3">
             <div className="relative">
-              <Search
+              <MagnifyingGlassIcon
                 size={15}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
               />
@@ -350,7 +350,7 @@ export function ScheduleSwapDetailModal({
           ? "Lihat detail request pindah jadwal"
           : "Lihat detail request tukar jadwal"
       }
-      icon={ArrowLeftRight}
+      icon={SwapIcon}
       size="xl"
       footer={
         detail && (
@@ -374,14 +374,14 @@ export function ScheduleSwapDetailModal({
                   loading={responding}
                   onClick={() => onRespond("tolak")}
                 >
-                  <X size={15} />
+                  <XIcon size={15} />
                   Tolak
                 </Button>
                 <Button
                   loading={responding}
                   onClick={() => onRespond("terima")}
                 >
-                  <Check size={15} />
+                  <CheckIcon size={15} />
                   {isPindah ? "Terima jadwal" : "Terima & tukar"}
                 </Button>
               </>

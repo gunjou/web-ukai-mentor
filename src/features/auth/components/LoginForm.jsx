@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 
 import { useToast } from "../../../context/ToastContext";
 import Alert from "../../../shared/ui/Alert";
@@ -93,7 +93,7 @@ export default function LoginForm() {
               }
               className="-mr-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-fg-subtle hover:bg-surface hover:text-fg"
             >
-              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+              {showPassword ? <EyeSlashIcon size={19} /> : <EyeIcon size={19} />}
             </button>
           }
         />

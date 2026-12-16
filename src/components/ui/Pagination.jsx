@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
 import { cn } from "../../utils/cn";
 
@@ -28,7 +28,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
             "disabled:opacity-40"
           )}
         >
-          <ChevronLeft size={16} />
+          <CaretLeftIcon size={16} />
         </button>
 
         {Array.from({ length: totalPages }, (_, index) => index + 1).map(
@@ -66,7 +66,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
             "disabled:opacity-40"
           )}
         >
-          <ChevronRight size={16} />
+          <CaretRightIcon size={16} />
         </button>
       </div>
     </div>
