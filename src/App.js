@@ -7,7 +7,7 @@ import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import TodayPage from "./features/today/pages/TodayPage";
 import AttendancePage from "./pages/AttendancePage";
 import LoginPage from "./features/auth/pages/LoginPage";
-import SchedulePage from "./pages/SchedulePage";
+import SchedulePage from "./features/schedule/pages/SchedulePage";
 import PesertaPage from "./pages/PesertaPage";
 import TryoutArrearsPage from "./pages/TryoutArrearsPage";
 import MateriProgressPage from "./pages/MateriProgressPage";

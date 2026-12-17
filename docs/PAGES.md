@@ -46,19 +46,14 @@ Online langsung tercatat; offline lewat modal lokasi GPS + foto kamera langsung.
 - Percobaan ulang grup melewati jadwal yang sudah berhasil; check-out melewati jadwal yang belum check-in dan menampilkan peringatan.
 
 ### Jadwal
-Kalender bulanan. Warna membedakan online/offline; ada tanda reschedule, jumlah kelas, jumlah lampiran. Klik grup → **modal detail** (kelas, mentor, tanggal/jam efektif, topik, catatan, jadwal awal vs reschedule, lampiran).
+Sudah versi baru. Kalender bulanan + daftar sesi tanggal terpilih; klik sesi → detail (topik, catatan, jadwal awal, kelas, materi). Filter kelas dan online/offline.
+Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan), sakelar "Jadwal mengajar saya", dan PDF kelas perwalian (filter kelas & tipe ikut berlaku).
 
-| | Mentor biasa | Wali kelas |
-|---|---|---|
-| Data | Semua grup jadwal sendiri, sekali muat | Per bulan: jadwal kelas perwalian + jadwal sendiri |
-| Tampilan | Daftar grup per tanggal | Tanpa filter kelas: ringkasan "n jadwal, n kelas" per tanggal; klik → detail. Dengan filter: daftar grup |
-| Filter | Kelas, online/offline | Kelas perwalian, online/offline, sakelar "Jadwal mengajar saya" |
-| Export PDF | – | Ya, jadwal kelas perwalian bulan itu |
+- **Jadwalkan Ulang** (modal): tanggal, jam mulai, jam selesai. Sesi online dipindah **sekaligus untuk semua kelasnya** (permintaan user 2026-12-17); kelas offline dipindah satu per satu, kelasnya dipilih di form. Dikirim per kelas karena endpoint satu grup khusus admin; gagal di tengah → disebutkan jumlah yang sudah pindah, Simpan lagi mengirim ulang semuanya.
+- **Status sesi lewat** (permintaan user 2026-12-17): *Terlaksana* = mentor check-in di salah satu kelasnya, tidak bisa dijadwalkan ulang; *Tidak terlaksana* = tanpa check-in, masih bisa; *Sudah lewat* = status belum/tidak bisa diketahui (kelas private, gagal dimuat), dikunci. Waktu baru wajib belum lewat. Dijaga di FE saja; backend tidak memeriksa. Rekap Kelas memakai arti lain: terlaksana = jadwal sudah dimulai.
+- **Lampiran materi** (modal lama): berlaku untuk semua kelas dalam grup. Judul otomatis (`tanggal_mentor_topik`) atau manual, tipe dokumen/video, link http(s), opsi boleh diunduh. Hapus = hilang dari semua jadwal yang melampirkan.
 
-- **Reschedule** (modal): tanggal, jam mulai, jam selesai; berlaku untuk **satu jadwal**, bukan satu grup.
-- **Lampiran materi** (modal): berlaku untuk semua kelas dalam grup. Judul otomatis (`tanggal_mentor_topik`) atau manual, tipe dokumen/video, link http(s), opsi boleh diunduh. Hapus = hilang dari semua jadwal yang melampirkan.
-
-**Wajib dijaga**: wali kelas hanya boleh reschedule jadwal yang ia ajar dan melampirkan materi di grup yang seluruhnya ia ajar; mentor hanya menghapus materi miliknya.
+**Wajib dijaga**: wali kelas hanya boleh reschedule dan melampirkan materi pada jadwal yang ia ajar (ditentukan dari `/jadwal/v2/group`, bukan nama); mentor hanya menghapus materi miliknya.
 
 ### Tukar & Pindah Jadwal
 - Tab Request masuk / Request saya / Semua, filter status, 20 per halaman.
@@ -83,14 +78,10 @@ Pilih kelas/booster → ringkasan (peserta, rata-rata progress, tunggakan) + gra
 Pilih kelas (tanpa booster) → ringkasan + grafik donat → tabel total materi, dibuka, belum dibuka, progress. Cari, atur jumlah per halaman.
 
 ## Masalah yang ditemukan (belum diperbaiki)
-1. **Filter Jadwal mentor biasa tidak berfungsi**: respons grup v1 menaruh kelas & tipe pertemuan di `classes[]`, sedangkan filter membaca level grup. Akibatnya pilihan kelas kosong dan filter Online selalu kosong (`SchedulePage.jsx`, `ScheduleCalendar.jsx`).
-2. (Selesai: Dashboard lama dihapus.)
-3. **"+n jadwal lainnya" di kalender tidak bisa diklik**: grup ke-5 dan seterusnya pada satu tanggal tidak bisa dibuka.
-4. **Absensi Peserta otomatis memilih jadwal paling lama**, bukan hari ini; semua riwayat ada dalam satu dropdown tanpa pencarian.
-5. **Pilihan grup saat mengajukan tukar memuat jadwal lampau**, yang kemudian ditolak backend.
-6. **Catatan respon tampil saat membatalkan request, tetapi isinya tidak dikirim.**
-7. **"Jadwal milik sendiri" untuk wali kelas sebagian dicocokkan lewat nama mentor**, bukan ID; nama kembar bisa salah dikenali.
-8. Bahasa menu dan judul campur Inggris/Indonesia; log data respons masih tercetak di console (`SchedulePage`).
-9. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 5 halaman; kandidat utama untuk disatukan.
+1. **Absensi Peserta otomatis memilih jadwal paling lama**, bukan hari ini; semua riwayat ada dalam satu dropdown tanpa pencarian.
+2. **Pilihan grup saat mengajukan tukar memuat jadwal lampau**, yang kemudian ditolak backend.
+3. **Catatan respon tampil saat membatalkan request, tetapi isinya tidak dikirim.**
+4. Bahasa menu dan judul di halaman lama campur Inggris/Indonesia.
+5. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 5 halaman; kandidat utama untuk disatukan.
 
-Masalah dari sisi data (Materi Progress terpotong 20, beban Dashboard, dll.): `docs/API.md` bagian C.
+Masalah dari sisi data (Materi Progress terpotong 20, dll.): `docs/API.md` bagian C.

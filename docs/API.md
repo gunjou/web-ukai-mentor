@@ -21,7 +21,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `GET /profile/wali-kelas` | – | Layout (menu Rekap Kelas), Jadwal, Rekap Kelas |
 | **Jadwal** | | |
 | `GET /jadwal` | `type_pertemuan?, search?` | Absensi Peserta |
-| `GET /jadwal/group` | `type_pertemuan?, search?` | Jadwal, Tukar Jadwal |
+| `GET /jadwal/group` | `type_pertemuan?, search?` | Tukar Jadwal |
 | `PATCH /jadwal/:id` | `tanggal_reschedule, waktu_mulai_reschedule, waktu_selesai_reschedule` | Modal reschedule |
 | `GET /jadwal/wali-kelas` | `bulan?` atau `start_date+end_date`, `id_paketkelas?, search?` | Jadwal (mode wali kelas) |
 | **Tukar & pindah jadwal** | | |
@@ -37,7 +37,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `POST /jadwal-materi/group/materi` | `id_jadwal[], judul, tipe_materi` document/video, `url_file, is_downloadable?` | Modal materi |
 | `DELETE /jadwal-materi/materi/:id` | – | Modal materi (hanya milik sendiri) |
 | **Absensi mentor** | | |
-| `GET /absensi/mentor/:id_jadwal/status` | – | Hari Ini |
+| `GET /absensi/mentor/:id_jadwal/status` | – | Hari Ini, Jadwal (sesi yang sudah lewat) |
 | `POST /absensi/mentor/check-in` | form-data: `id_jadwal, latitude?, longitude?, accuracy?`, file **`evidence_url`** | Hari Ini |
 | `POST /absensi/mentor/check-out` | sama, tetapi file bernama **`evidence`** | Hari Ini |
 | **Absensi peserta** | | |
@@ -57,7 +57,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 
 | Endpoint | Kegunaan | Keputusan |
 |---|---|---|
-| `GET /jadwal/v2/group` · `/:id` | Seperti `/jadwal/group`, ditambah kelas private, `is_selesai`, `upcoming=1`; topik & tipe di level grup | **Dipakai** (sudah di Hari Ini), menggantikan `/jadwal` & `/jadwal/group` (bentuk respons beda, bukan ganti URL saja) |
+| `GET /jadwal/v2/group` · `/:id` | Seperti `/jadwal/group`, ditambah kelas private, `is_selesai`, `upcoming=1`; topik & tipe di level grup | **Dipakai** (sudah di Hari Ini & Jadwal), menggantikan `/jadwal` & `/jadwal/group` (bentuk respons beda, bukan ganti URL saja) |
 | `GET /payroll/saya` · `/riwayat` · `/slip` | Honor per bulan/tahun, slip PDF | Tidak dipakai |
 | `/hasil-tryout/*`, `GET /tryout/list` | Hasil & nilai tryout | Tidak dipakai |
 | `/materi/mentor*`, `/modul/*`, `/video/*`, `/upload/image` | Kelola modul, materi, video | Tidak dipakai |
@@ -74,11 +74,10 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 1. **Materi Progress berisiko terpotong**: FE tidak mengirim `page`/`limit` dan membuang `meta`, sedangkan backend membatasi 20 peserta per halaman.
 2. **Nama kelas private tidak ikut di `/jadwal` & `/jadwal/group`** (v1 memberi label `KELAS` dengan nama kosong); v2 memuatnya.
 3. **`/jadwal` & `/jadwal/group` mengabaikan filter tanggal untuk mentor**: selalu mengirim seluruh riwayat.
-4. (Selesai: Dashboard lama dihapus.)
-5. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; `getMentorClassesWithBooster` ikut gagal walau booster ada.
-6. **Backend: `/materi/progress/monitoring` tidak memeriksa apakah mentor mengampu kelas itu** (tunggakan tryout memeriksa). Perbaikannya di repo backend.
-7. **Fungsi service mati**: `getScheduleById`, `getScheduleByIdGroup`, `createSchedule` & `updateSchedule` (khusus admin, mentor pasti 403).
-8. **File tidak diimpor siapa pun** (hapus di tahap penutup): `hooks/useToast`; `utils/location`; `data/attendance`; `components/attendance/` AttendanceFilters, AttendanceCorrectionModal, ParticipantAttendanceList, AttendanceDetailModal; `components/ui/` TableSkeleton, Table, Skeleton, Loading, Spinner, ErrorState, FormField, Label.
-9. **Peserta yang belum dicatat dikirim sebagai `ALPHA`** di `/absensi/peserta/jadwal/:id`, dan `meta.alpha` ikut menghitungnya. Bedakan dengan `sudah_absen`.
-10. **Kelas private**: status absensi mentor & daftar kehadiran peserta membalas 404 (query hanya mencakup kelas, kelompok, booster).
-11. **Backend sebelum `20c097d`**: `POST /absensi/peserta` menyimpan data tetapi membalas 400 "Gagal menambahkan absensi peserta".
+4. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; `getMentorClassesWithBooster` ikut gagal walau booster ada.
+5. **Backend: `/materi/progress/monitoring` tidak memeriksa apakah mentor mengampu kelas itu** (tunggakan tryout memeriksa). Perbaikannya di repo backend.
+6. **Fungsi service mati**: `getScheduleById`, `getScheduleByIdGroup`, `createSchedule` & `updateSchedule` (khusus admin, mentor pasti 403).
+7. **File tidak diimpor siapa pun** (hapus di tahap penutup): `hooks/useToast`; `utils/location`; `data/attendance`; `components/attendance/` AttendanceFilters, AttendanceCorrectionModal, ParticipantAttendanceList, AttendanceDetailModal; `components/ui/` TableSkeleton, Table, Skeleton, Loading, Spinner, ErrorState, FormField, Label.
+8. **Peserta yang belum dicatat dikirim sebagai `ALPHA`** di `/absensi/peserta/jadwal/:id`, dan `meta.alpha` ikut menghitungnya. Bedakan dengan `sudah_absen`.
+9. **Kelas private**: status absensi mentor & daftar kehadiran peserta membalas 404 (query hanya mencakup kelas, kelompok, booster).
+10. **Backend sebelum `20c097d`**: `POST /absensi/peserta` menyimpan data tetapi membalas 400 "Gagal menambahkan absensi peserta".

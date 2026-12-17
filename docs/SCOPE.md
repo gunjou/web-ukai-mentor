@@ -20,7 +20,7 @@ Khusus development: menu **UI** (`/ui`), katalog komponen; tidak ikut ke hasil b
 ## Dihapus
 - Kartu statistik, grafik, absensi terbaru, dan Aksi Cepat di Dashboard.
 - Halaman Materi Progress dan Tunggakan Tryout, termasuk grafik donatnya.
-- File dan fungsi service yang tidak terpakai (`API.md` bagian C no. 7–8).
+- File dan fungsi service yang tidak terpakai (`API.md` bagian C: "Fungsi service mati" dan "File tidak diimpor siapa pun").
 
 Yang dihapus hanya tampilan di aplikasi ini. Endpoint backend tidak disentuh.
 
