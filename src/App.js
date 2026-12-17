@@ -5,7 +5,6 @@ import AppLayout from "./app/layout/AppLayout";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 
 import TodayPage from "./features/today/pages/TodayPage";
-import AttendancePage from "./pages/AttendancePage";
 import LoginPage from "./features/auth/pages/LoginPage";
 import SchedulePage from "./features/schedule/pages/SchedulePage";
 import PesertaPage from "./pages/PesertaPage";
@@ -78,8 +77,6 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<TodayPage />} />
-
-          <Route path="/attendance" element={<AttendancePage />} />
 
           <Route path="/schedules" element={<SchedulePage />} />
 

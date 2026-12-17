@@ -1,11 +1,5 @@
 import { api } from "../utils/api";
 
-export async function getSchedules() {
-  const response = await api("/jadwal");
-
-  return response?.data || [];
-}
-
 export async function getScheduleById(idJadwal) {
   return api(`/jadwal/${idJadwal}`);
 }

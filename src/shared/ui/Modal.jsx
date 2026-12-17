@@ -52,7 +52,9 @@ export default function Modal({
         event.preventDefault();
         requestClose();
       }}
-      onClose={() => {
+      onClose={(event) => {
+        // React menaikkan close dari modal di dalam modal ini
+        if (event.target !== event.currentTarget) return;
         // Esc kedua menutup paksa tanpa lewat onCancel; samakan lagi dengan state
         if (!open) return;
         if (busy) ref.current.showModal();

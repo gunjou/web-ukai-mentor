@@ -1,23 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useToast } from "../../../context/ToastContext";
-import {
-  createParticipantAttendance,
-  deleteParticipantAttendance,
-  getParticipantAttendance,
-  updateParticipantAttendance,
-} from "../../../services/attendanceService";
 import { getWeek } from "../../../shared/lib/week";
 import { getWibNow } from "../../../utils/time";
 import { getToday, recordMentorAttendance } from "../services/todayService";
 import { getPhase, replaceMentor, replaceParticipant } from "../utils/session";
-
-const STATUS_LABELS = {
-  HADIR: "Hadir",
-  IZIN: "Izin",
-  SAKIT: "Sakit",
-  ALPHA: "Alpha",
-};
+import useSaveAttendance from "./useSaveAttendance";
 
 function readClock() {
   const wib = getWibNow();
@@ -58,76 +46,18 @@ export default function useToday() {
     return () => window.removeEventListener("focus", reload);
   }, [reload]);
 
-  // status null = hapus catatan. Mengembalikan true bila tersimpan.
+  const applyParticipant = useCallback((participant, changes) => {
+    saves.current += 1;
+    setData((current) => replaceParticipant(current, participant, changes));
+  }, []);
+  const saveParticipant = useSaveAttendance(applyParticipant);
+
   const saveAttendance = useCallback(
-    async (participant, status) => {
-      const { id_jadwal, id_peserta, id_absensi_peserta } = participant;
-      const apply = (changes) => {
-        saves.current += 1;
-        setData((current) => replaceParticipant(current, participant, changes));
-      };
-      const notifySaved = () =>
-        toast.success(
-          status === null
-            ? "Catatan kehadiran dihapus."
-            : `Kehadiran dicatat: ${STATUS_LABELS[status]}.`,
-          { title: participant.nama }
-        );
+    (participant, status) => {
       saves.current += 1;
-
-      try {
-        if (status === null) {
-          await deleteParticipantAttendance(id_absensi_peserta);
-          apply({
-            sudah_absen: false,
-            status_kehadiran: "ALPHA",
-            id_absensi_peserta: null,
-            check_in_at: null,
-          });
-        } else {
-          const response = participant.sudah_absen
-            ? await updateParticipantAttendance(id_absensi_peserta, {
-                status_kehadiran: status,
-              })
-            : await createParticipantAttendance({
-                id_jadwal,
-                id_peserta,
-                status_kehadiran: status,
-              });
-          apply({
-            sudah_absen: true,
-            status_kehadiran: status,
-            id_absensi_peserta: response.data.id_absensi_peserta,
-          });
-        }
-        notifySaved();
-        return true;
-      } catch (err) {
-        // Balasan gagal belum tentu tidak tersimpan (backend sebelum 2026-12-10 membalas
-        // 400 setelah menyimpan; koneksi juga bisa putus di tengah), jadi cek data sebenarnya.
-        const actual = await getParticipantAttendance(id_jadwal)
-          .then(({ data: rows }) =>
-            rows.find((item) => item.id_peserta === id_peserta)
-          )
-          .catch(() => null);
-
-        if (actual) apply(actual);
-        if (
-          actual &&
-          (actual.sudah_absen ? actual.status_kehadiran : null) === status
-        ) {
-          notifySaved();
-          return true;
-        }
-
-        toast.error(
-          err.status ? `Ditolak server (${err.status}): ${err.message}` : err.message,
-          { title: `Kehadiran ${participant.nama} belum tersimpan`, duration: 8000 }
-        );
-        return false;
-      }
+      return saveParticipant(participant, status);
     },
-    [toast]
+    [saveParticipant]
   );
 
   // Satu aksi untuk semua kelas dalam sesi. Melempar error bila ada yang gagal;

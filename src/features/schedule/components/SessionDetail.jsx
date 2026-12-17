@@ -12,6 +12,7 @@ import {
   isMovedTogether,
   isRescheduled,
 } from "../utils/schedule";
+import SessionAttendance from "./SessionAttendance";
 import SessionMaterials from "./SessionMaterials";
 import StateBadge from "./StateBadge";
 
@@ -47,7 +48,8 @@ export default function SessionDetail({
   onReschedule,
   onMaterialsChanged,
 }) {
-  const note = STATE_NOTES[getState(session)];
+  const state = getState(session);
+  const note = STATE_NOTES[state];
 
   return (
     <Modal
@@ -105,6 +107,11 @@ export default function SessionDetail({
       {session.isOwn && (
         <Row label="Materi">
           <SessionMaterials session={session} onChanged={onMaterialsChanged} />
+        </Row>
+      )}
+      {session.isOwn && state !== "upcoming" && (
+        <Row label="Kehadiran">
+          <SessionAttendance session={session} />
         </Row>
       )}
       {session.isOwn && note && (

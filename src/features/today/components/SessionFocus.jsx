@@ -2,7 +2,6 @@ import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
 import ClassChips from "../../../shared/ui/ClassChips";
 import {
-  countParticipants,
   formatClock,
   formatDuration,
   getClassNames,
@@ -12,7 +11,7 @@ import {
 } from "../utils/session";
 import SessionMaterials from "../../schedule/components/SessionMaterials";
 import MentorCheck from "./MentorCheck";
-import ParticipantBar from "./ParticipantBar";
+import ParticipantSummary from "./ParticipantSummary";
 
 function describePhase(session, now) {
   const start = toMinutes(session.waktu_mulai_efektif);
@@ -28,42 +27,6 @@ function describePhase(session, now) {
     default:
       return "Sudah selesai";
   }
-}
-
-function Participants({ session }) {
-  const counts = countParticipants(session);
-  const isPrivate = session.attendance.every((item) => item.isPrivate);
-
-  if (!counts) {
-    return (
-      <p className="text-sm text-fg-muted">
-        {isPrivate
-          ? "Kehadiran peserta kelas private belum tersedia."
-          : "Kehadiran peserta belum bisa dihitung karena ada daftar yang gagal dimuat."}
-      </p>
-    );
-  }
-
-  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-  if (total === 0) {
-    return (
-      <p className="text-sm text-fg-muted">
-        Belum ada peserta terdaftar di sesi ini.
-      </p>
-    );
-  }
-
-  return (
-    <>
-      <p className="mb-4 text-sm text-fg-muted">
-        <span className="text-xl font-extrabold tabular-nums text-fg">
-          {total - counts.BELUM}
-        </span>{" "}
-        dari {total} peserta sudah dicatat
-      </p>
-      <ParticipantBar counts={counts} />
-    </>
-  );
 }
 
 export default function SessionFocus({
@@ -123,7 +86,7 @@ export default function SessionFocus({
         aria-label="Kehadiran peserta"
         className="border-t border-line p-5 md:p-6"
       >
-        <Participants session={session} />
+        <ParticipantSummary session={session} />
       </section>
 
       <section

@@ -6,7 +6,6 @@ import {
   ExamIcon,
   SwapIcon,
   SwatchesIcon,
-  UserCheckIcon,
   UsersIcon,
 } from "@phosphor-icons/react";
 
@@ -15,7 +14,6 @@ export const NAV_ITEMS = [
   { to: "/dashboard", label: "Hari Ini", icon: ClockIcon },
   { to: "/schedules", label: "Jadwal", icon: CalendarBlankIcon },
   { to: "/schedule-swaps", label: "Tukar & Pindah Jadwal", icon: SwapIcon },
-  { to: "/attendance", label: "Kehadiran Peserta", icon: UserCheckIcon },
   {
     to: "/class-recap",
     label: "Rekap Kelas",

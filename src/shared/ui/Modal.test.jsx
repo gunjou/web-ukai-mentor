@@ -32,3 +32,14 @@ test("Esc dan klik latar menutup, kecuali sedang menyimpan", () => {
   fireEvent.mouseDown(dialog);
   expect(onClose).toHaveBeenCalledTimes(2);
 });
+
+test("menutup modal di dalam modal tidak menutup induknya", () => {
+  const onClose = jest.fn();
+  render(
+    <Modal open title="Induk" onClose={onClose}>
+      <Modal open title="Anak" onClose={() => {}} />
+    </Modal>
+  );
+  fireEvent(screen.getByRole("dialog", { name: "Anak" }), new Event("close"));
+  expect(onClose).not.toHaveBeenCalled();
+});

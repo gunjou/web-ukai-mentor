@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import {
   CheckCircleIcon,
   InfoIcon,
@@ -16,14 +17,26 @@ const TYPES = {
 };
 
 export default function Toast({ open, type = "success", title, message, onClose }) {
+  const ref = useRef(null);
+
+  // Lapisan teratas browser: tanpa ini toast tertutup modal yang sedang terbuka.
+  // Dibuka ulang tiap toast baru supaya selalu di atas modal yang dibuka belakangan.
+  useEffect(() => {
+    if (!open) return;
+    ref.current.hidePopover?.();
+    ref.current.showPopover?.();
+  }, [open, type, title, message]);
+
   if (!open) return null;
 
   const { icon: Icon, color } = TYPES[type];
 
   return (
     <div
+      ref={ref}
+      popover="manual"
       role={type === "error" ? "alert" : "status"}
-      className="theme-ukai fixed right-4 top-4 z-[10000] flex w-[calc(100%-2rem)] max-w-sm animate-[toast-in_200ms_ease-out] items-start gap-3 rounded-2xl border border-line bg-card p-4 text-sm text-fg shadow-lg"
+      className="theme-ukai fixed bottom-auto left-auto right-4 top-4 m-0 z-[10000] flex w-[calc(100%-2rem)] max-w-sm animate-[toast-in_200ms_ease-out] items-start gap-3 rounded-2xl border border-line bg-card p-4 text-sm text-fg shadow-lg"
     >
       <Icon
         size={22}

@@ -72,7 +72,7 @@ export default function ParticipantRoster({ session, onSave, onRetry }) {
           onChange={(event) => setSearch(event.target.value)}
         />
         {classes.length > 1 && (
-          <div className="flex min-w-0 flex-1 sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-36 sm:flex-none">
             <FilterSelect
               label="Kelas"
               allLabel="Semua kelas"

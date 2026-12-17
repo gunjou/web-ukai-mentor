@@ -2,7 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 import { drawPdfHeader } from "./pdfHeader";
-import { getBoosterName } from "./target";
+import { getClassName } from "../shared/lib/session";
 
 // ============================================================
 // CONSTANTS
@@ -29,6 +29,7 @@ const STATUS_LABELS = {
   IZIN: "Izin",
   SAKIT: "Sakit",
   ALPHA: "Alpha",
+  BELUM: "Belum dicatat",
 };
 
 const STATUS_COLORS = {
@@ -114,8 +115,20 @@ function getTimePart(value) {
   }).format(date);
 }
 
-function getStatusLabel(status) {
-  return STATUS_LABELS[status] || status || "-";
+// API mengirim yang belum dicatat sebagai ALPHA, maka sudah_absen diperiksa
+export function getStatus(participant) {
+  return participant.sudah_absen ? participant.status_kehadiran : "BELUM";
+}
+
+// [label, jumlah] untuk kotak ringkasan
+export function summarize(participants) {
+  return [
+    ["Total Peserta", participants.length],
+    ...Object.entries(STATUS_LABELS).map(([status, label]) => [
+      label,
+      participants.filter((item) => getStatus(item) === status).length,
+    ]),
+  ];
 }
 
 // ============================================================
@@ -159,7 +172,7 @@ function drawScheduleInfo(doc, schedule, effectiveDate, startTime, endTime) {
   const rows = [
     [
       "Kelas",
-      schedule.nama_kelas || getBoosterName(schedule) || "-",
+      getClassName(schedule),
       "Mentor",
       schedule.nickname_mentor || schedule.nama_mentor || "-",
     ],
@@ -196,20 +209,14 @@ function drawScheduleInfo(doc, schedule, effectiveDate, startTime, endTime) {
   return y;
 }
 
-function drawSummary(doc, meta, pageWidth, y) {
+function drawSummary(doc, participants, pageWidth, y) {
   y += 4;
 
   drawSectionTitle(doc, "RINGKASAN KEHADIRAN", 14, y);
 
   y += 6;
 
-  const summary = [
-    ["Total Peserta", Number(meta.total || 0)],
-    ["Hadir", Number(meta.hadir || 0)],
-    ["Izin", Number(meta.izin || 0)],
-    ["Sakit", Number(meta.sakit || 0)],
-    ["Alpha", Number(meta.alpha || 0)],
-  ];
+  const summary = summarize(participants);
 
   const summaryWidth = (pageWidth - 28) / summary.length;
 
@@ -235,7 +242,7 @@ function buildAttendanceRows(participants) {
   return participants.map((participant, index) => [
     index + 1,
     participant.nickname || participant.nama || "-",
-    getStatusLabel(participant.status_kehadiran),
+    STATUS_LABELS[getStatus(participant)],
     getDatePart(participant.check_in_at) || "-",
     getTimePart(participant.check_in_at) || "-",
     participant.location_accuracy != null
@@ -286,7 +293,7 @@ function drawAttendanceTable(doc, participants, startY, pageWidth, pageHeight) {
         cellWidth: 55,
       },
       2: {
-        cellWidth: 25,
+        cellWidth: 30,
         halign: "center",
       },
       3: {
@@ -354,8 +361,12 @@ function drawGeneratedAt(doc, pageHeight) {
   doc.text(`Dicetak pada ${generatedAt}`, 14, pageHeight - 15);
 }
 
-function createFileName(schedule, effectiveDate) {
-  const safeClassName = (schedule.nama_kelas || schedule.nama_booster || "kelas")
+function createFileName(reports, effectiveDate) {
+  const safeClassName = (
+    reports.length > 1
+      ? `${reports.length}-kelas`
+      : getClassName(reports[0].schedule)
+  )
     .replace(/[^a-z0-9]+/gi, "-")
     .replace(/^-|-$/g, "")
     .toLowerCase();
@@ -369,15 +380,8 @@ function createFileName(schedule, effectiveDate) {
 // EXPORT PDF
 // ============================================================
 
-export function exportAttendancePdf({
-  schedule,
-  participants = [],
-  meta = {},
-}) {
-  if (!schedule) {
-    throw new Error("Jadwal belum dipilih.");
-  }
-
+// reports: [{ schedule, participants }], satu per kelas; tiap kelas mulai di halaman baru.
+export function exportAttendancePdf(reports) {
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -387,30 +391,28 @@ export function exportAttendancePdf({
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
 
-  const effectiveDate = getEffectiveDate(schedule);
-  const startTime = getEffectiveStartTime(schedule);
-  const endTime = getEffectiveEndTime(schedule);
+  reports.forEach(({ schedule, participants }, index) => {
+    if (index > 0) doc.addPage();
 
-  // Header
-  drawPdfHeader(doc, pageWidth, {
-    title: "LAPORAN KEHADIRAN",
-    subtitle: formatDate(effectiveDate),
+    const effectiveDate = getEffectiveDate(schedule);
+
+    drawPdfHeader(doc, pageWidth, {
+      title: "LAPORAN KEHADIRAN",
+      subtitle: formatDate(effectiveDate),
+    });
+
+    let y = drawScheduleInfo(
+      doc,
+      schedule,
+      effectiveDate,
+      getEffectiveStartTime(schedule),
+      getEffectiveEndTime(schedule)
+    );
+    y = drawSummary(doc, participants, pageWidth, y);
+    drawAttendanceTable(doc, participants, y, pageWidth, pageHeight);
   });
 
-  // Informasi jadwal
-  let y = drawScheduleInfo(doc, schedule, effectiveDate, startTime, endTime);
-
-  // Ringkasan
-  y = drawSummary(doc, meta, pageWidth, y);
-
-  // Tabel kehadiran
-  drawAttendanceTable(doc, participants, y, pageWidth, pageHeight);
-
-  // Informasi cetak
   drawGeneratedAt(doc, pageHeight);
 
-  // Simpan file
-  const fileName = createFileName(schedule, effectiveDate);
-
-  doc.save(fileName);
+  doc.save(createFileName(reports, getEffectiveDate(reports[0].schedule)));
 }
