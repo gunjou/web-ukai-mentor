@@ -8,6 +8,7 @@ import ClassChips from "../../../shared/ui/ClassChips";
 import Modal from "../../../shared/ui/Modal";
 import {
   canReschedule,
+  canSwap,
   getState,
   isMovedTogether,
   isRescheduled,
@@ -46,6 +47,7 @@ export default function SessionDetail({
   session,
   onClose,
   onReschedule,
+  onSwap,
   onMaterialsChanged,
 }) {
   const state = getState(session);
@@ -67,6 +69,11 @@ export default function SessionDetail({
           <Button variant="secondary" onClick={onClose}>
             Tutup
           </Button>
+          {session.isOwn && canSwap(session) && (
+            <Button variant="secondary" onClick={() => onSwap(session)}>
+              Tukar / Pindah
+            </Button>
+          )}
           {session.isOwn && canReschedule(session) && (
             <Button onClick={() => onReschedule(session)}>
               {isMovedTogether(session) ? "Jadwalkan Ulang Semua" : "Jadwalkan Ulang"}

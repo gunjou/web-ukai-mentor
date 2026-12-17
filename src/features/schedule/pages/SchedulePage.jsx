@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { FilePdfIcon } from "@phosphor-icons/react";
+import { useNavigate } from "react-router-dom";
 
 import { useToast } from "../../../context/ToastContext";
 import { getWeek } from "../../../shared/lib/week";
@@ -14,6 +15,7 @@ import DaySessions from "../components/DaySessions";
 import MonthCalendar from "../components/MonthCalendar";
 import RescheduleModal from "../components/RescheduleModal";
 import SessionDetail from "../components/SessionDetail";
+import SwapFormModal from "../components/SwapFormModal";
 import useSchedule from "../hooks/useSchedule";
 import { filterSessions, getClassOptions, groupByDate } from "../utils/schedule";
 
@@ -26,6 +28,7 @@ const NO_FILTERS = { classKey: "", type: "", ownOnly: false };
 
 export default function SchedulePage() {
   const toast = useToast();
+  const navigate = useNavigate();
   const today = getWeek(new Date()).find((day) => day.isToday).key;
   const [month, setMonth] = useState(today.slice(0, 7));
   // null = belum dipilih di bulan ini
@@ -33,6 +36,7 @@ export default function SchedulePage() {
   const [filters, setFilters] = useState(NO_FILTERS);
   const [detailId, setDetailId] = useState(null);
   const [rescheduling, setRescheduling] = useState(null);
+  const [swapping, setSwapping] = useState(null);
   const {
     sessions,
     ownSessions,
@@ -85,6 +89,16 @@ export default function SchedulePage() {
     );
     await reload();
     selectDate(date);
+  }
+
+  function openSwap(session) {
+    setDetailId(null);
+    setSwapping(session);
+  }
+
+  function finishSwap() {
+    toast.success("Permintaan terkirim.");
+    navigate("/schedule-swaps", { state: { sent: true } });
   }
 
   function exportPdf() {
@@ -188,7 +202,16 @@ export default function SchedulePage() {
           session={detail}
           onClose={() => setDetailId(null)}
           onReschedule={openReschedule}
+          onSwap={openSwap}
           onMaterialsChanged={reloadCounts}
+        />
+      )}
+      {swapping && (
+        <SwapFormModal
+          sessions={ownSessions}
+          initialSessionId={swapping.id_jadwal}
+          onClose={() => setSwapping(null)}
+          onSent={finishSwap}
         />
       )}
       {rescheduling && (

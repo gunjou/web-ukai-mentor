@@ -7,7 +7,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 - Route dilindungi `ProtectedRoute`: wajib login dan role `mentor`. Alamat tak dikenal kembali ke dashboard/login.
 - Sesi di `localStorage` (`attendance_access_token`, `attendance_user`). Respons 401 → otomatis keluar. Tombol Keluar hanya menghapus sesi lokal.
 - Layout baru: `src/app/layout` (sidebar tetap ≥1280px, di bawahnya laci; notifikasi, tema, akun). Sidebar tidak lagi bisa diciutkan.
-- **Notifikasi**: request tukar/pindah masuk berstatus PENDING, 5 teratas + jumlah total. Dimuat ulang tiap 60 detik, saat jendela fokus, dan saat dibuka. Klik → `/schedule-swaps?request=<id>` langsung membuka detail.
+- **Notifikasi**: request tukar/pindah masuk berstatus PENDING, 5 teratas + jumlah total. Dimuat ulang tiap 60 detik, saat jendela fokus, dan saat dibuka. Klik → `/schedule-swaps?request=<id>` langsung memilih permintaan itu.
 - **Profil** (modal): ubah nama & no HP; email, role, status hanya dibaca. **Ganti password** (modal), dulu "Pengaturan".
 
 | Menu | Route | Halaman |
@@ -15,7 +15,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 | – | `/login` | LoginPage (baru, `features/auth`) |
 | Hari Ini | `/dashboard` | TodayPage (baru, `features/today`) |
 | Schedules | `/schedules` | SchedulePage |
-| Tukar & Pindah Jadwal | `/schedule-swaps` | ScheduleSwapPage |
+| Tukar & Pindah | `/schedule-swaps` | SwapPage |
 | Rekap Kelas (hanya wali kelas) | `/class-recap` | ClassRecapPage |
 | Participants | `/participants` | PesertaPage |
 | Materi Progress | `/materi-progress` | MateriProgressPage |
@@ -55,10 +55,13 @@ Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan),
 
 **Wajib dijaga**: wali kelas hanya boleh reschedule dan melampirkan materi pada jadwal yang ia ajar (ditentukan dari `/jadwal/v2/group`, bukan nama); mentor hanya menghapus materi miliknya.
 
-### Tukar & Pindah Jadwal
-- Tab Request masuk / Request saya / Semua, filter status, 20 per halaman.
-- **Ajukan**: pilih jenis (Tukar/Pindah) → grup jadwal sendiri → cari & pilih kandidat → alasan opsional (maks 500) → kirim. Tukar memilih grup jadwal mentor lain; Pindah memilih mentor penerima.
-- **Detail**: penerima bisa Terima/Tolak (+ catatan), pengaju bisa Batalkan, hanya saat PENDING.
+### Tukar & Pindah
+Sudah versi baru.
+- `SwapChange` (halaman & form): tukar = "Jadwal awal Anda" dan "Jadwal pengganti", dilihat dari mentor yang login; pindah = jadwalnya dan "Mentor pengganti". Istilah lepas/dapat dan angka tanggal besar ditolak user: tidak lazim, terbaca seperti skor.
+- Satu permintaan tampil besar dan dijawab langsung di halaman (`SwapFocus`), daftarnya di samping (HP: digeser di atas). Yang terbuka pertama = yang masih menunggu. Batas jawab = jadwal paling awal dimulai. Ukuran dan susunan halaman tidak berubah untuk filter apa pun, termasuk hasil kosong (permintaan user 2026-12-17).
+- Masuk / Terkirim / Semua, filter status, 20 per halaman.
+- **Ajukan** (dari halaman ini, atau dari detail sesi di Jadwal dengan jadwal terisi): pilih jenis (Tukar/Pindah) → jadwal sendiri yang belum mulai → cari & pilih kandidat → alasan opsional (maks 500) → kirim. Tukar memilih grup jadwal mentor lain; Pindah memilih mentor penerima. Kandidat tukar hanya 14 hari ke depan (bawaan backend).
+- **Detail**: penerima bisa Terima (dengan konfirmasi)/Tolak (+ catatan), pengaju bisa Batalkan (tanpa catatan), hanya saat PENDING.
 
 **Wajib dijaga**: unit yang ditukar adalah satu grup; Terima langsung memindahkan jadwal. Status: PENDING → DITERIMA / DITOLAK / DIBATALKAN / KADALUARSA (kedaluwarsa bila jadwal sudah mulai). Respons 409 → muat ulang daftar & detail.
 
@@ -75,9 +78,7 @@ Pilih kelas/booster → ringkasan (peserta, rata-rata progress, tunggakan) + gra
 Pilih kelas (tanpa booster) → ringkasan + grafik donat → tabel total materi, dibuka, belum dibuka, progress. Cari, atur jumlah per halaman.
 
 ## Masalah yang ditemukan (belum diperbaiki)
-1. **Pilihan grup saat mengajukan tukar memuat jadwal lampau**, yang kemudian ditolak backend.
-2. **Catatan respon tampil saat membatalkan request, tetapi isinya tidak dikirim.**
-3. Bahasa menu dan judul di halaman lama campur Inggris/Indonesia.
-4. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 4 halaman; kandidat utama untuk disatukan.
+1. Bahasa menu dan judul di halaman lama campur Inggris/Indonesia.
+2. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 4 halaman; kandidat utama untuk disatukan.
 
 Masalah dari sisi data (Materi Progress terpotong 20, dll.): `docs/API.md` bagian C.

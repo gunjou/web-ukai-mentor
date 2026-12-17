@@ -5,12 +5,13 @@ Disetujui user 2026-12-16. Dokumen ini **penentu** apa yang dibuat; `PAGES.md` (
 ## Tujuan
 Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih baik, menu lebih sedikit, kode lebih sederhana.
 
-## Menu baru (9 → 3)
+## Menu baru (9 → 4)
 
 | Menu | Kebutuhan mentor | Isi | Menggantikan |
 |---|---|---|---|
 | **Hari Ini** (halaman awal) | "Apa yang harus saya lakukan sekarang?" | Jadwal hari ini, check-in/out, kehadiran peserta jadwal itu, materi sesi itu (permintaan user 2026-12-17) | Dashboard, My Attendance, Attendance |
-| **Jadwal** | "Kapan saya mengajar, dan apa yang perlu diubah?" | Kalender, filter, detail, reschedule, lampiran materi, tukar/pindah, kehadiran peserta jadwal lampau (+ PDF); tampilan & PDF wali kelas | Schedules, Tukar & Pindah, Attendance |
+| **Jadwal** | "Kapan saya mengajar, dan apa yang perlu diubah?" | Kalender, filter, detail, reschedule, lampiran materi, kehadiran peserta jadwal lampau (+ PDF); tampilan & PDF wali kelas | Schedules, Attendance |
+| **Tukar & Pindah** | "Siapa yang bisa menggantikan saya?" | Daftar, ajukan, dan jawab permintaan; menu sendiri supaya layout Jadwal tidak terganggu (permintaan user 2026-12-17) | Tukar & Pindah |
 | **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Daftar peserta kelas/booster; rekap kehadiran + PDF (khusus wali kelas) | Participants, Rekap Kelas |
 
 Tetap ada di luar menu: login, notifikasi request tukar, profil, ganti password, tema terang/gelap (default terang, pilihan disimpan di `localStorage`; rincian `UI-STYLE.md`).
@@ -42,5 +43,5 @@ Payroll, hasil tryout, kelola modul/materi/video, forum & komentar, fitur kelas 
 7. Bug di `PAGES.md` diperbaiki saat menu terkait dikerjakan, tidak terpisah.
 
 ## Selesai bila
-- Hanya 3 menu tersisa, dan semua isi pada tabel di atas berfungsi untuk mentor biasa, wali kelas, dan jadwal booster.
+- Hanya 4 menu tersisa, dan semua isi pada tabel di atas berfungsi untuk mentor biasa, wali kelas, dan jadwal booster.
 - Tidak ada halaman, komponen, atau fungsi service yang tidak terpakai.

@@ -2,12 +2,10 @@ import { useState } from "react";
 
 import { cn } from "../../utils/cn";
 
-const MAX_CLASSES = 6;
-
-// classes: nama kelas. Lebih dari 6 diringkas, bisa dibuka dan ditutup lagi.
-export default function ClassChips({ classes, className = "mt-3" }) {
+// classes: nama kelas. Lebih dari max diringkas, bisa dibuka dan ditutup lagi.
+export default function ClassChips({ classes, max = 6, className = "mt-3" }) {
   const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? classes : classes.slice(0, MAX_CLASSES);
+  const visible = expanded ? classes : classes.slice(0, max);
 
   return (
     <ul className={cn("flex flex-wrap gap-1.5", className)}>
@@ -19,7 +17,7 @@ export default function ClassChips({ classes, className = "mt-3" }) {
           {name}
         </li>
       ))}
-      {classes.length > MAX_CLASSES && (
+      {classes.length > max && (
         <li>
           <button
             type="button"
@@ -29,7 +27,7 @@ export default function ClassChips({ classes, className = "mt-3" }) {
           >
             {expanded
               ? "Ringkas"
-              : `+${classes.length - MAX_CLASSES} lainnya`}
+              : `+${classes.length - max} lainnya`}
           </button>
         </li>
       )}

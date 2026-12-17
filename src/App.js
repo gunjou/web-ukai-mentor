@@ -10,7 +10,7 @@ import SchedulePage from "./features/schedule/pages/SchedulePage";
 import PesertaPage from "./pages/PesertaPage";
 import TryoutArrearsPage from "./pages/TryoutArrearsPage";
 import MateriProgressPage from "./pages/MateriProgressPage";
-import ScheduleSwapPage from "./pages/ScheduleSwapPage";
+import SwapPage from "./features/schedule/pages/SwapPage";
 import ClassRecapPage from "./pages/ClassRecapPage";
 
 import { AuthProvider, useAuth } from "./features/auth/context/AuthContext";
@@ -80,7 +80,7 @@ function AppRoutes() {
 
           <Route path="/schedules" element={<SchedulePage />} />
 
-          <Route path="/schedule-swaps" element={<ScheduleSwapPage />} />
+          <Route path="/schedule-swaps" element={<SwapPage />} />
 
           <Route path="/participants" element={<PesertaPage />} />
 

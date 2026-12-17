@@ -96,7 +96,7 @@ export default function Modal({
               {children}
             </div>
           )}
-          <footer className="flex justify-end gap-2 p-5 sm:px-6">{footer}</footer>
+          <footer className="flex flex-wrap justify-end gap-2 p-5 sm:px-6">{footer}</footer>
         </div>
       )}
     </dialog>

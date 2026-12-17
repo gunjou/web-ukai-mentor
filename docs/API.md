@@ -20,7 +20,6 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `PUT /profile/password` | `password_lama, password_baru, konfirmasi_password_baru` | Modal profil |
 | `GET /profile/wali-kelas` | – | Layout (menu Rekap Kelas), Jadwal, Rekap Kelas |
 | **Jadwal** | | |
-| `GET /jadwal/group` | `type_pertemuan?, search?` | Tukar Jadwal |
 | `PATCH /jadwal/:id` | `tanggal_reschedule, waktu_mulai_reschedule, waktu_selesai_reschedule` | Modal reschedule |
 | `GET /jadwal/wali-kelas` | `bulan?` atau `start_date+end_date`, `id_paketkelas?, search?` | Jadwal (mode wali kelas) |
 | **Tukar & pindah jadwal** | | |
@@ -63,7 +62,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `/kelas-private/*`, `/forum/*`, `/komentar/*` | Mentorship, diskusi | Tidak dipakai |
 | `POST /auth/logout` | Blokir token; butuh body `jti` | Tidak dipakai untuk sekarang: daftar blokir hanya di memori server dan hilang saat restart |
 
-Dari bagian A, yang berhenti dipakai setelah refactor: `/jadwal`, `/jadwal/group`, `/materi/progress/monitoring`, `/tryout/tunggakan/monitoring` (+ `/booster`).
+Dari bagian A, yang berhenti dipakai setelah refactor: `/jadwal`, `/jadwal/group` (sudah), `/materi/progress/monitoring`, `/tryout/tunggakan/monitoring` (+ `/booster`).
 
 **Filter tanggal jadwal v2: ditunda (disetujui user 2026-12-16).** Untuk mentor, `start_date`/`end_date` diabaikan sehingga seluruh riwayat selalu dikirim. Fungsi query-nya sudah mendukung tanggal; endpoint belum meneruskannya (`jadwal.py`, cabang `role != "admin"`). Refactor dimulai tanpa mengubah backend; filter ditambahkan hanya bila terasa lambat.
 

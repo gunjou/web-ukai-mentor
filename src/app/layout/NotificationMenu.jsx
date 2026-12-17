@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BellIcon } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
-import { getScheduleSwaps } from "../../services/scheduleSwapService";
+import { getScheduleSwaps } from "../../features/schedule/services/swapService";
 import Alert from "../../shared/ui/Alert";
 import Button from "../../shared/ui/Button";
 import EmptyState from "../../shared/ui/EmptyState";

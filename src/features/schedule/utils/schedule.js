@@ -56,6 +56,11 @@ export function canReschedule(session, now) {
   return ["upcoming", "missed"].includes(getState(session, now));
 }
 
+// Backend menolak tukar/pindah begitu sesi dimulai
+export function canSwap(session, now) {
+  return !isPast(session.tanggal_efektif, session.waktu_mulai_efektif, now);
+}
+
 // Sesi online dipindah bersama semua kelasnya; kelas offline dipindah satu per satu
 export function isMovedTogether(session) {
   return session.type_pertemuan === "ONLINE" && session.classes.length > 1;
