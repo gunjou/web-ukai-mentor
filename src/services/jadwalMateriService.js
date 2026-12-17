@@ -35,11 +35,3 @@ export async function getJumlahLampiran(idJadwalList) {
   const response = await api(`/jadwal-materi/summary?${params.toString()}`);
   return response?.data || {};
 }
-
-// Jumlah materi pada 1 group = terbanyak di antara kelasnya (lampiran group sama untuk semua kelas)
-export function getGroupLampiranCount(group, lampiranCounts = {}) {
-  return Math.max(
-    0,
-    ...(group?.classes || []).map((item) => lampiranCounts[String(item.id_jadwal)] || 0),
-  );
-}
