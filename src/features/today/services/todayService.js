@@ -2,6 +2,8 @@ import { api } from "../../../utils/api";
 import {
   getMentorAttendanceStatus,
   getParticipantAttendance,
+  mentorCheckIn,
+  mentorCheckOut,
 } from "../../../services/attendanceService";
 
 // Query kehadiran di backend tidak mencakup kelas private (404), jadi tidak diminta.
@@ -18,6 +20,33 @@ async function getClassAttendance(item) {
     mentor: mentor?.data ?? null,
     participants: participants?.data ?? null,
   };
+}
+
+/*
+ * Check-in/out satu kelas, mengembalikan status terbarunya (null = gagal dibaca).
+ * Aman diulang: yang sudah tercatat dilewati, begitu juga check-out tanpa check-in.
+ */
+export async function recordMentorAttendance(idJadwal, action, evidence) {
+  const [send, field] =
+    action === "check-in"
+      ? [mentorCheckIn, "check_in_at"]
+      : [mentorCheckOut, "check_out_at"];
+  const read = async () => (await getMentorAttendanceStatus(idJadwal)).data;
+
+  const before = await read();
+  if (before[field] || (action === "check-out" && !before.check_in_at)) {
+    return before;
+  }
+
+  try {
+    await send({ ...evidence, id_jadwal: idJadwal });
+  } catch (err) {
+    // Balasan gagal belum tentu tidak tersimpan, mis. koneksi putus di tengah
+    const actual = await read().catch(() => null);
+    if (!actual?.[field]) throw err;
+    return actual;
+  }
+  return read().catch(() => null);
 }
 
 // Sesi hari itu lengkap dengan kehadirannya, dan satu sesi terdekat sesudahnya.

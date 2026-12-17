@@ -9,8 +9,8 @@ import {
 } from "../../../services/attendanceService";
 import { getWeek } from "../../../shared/lib/week";
 import { getWibNow } from "../../../utils/time";
-import { getToday } from "../services/todayService";
-import { replaceParticipant } from "../utils/session";
+import { getToday, recordMentorAttendance } from "../services/todayService";
+import { getPhase, replaceMentor, replaceParticipant } from "../utils/session";
 
 const STATUS_LABELS = {
   HADIR: "Hadir",
@@ -130,6 +130,46 @@ export default function useToday() {
     [toast]
   );
 
+  // Satu aksi untuk semua kelas dalam sesi. Melempar error bila ada yang gagal;
+  // kelas yang sudah berhasil tetap tercatat dan dilewati saat diulang.
+  const checkMentor = useCallback(
+    async (session, action, evidence) => {
+      // Backend tidak memeriksa jam check-in, jadi dijaga di sini dengan jam terbaru
+      const clock = readClock();
+      if (
+        action === "check-in" &&
+        (clock.dateKey !== session.tanggal_efektif ||
+          getPhase(session, clock.minutes) !== "active")
+      ) {
+        throw new Error("Check-in hanya bisa dilakukan selama sesi berlangsung.");
+      }
+
+      const classes = session.classes.filter((item) => !item.id_mentorship);
+      let skipped = 0;
+      for (const { id_jadwal } of classes) {
+        const mentor = await recordMentorAttendance(id_jadwal, action, evidence);
+        if (mentor && !mentor.check_in_at) skipped += 1;
+        saves.current += 1;
+        setData((current) => replaceMentor(current, id_jadwal, mentor));
+      }
+
+      const label = action === "check-in" ? "Check-in" : "Check-out";
+      if (skipped > 0) {
+        toast.warning(
+          `${skipped} kelas dilewati karena belum check-in. Hubungi admin.`,
+          { duration: 8000 }
+        );
+      } else {
+        toast.success(
+          classes.length > 1
+            ? `${label} berhasil untuk ${classes.length} kelas.`
+            : `${label} berhasil.`
+        );
+      }
+    },
+    [toast]
+  );
+
   // Lewat tengah malam, data kemarin tidak ditampilkan sebagai hari ini
   return {
     dateKey,
@@ -138,5 +178,6 @@ export default function useToday() {
     error,
     reload,
     saveAttendance,
+    checkMentor,
   };
 }

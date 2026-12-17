@@ -38,8 +38,8 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `DELETE /jadwal-materi/materi/:id` | – | Modal materi (hanya milik sendiri) |
 | **Absensi mentor** | | |
 | `GET /absensi/mentor/:id_jadwal/status` | – | Absensi Saya, Hari Ini |
-| `POST /absensi/mentor/check-in` | form-data: `id_jadwal, latitude?, longitude?, accuracy?`, file **`evidence_url`** | Absensi Saya |
-| `POST /absensi/mentor/check-out` | sama, tetapi file bernama **`evidence`** | Absensi Saya |
+| `POST /absensi/mentor/check-in` | form-data: `id_jadwal, latitude?, longitude?, accuracy?`, file **`evidence_url`** | Absensi Saya, Hari Ini |
+| `POST /absensi/mentor/check-out` | sama, tetapi file bernama **`evidence`** | Absensi Saya, Hari Ini |
 | **Absensi peserta** | | |
 | `GET /absensi/peserta/jadwal/:id_jadwal` | – | Absensi Peserta, Hari Ini |
 | `POST /absensi/peserta` | `id_jadwal, id_peserta, status_kehadiran` HADIR/IZIN/SAKIT/ALPHA | Absensi Peserta, Hari Ini |

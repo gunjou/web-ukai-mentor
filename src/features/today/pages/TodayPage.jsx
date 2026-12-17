@@ -61,7 +61,8 @@ function NoSession({ next }) {
 }
 
 export default function TodayPage() {
-  const { data, error, now, reload, saveAttendance } = useToday();
+  const { data, error, now, reload, saveAttendance, checkMentor } =
+    useToday();
   // null = ikuti jam, lihat pickSession
   const [selectedId, setSelectedId] = useState(null);
 
@@ -109,7 +110,13 @@ export default function TodayPage() {
               />
             </div>
           )}
-          <SessionFocus session={session} now={now} onRetry={reload} />
+          <SessionFocus
+            session={session}
+            now={now}
+            onStart={() => setSelectedId(session.id_jadwal)}
+            onCheck={(action, evidence) => checkMentor(session, action, evidence)}
+            onRetry={reload}
+          />
           <ParticipantRoster
             key={session.id_jadwal}
             session={session}

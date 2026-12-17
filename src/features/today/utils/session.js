@@ -120,6 +120,18 @@ export function getRoster(session) {
   };
 }
 
+export function replaceMentor(data, idJadwal, mentor) {
+  return {
+    ...data,
+    sessions: data.sessions.map((session) => ({
+      ...session,
+      attendance: session.attendance.map((item, index) =>
+        session.classes[index].id_jadwal === idJadwal ? { ...item, mentor } : item
+      ),
+    })),
+  };
+}
+
 export function replaceParticipant(data, { id_jadwal, id_peserta }, changes) {
   return {
     ...data,

@@ -1,5 +1,3 @@
-import { useNavigate } from "react-router-dom";
-
 import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
 import ClassChips from "../../../shared/ui/ClassChips";
@@ -67,9 +65,13 @@ function Participants({ session }) {
   );
 }
 
-export default function SessionFocus({ session, now, onRetry }) {
-  const navigate = useNavigate();
-
+export default function SessionFocus({
+  session,
+  now,
+  onStart,
+  onCheck,
+  onRetry,
+}) {
   return (
     <article className="rounded-2xl border border-line bg-card">
       <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_260px]">
@@ -106,13 +108,11 @@ export default function SessionFocus({ session, now, onRetry }) {
 
         <div className="border-t border-dashed border-fg-subtle p-5 md:border-l md:border-t-0 md:p-6">
           <MentorCheck
+            key={session.id_jadwal}
             mentor={getMentorState(session, now)}
             session={session}
-            onOpen={() =>
-              navigate("/my-attendance", {
-                state: { id_jadwal: session.id_jadwal },
-              })
-            }
+            onStart={onStart}
+            onCheck={onCheck}
             onRetry={onRetry}
           />
         </div>

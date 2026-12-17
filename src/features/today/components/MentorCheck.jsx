@@ -1,5 +1,9 @@
+import { useState } from "react";
+
+import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
 import { formatClock } from "../utils/session";
+import CheckModal from "./CheckModal";
 
 function describe({ state, checkInAt, checkOutAt, opensAt }, session) {
   switch (state) {
@@ -36,17 +40,59 @@ function describe({ state, checkInAt, checkOutAt, opensAt }, session) {
 
 const ACTIONS = { "check-in": "Check-in", "check-out": "Check-out" };
 
-export default function MentorCheck({ mentor, session, onOpen, onRetry }) {
+// onStart: mentor mulai mencatat sesi ini. onCheck(action, evidence) melempar error bila gagal.
+export default function MentorCheck({
+  mentor,
+  session,
+  onStart,
+  onCheck,
+  onRetry,
+}) {
   const [title, detail] = describe(mentor, session);
+  // Aksi yang modalnya terbuka; tetap sama walau jam berganti selama modal terbuka
+  const [opened, setOpened] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(action, evidence) {
+    setBusy(true);
+    setError("");
+    try {
+      await onCheck(action, evidence);
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function handleClick() {
+    onStart();
+    setError("");
+    if (session.type_pertemuan === "ONLINE") submit(mentor.state);
+    else setOpened(mentor.state);
+  }
+
+  function closeModal() {
+    setOpened(null);
+    setError("");
+  }
 
   return (
     <section aria-label="Kehadiran saya" className="flex h-full flex-col">
       <h3 className="text-[13px] font-semibold text-fg-subtle">Kehadiran saya</h3>
       <p className="mt-1 text-xl font-extrabold tabular-nums">{title}</p>
       <p className="mt-1 text-sm text-fg-muted">{detail}</p>
+      {error && !opened && (
+        <div className="mt-3">
+          <Alert>{error}</Alert>
+        </div>
+      )}
       <div className="mt-auto pt-4 empty:hidden">
         {ACTIONS[mentor.state] && (
-          <Button className="w-full" onClick={onOpen}>
+          <Button className="w-full" onClick={handleClick} loading={busy}>
             {ACTIONS[mentor.state]}
           </Button>
         )}
@@ -56,6 +102,15 @@ export default function MentorCheck({ mentor, session, onOpen, onRetry }) {
           </Button>
         )}
       </div>
+      <CheckModal
+        open={Boolean(opened)}
+        label={ACTIONS[opened]}
+        classCount={session.classes.length}
+        busy={busy}
+        error={error}
+        onClose={closeModal}
+        onSubmit={(evidence) => submit(opened, evidence)}
+      />
     </section>
   );
 }

@@ -29,7 +29,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 Sudah versi baru. Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
 
 ### Hari Ini
-Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out masih membuka Absensi Mentor dengan sesi yang sama terpilih.
+Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out mentor: online langsung tercatat, offline lewat modal lokasi + foto (kamera belakang dulu, bisa diganti ke depan; pratinjau dan hasil kamera depan dicerminkan). Aturan check-in/out di bagian Absensi Saya berlaku di sini.
 
 **Wajib dijaga**
 - Sesi yang dibuka otomatis: berlangsung → belum check-out → berikutnya → terakhir selesai. Setelah mentor mencatat, sesi tidak pindah sendiri.
@@ -42,7 +42,7 @@ Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi ha
 - 5 absensi terbaru dari satu jadwal terpilih (jadwal pertama hari ini; bila tidak ada, jadwal paling lama).
 - Aksi cepat: Jadwal, Absensi Saya, Absensi.
 
-### Absensi Saya (check-in / check-out mentor)
+### Absensi Saya (check-in / check-out mentor; sudah ada di Hari Ini, halaman belum dihapus)
 1. Daftar jadwal hari ini (WIB), digabung per jam + tipe pertemuan. Jadwal pertama terpilih otomatis.
 2. Offline: ambil lokasi GPS + foto dari kamera langsung. Online: tanpa keduanya.
 3. Check-in, lalu check-out. Satu aksi berlaku untuk **semua jadwal dalam grup**.
