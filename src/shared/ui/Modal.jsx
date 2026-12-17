@@ -61,8 +61,9 @@ export default function Modal({
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) requestClose();
       }}
+      // !m-auto: tanpa !, margin dari space-y di halaman menggesernya ke atas layar
       className={cn(
-        "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-2xl bg-card p-0 text-left text-fg shadow-lg backdrop:bg-black/50 open:flex",
+        "!m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-2xl bg-card p-0 text-left text-fg shadow-lg backdrop:bg-black/50 open:flex",
         SIZES[size]
       )}
     >

@@ -100,7 +100,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 ## Komponen
 - **Tombol**: `primary` kuning (satu per area), `secondary` putih bergaris, `ghost` aksi ringan, `danger` hanya di konfirmasi. Tombol ikon wajib punya label.
 - **Toolbar**: cari dulu, lalu filter, aksi di kanan. Filter aktif = `accent-50` + garis kuning. "Reset filter" muncul hanya saat ada filter.
-- **Filter**: 2–4 pilihan tetap → kontrol segmen; banyak pilihan → filter pil. Tab hanya untuk berpindah isi yang berbeda, aktif = garis bawah kuning.
+- **Filter**: 2–4 pilihan tetap → kontrol segmen; banyak pilihan → filter pil. Tab hanya untuk berpindah isi yang berbeda, aktif = garis bawah kuning. Dropdown selalu buatan sendiri (`Dropdown`, lewat `FilterSelect` atau `<Field as="select">`), bukan `<select>`: panel `rounded-2xl`, pilihan 40px, terpilih tebal + centang, disorot `accent-50`.
 - **Tabel**: satu komponen untuk semua daftar, otomatis jadi kartu di bawah 1024px. Kepala kolom 11.5px kapital; angka rata kanan; kosong = `-`; aksi paling kanan.
 - **Badge**: latar `*-50` + teks & garis senada. Kehadiran: HADIR `success`, IZIN `warning`, SAKIT `info`, ALPHA `danger`, belum absen `neutral`.
 - **Kartu jadwal**: blok tanggal kiri (hari, tanggal besar, bulan) dipisah garis putus-putus; kanan jam besar, badge tipe (ONLINE `info`, OFFLINE `brand`), mentor, chip kelas (maksimal 6, lalu "+N lainnya" untuk membuka dan "Ringkas" untuk menutup). Terpilih/tujuan = nada kuning lembut.

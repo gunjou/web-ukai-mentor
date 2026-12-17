@@ -6,6 +6,7 @@ import Switch from "../../../shared/ui/Switch";
 import { Sheet, Specimen } from "./Specimen";
 
 export default function FormSection() {
+  const [mentor, setMentor] = useState("");
   const [reason, setReason] = useState("");
 
   return (
@@ -18,13 +19,17 @@ export default function FormSection() {
           <Field label="Nama lengkap" placeholder="Nama sesuai KTP" required />
           <Field label="Tanggal baru" type="date" />
           <Field label="Jam mulai" type="time" defaultValue="19:00" />
-          <Field as="select" label="Mentor pengganti" defaultValue="">
-            <option value="" disabled>
-              Pilih mentor
-            </option>
-            <option>Mentor A</option>
-            <option>Mentor B</option>
-          </Field>
+          <Field
+            as="select"
+            label="Mentor pengganti"
+            placeholder="Pilih mentor"
+            options={[
+              { value: "a", label: "Mentor A" },
+              { value: "b", label: "Mentor B" },
+            ]}
+            value={mentor}
+            onChange={setMentor}
+          />
         </div>
       </Specimen>
 

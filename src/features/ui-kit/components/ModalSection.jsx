@@ -10,6 +10,7 @@ import { Sheet, Specimen } from "./Specimen";
 export default function ModalSection() {
   const [opened, setOpened] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [mentor, setMentor] = useState("b");
   const close = () => setOpened(null);
 
   useEffect(() => {
@@ -48,10 +49,16 @@ export default function ModalSection() {
           }
         >
           <div className="space-y-5 pb-1">
-            <Field as="select" label="Mentor tujuan">
-              <option>Mentor B</option>
-              <option>Mentor C</option>
-            </Field>
+            <Field
+              as="select"
+              label="Mentor tujuan"
+              options={[
+                { value: "b", label: "Mentor B" },
+                { value: "c", label: "Mentor C" },
+              ]}
+              value={mentor}
+              onChange={setMentor}
+            />
             <Field as="textarea" label="Alasan" />
           </div>
         </Modal>

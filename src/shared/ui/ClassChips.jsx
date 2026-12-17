@@ -1,14 +1,16 @@
 import { useState } from "react";
 
+import { cn } from "../../utils/cn";
+
 const MAX_CLASSES = 6;
 
 // classes: nama kelas. Lebih dari 6 diringkas, bisa dibuka dan ditutup lagi.
-export default function ClassChips({ classes }) {
+export default function ClassChips({ classes, className = "mt-3" }) {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? classes : classes.slice(0, MAX_CLASSES);
 
   return (
-    <ul className="mt-3 flex flex-wrap gap-1.5">
+    <ul className={cn("flex flex-wrap gap-1.5", className)}>
       {visible.map((name, index) => (
         <li
           key={`${index}-${name}`}

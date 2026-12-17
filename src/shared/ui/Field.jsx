@@ -1,47 +1,46 @@
 import { useId } from "react";
-import { CaretDownIcon } from "@phosphor-icons/react";
 
 import { cn } from "../../utils/cn";
+import Dropdown from "./Dropdown";
 
-// as: "input" (default), "select", atau "textarea".
+/*
+ * as: "input" (default), "textarea", atau "select".
+ * select memakai Dropdown: isi `options`, dan onChange menerima nilainya langsung.
+ */
 export default function Field({
   label,
   hint,
   error,
-  as: Control = "input",
+  as = "input",
+  required,
   ...props
 }) {
   const id = useId();
   const note = error || hint;
+  const isSelect = as === "select";
+  const Control = isSelect ? Dropdown : as;
 
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-[13px] font-semibold">
         {label}
-        {props.required && <span className="text-danger-text"> *</span>}
+        {required && <span className="text-danger-text"> *</span>}
       </label>
       {/* 16px di HP: di bawah itu iOS memperbesar layar */}
-      <div className="relative">
-        <Control
-          id={id}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={note ? `${id}-note` : undefined}
-          className={cn(
-            "block w-full rounded-[10px] border bg-card px-3 text-base text-fg placeholder:text-fg-subtle disabled:bg-surface disabled:text-fg-subtle sm:text-sm",
-            Control === "textarea" ? "min-h-24 py-2.5" : "h-10",
-            Control === "select" && "appearance-none pr-10",
-            error ? "border-danger-text" : "border-line"
-          )}
-          {...props}
-        />
-        {Control === "select" && (
-          <CaretDownIcon
-            size={16}
-            aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-3 text-fg-subtle"
-          />
+      <Control
+        id={id}
+        {...(isSelect ? { "aria-required": required } : { required })}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={note ? `${id}-note` : undefined}
+        className={cn(
+          "w-full rounded-[10px] border bg-card px-3 text-base text-fg sm:text-sm",
+          !isSelect &&
+            "block placeholder:text-fg-subtle disabled:bg-surface disabled:text-fg-subtle",
+          as === "textarea" ? "min-h-24 py-2.5" : "h-10",
+          error ? "border-danger-text" : "border-line"
         )}
-      </div>
+        {...props}
+      />
       {note && (
         <p
           id={`${id}-note`}
