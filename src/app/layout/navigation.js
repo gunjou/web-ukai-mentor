@@ -4,7 +4,6 @@ import {
   ChartLineUpIcon,
   ClockIcon,
   ExamIcon,
-  FingerprintIcon,
   SwapIcon,
   SwatchesIcon,
   UserCheckIcon,
@@ -14,7 +13,6 @@ import {
 // Label sama dengan judul halamannya. Menyusut menjadi 3 menu seiring docs/SCOPE.md.
 export const NAV_ITEMS = [
   { to: "/dashboard", label: "Hari Ini", icon: ClockIcon },
-  { to: "/my-attendance", label: "Absensi Mentor", icon: FingerprintIcon },
   { to: "/schedules", label: "Jadwal Pertemuan", icon: CalendarBlankIcon },
   { to: "/schedule-swaps", label: "Tukar & Pindah Jadwal", icon: SwapIcon },
   { to: "/attendance", label: "Kehadiran Peserta", icon: UserCheckIcon },
