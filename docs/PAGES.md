@@ -28,7 +28,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 Sudah versi baru. Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
 
 ### Hari Ini
-Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out mentor: online langsung tercatat, offline lewat modal lokasi + foto (kamera belakang dulu, bisa diganti ke depan; pratinjau dan hasil kamera depan dicerminkan). Aturannya di bagian berikutnya.
+Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, materi sesi (lihat bagian Jadwal), dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out mentor: online langsung tercatat, offline lewat modal lokasi + foto (kamera belakang dulu, bisa diganti ke depan; pratinjau dan hasil kamera depan dicerminkan). Aturannya di bagian berikutnya.
 
 **Wajib dijaga**
 - Sesi yang dibuka otomatis: berlangsung → belum check-out → berikutnya → terakhir selesai. Setelah mentor mencatat, sesi tidak pindah sendiri.
@@ -51,7 +51,7 @@ Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan),
 
 - **Jadwalkan Ulang** (modal): tanggal, jam mulai, jam selesai. Sesi online dipindah **sekaligus untuk semua kelasnya** (permintaan user 2026-12-17); kelas offline dipindah satu per satu, kelasnya dipilih di form. Dikirim per kelas karena endpoint satu grup khusus admin; gagal di tengah → disebutkan jumlah yang sudah pindah, Simpan lagi mengirim ulang semuanya.
 - **Status sesi lewat** (permintaan user 2026-12-17): *Terlaksana* = mentor check-in di salah satu kelasnya, tidak bisa dijadwalkan ulang; *Tidak terlaksana* = tanpa check-in, masih bisa; *Sudah lewat* = status belum/tidak bisa diketahui (kelas private, gagal dimuat), dikunci. Waktu baru wajib belum lewat. Dijaga di FE saja; backend tidak memeriksa. Rekap Kelas memakai arti lain: terlaksana = jadwal sudah dimulai.
-- **Lampiran materi** (modal lama): berlaku untuk semua kelas dalam grup. Judul otomatis (`tanggal_mentor_topik`) atau manual, tipe dokumen/video, link http(s), opsi boleh diunduh. Hapus = hilang dari semua jadwal yang melampirkan.
+- **Materi** (`SessionMaterials`, dipakai juga di Hari Ini): daftar, tambah, dan hapus langsung di tempatnya (di Hari Ini diringkas satu baris, sisanya lewat "+N lainnya"); berlaku untuk semua kelas dalam sesi. Link http(s), judul terisi otomatis (`tanggal_mentor_topik`) dan bisa diubah, tipe dokumen/video, opsi boleh diunduh. Hapus = hilang dari semua jadwal yang melampirkan. Balasan gagal → periksa data sebenarnya dulu supaya tidak ganda.
 
 **Wajib dijaga**: wali kelas hanya boleh reschedule dan melampirkan materi pada jadwal yang ia ajar (ditentukan dari `/jadwal/v2/group`, bukan nama); mentor hanya menghapus materi miliknya.
 

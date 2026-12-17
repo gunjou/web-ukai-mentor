@@ -134,8 +134,12 @@ export default function useSchedule(month) {
 
   const loadCounts = useCallback(async () => {
     if (!ownIds) return;
-    const result = await getJumlahLampiran(ownIds.split(",")).catch(() => null);
-    if (result) setCounts((current) => ({ ...current, ...result }));
+    const ids = ownIds.split(",");
+    const result = await getJumlahLampiran(ids).catch(() => null);
+    if (!result) return;
+    // Jadwal yang materinya habis dihapus bisa tidak ada di balasan
+    const empty = Object.fromEntries(ids.map((id) => [id, 0]));
+    setCounts((current) => ({ ...current, ...empty, ...result }));
   }, [ownIds]);
 
   useEffect(() => {

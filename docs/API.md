@@ -33,9 +33,9 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `PATCH /jadwal/tukar/:id/terima` · `/tolak` · `/batal` | `catatan_respon?` | Detail request |
 | **Lampiran materi jadwal** | | |
 | `GET /jadwal-materi/summary` | `id_jadwal` berulang | Jadwal (badge jumlah) |
-| `GET /jadwal-materi/group` | `id_jadwal` berulang | Detail jadwal, modal materi |
-| `POST /jadwal-materi/group/materi` | `id_jadwal[], judul, tipe_materi` document/video, `url_file, is_downloadable?` | Modal materi |
-| `DELETE /jadwal-materi/materi/:id` | – | Modal materi (hanya milik sendiri) |
+| `GET /jadwal-materi/group` | `id_jadwal` berulang | Detail jadwal, Hari Ini |
+| `POST /jadwal-materi/group/materi` | `id_jadwal[], judul, tipe_materi` document/video, `url_file, is_downloadable?` | Detail jadwal, Hari Ini |
+| `DELETE /jadwal-materi/materi/:id` | – | Detail jadwal, Hari Ini (hanya milik sendiri) |
 | **Absensi mentor** | | |
 | `GET /absensi/mentor/:id_jadwal/status` | – | Hari Ini, Jadwal (sesi yang sudah lewat) |
 | `POST /absensi/mentor/check-in` | form-data: `id_jadwal, latitude?, longitude?, accuracy?`, file **`evidence_url`** | Hari Ini |

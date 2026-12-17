@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { FilePdfIcon } from "@phosphor-icons/react";
 
-import ScheduleMaterialModal from "../../../components/schedule/ScheduleMaterialModal";
 import { useToast } from "../../../context/ToastContext";
 import { getWeek } from "../../../shared/lib/week";
 import Alert from "../../../shared/ui/Alert";
@@ -11,7 +10,6 @@ import PageHero from "../../../shared/ui/PageHero";
 import Segmented from "../../../shared/ui/Segmented";
 import Switch from "../../../shared/ui/Switch";
 import { exportWaliKelasSchedulePdf } from "../../../utils/schedulePdf";
-import { useAuth } from "../../auth/context/AuthContext";
 import DaySessions from "../components/DaySessions";
 import MonthCalendar from "../components/MonthCalendar";
 import RescheduleModal from "../components/RescheduleModal";
@@ -28,7 +26,6 @@ const NO_FILTERS = { classKey: "", type: "", ownOnly: false };
 
 export default function SchedulePage() {
   const toast = useToast();
-  const { user } = useAuth();
   const today = getWeek(new Date()).find((day) => day.isToday).key;
   const [month, setMonth] = useState(today.slice(0, 7));
   // null = belum dipilih di bulan ini
@@ -36,7 +33,6 @@ export default function SchedulePage() {
   const [filters, setFilters] = useState(NO_FILTERS);
   const [detailId, setDetailId] = useState(null);
   const [rescheduling, setRescheduling] = useState(null);
-  const [materialGroup, setMaterialGroup] = useState(null);
   const {
     sessions,
     ownSessions,
@@ -89,17 +85,6 @@ export default function SchedulePage() {
     );
     await reload();
     selectDate(date);
-  }
-
-  function openMaterial(session) {
-    setDetailId(null);
-    // Bentuk yang dibaca modal lama: waktu efektif, topik di tiap kelas
-    setMaterialGroup({
-      tanggal: session.tanggal_efektif,
-      waktu_mulai: session.waktu_mulai_efektif,
-      waktu_selesai: session.waktu_selesai_efektif,
-      classes: session.classes.map((item) => ({ ...item, topik: session.topik })),
-    });
   }
 
   function exportPdf() {
@@ -203,7 +188,7 @@ export default function SchedulePage() {
           session={detail}
           onClose={() => setDetailId(null)}
           onReschedule={openReschedule}
-          onManageMaterial={openMaterial}
+          onMaterialsChanged={reloadCounts}
         />
       )}
       {rescheduling && (
@@ -214,13 +199,6 @@ export default function SchedulePage() {
           onSaved={finishReschedule}
         />
       )}
-      <ScheduleMaterialModal
-        open={Boolean(materialGroup)}
-        group={materialGroup}
-        onClose={() => setMaterialGroup(null)}
-        currentUser={user}
-        onChanged={reloadCounts}
-      />
     </div>
   );
 }

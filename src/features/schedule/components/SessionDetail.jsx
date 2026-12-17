@@ -1,21 +1,18 @@
-import { useEffect, useState } from "react";
 import { CalendarBlankIcon } from "@phosphor-icons/react";
 
-import { getLampiranGroup } from "../../../services/jadwalMateriService";
 import { formatClock, getClassNames } from "../../../shared/lib/session";
 import { formatDate } from "../../../shared/lib/week";
-import Alert from "../../../shared/ui/Alert";
 import Badge from "../../../shared/ui/Badge";
 import Button from "../../../shared/ui/Button";
 import ClassChips from "../../../shared/ui/ClassChips";
 import Modal from "../../../shared/ui/Modal";
-import Skeleton from "../../../shared/ui/Skeleton";
 import {
   canReschedule,
   getState,
   isMovedTogether,
   isRescheduled,
 } from "../utils/schedule";
+import SessionMaterials from "./SessionMaterials";
 import StateBadge from "./StateBadge";
 
 const STATE_NOTES = {
@@ -31,56 +28,6 @@ const formatFullDate = (key) =>
     month: "long",
     year: "numeric",
   });
-
-function Attachments({ session }) {
-  const [items, setItems] = useState(null);
-  const [failed, setFailed] = useState(false);
-  const ids = session.classes.map((item) => item.id_jadwal).join();
-
-  useEffect(() => {
-    let active = true;
-    setItems(null);
-    setFailed(false);
-    getLampiranGroup(ids.split(","))
-      .then((data) => active && setItems(data))
-      .catch(() => active && setFailed(true));
-    return () => {
-      active = false;
-    };
-  }, [ids]);
-
-  if (failed) {
-    return <Alert>Materi gagal dimuat. Tutup lalu buka lagi detail ini.</Alert>;
-  }
-  if (!items) return <Skeleton className="h-5 w-48" />;
-  if (items.length === 0) {
-    return <p className="text-sm text-fg-muted">Belum ada materi.</p>;
-  }
-
-  return (
-    <ul className="space-y-2 text-sm">
-      {items.map((item) => (
-        <li key={item.id_materi} className="break-words">
-          {/^https?:\/\//.test(item.url_file ?? "") ? (
-            <a
-              href={item.url_file}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline underline-offset-2"
-            >
-              {item.judul}
-            </a>
-          ) : (
-            <span className="font-semibold">{item.judul}</span>
-          )}
-          <span className="text-fg-muted">
-            {item.tipe_materi === "video" ? " (video)" : " (dokumen)"}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 // Label di kiri isinya; di HP label pindah ke atas
 function Row({ label, children }) {
@@ -98,7 +45,7 @@ export default function SessionDetail({
   session,
   onClose,
   onReschedule,
-  onManageMaterial,
+  onMaterialsChanged,
 }) {
   const note = STATE_NOTES[getState(session)];
 
@@ -157,19 +104,7 @@ export default function SessionDetail({
       </Row>
       {session.isOwn && (
         <Row label="Materi">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 pt-0.5">
-              <Attachments session={session} />
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="-my-1"
-              onClick={() => onManageMaterial(session)}
-            >
-              Kelola Materi
-            </Button>
-          </div>
+          <SessionMaterials session={session} onChanged={onMaterialsChanged} />
         </Row>
       )}
       {session.isOwn && note && (

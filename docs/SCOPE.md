@@ -9,7 +9,7 @@ Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih b
 
 | Menu | Kebutuhan mentor | Isi | Menggantikan |
 |---|---|---|---|
-| **Hari Ini** (halaman awal) | "Apa yang harus saya lakukan sekarang?" | Jadwal hari ini, check-in/out, kehadiran peserta jadwal itu | Dashboard, My Attendance, Attendance |
+| **Hari Ini** (halaman awal) | "Apa yang harus saya lakukan sekarang?" | Jadwal hari ini, check-in/out, kehadiran peserta jadwal itu, materi sesi itu (permintaan user 2026-12-17) | Dashboard, My Attendance, Attendance |
 | **Jadwal** | "Kapan saya mengajar, dan apa yang perlu diubah?" | Kalender, filter, detail, reschedule, lampiran materi, tukar/pindah, kehadiran peserta jadwal lampau (+ PDF); tampilan & PDF wali kelas | Schedules, Tukar & Pindah, Attendance |
 | **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Daftar peserta kelas/booster; rekap kehadiran + PDF (khusus wali kelas) | Participants, Rekap Kelas |
 

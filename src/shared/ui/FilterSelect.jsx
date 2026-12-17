@@ -10,7 +10,7 @@ export default function FilterSelect({ label, allLabel, options, value, onChange
       value={value}
       onChange={onChange}
       className={cn(
-        "min-w-40 max-w-full rounded-full pl-4 pr-3.5 text-sm",
+        "min-w-0 max-w-full rounded-full pl-4 pr-3.5 text-sm",
         value
           ? "border-accent bg-accent-50 font-bold"
           : "border-line bg-card font-medium hover:bg-surface"

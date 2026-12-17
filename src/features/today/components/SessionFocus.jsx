@@ -10,6 +10,7 @@ import {
   getPhase,
   toMinutes,
 } from "../utils/session";
+import SessionMaterials from "../../schedule/components/SessionMaterials";
 import MentorCheck from "./MentorCheck";
 import ParticipantBar from "./ParticipantBar";
 
@@ -123,6 +124,18 @@ export default function SessionFocus({
         className="border-t border-line p-5 md:p-6"
       >
         <Participants session={session} />
+      </section>
+
+      <section
+        aria-label="Materi"
+        className="border-t border-line px-5 py-4 md:px-6"
+      >
+        <SessionMaterials
+          key={session.id_jadwal}
+          compact
+          session={session}
+          onStart={onStart}
+        />
       </section>
     </article>
   );

@@ -4,8 +4,8 @@
 - Tahap: **refactor 9 menu → 3** (`docs/SCOPE.md`) dengan struktur per fitur (`CLAUDE.md` Arsitektur). Login selesai & disetujui user (`src/features/auth`), jadi contoh struktur untuk fitur berikutnya. Kerja di branch `refactor/3-menu`, bukan `main`.
 - Layout baru (`src/app/layout`) membungkus semua halaman lama; komponen dasar di `src/shared/ui`, dilihat di `/ui` (hanya development); ikon Phosphor. Layout lama sudah dihapus.
 - Hari Ini (`src/features/today`, `/dashboard`) selesai: kehadiran peserta + check-in/out mentor (online langsung, offline lewat modal lokasi + foto). Absensi Mentor & Dashboard lama sudah dihapus. Check-in/out baru diuji dengan API, kamera, dan GPS tiruan.
-- Jadwal (`src/features/schedule`, `/schedules`) disetujui user untuk tahap 1: kalender, filter, detail, jadwalkan ulang, status terlaksana, PDF wali kelas. Halaman lamanya sudah dihapus. Baru diuji dengan API tiruan. Kelola Materi masih memakai modal lama (`components/schedule/ScheduleMaterialModal`).
-- Langkah persis berikutnya: Jadwal tahap 2, ganti `ScheduleMaterialModal` dengan versi baru di `features/schedule` (aturannya di `PAGES.md` bagian Jadwal).
+- Jadwal (`src/features/schedule`, `/schedules`) tahap 1–2: kalender, filter, detail, jadwalkan ulang, status terlaksana, PDF wali kelas. Halaman lamanya sudah dihapus. Baru diuji dengan API tiruan. Materi bisa ditambah dan dihapus di detail Jadwal dan di Hari Ini (`SessionMaterials`, di Hari Ini diringkas satu baris).
+- Langkah persis berikutnya: Jadwal tahap 3, kehadiran peserta jadwal lampau + PDF (pakai ulang daftar peserta dari Hari Ini).
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
