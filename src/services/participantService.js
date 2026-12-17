@@ -1,7 +1,11 @@
 import { api } from "../utils/api";
 
 export async function getMentorClasses() {
-  const response = await api("/paket-kelas/mentor");
+  // Backend membalas 404 bila mentor belum punya kelas
+  const response = await api("/paket-kelas/mentor").catch((err) => {
+    if (err.status === 404) return null;
+    throw err;
+  });
 
   return response?.data || [];
 }

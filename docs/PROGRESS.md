@@ -6,8 +6,8 @@
 - Hari Ini (`src/features/today`, `/dashboard`) selesai: kehadiran peserta + check-in/out mentor (online langsung, offline lewat modal lokasi + foto). Absensi Mentor & Dashboard lama sudah dihapus. Check-in/out baru diuji dengan API, kamera, dan GPS tiruan.
 - Jadwal (`src/features/schedule`, `/schedules`) tahap 1–3: kalender, filter, detail, jadwalkan ulang, status terlaksana, PDF wali kelas, kehadiran peserta jadwal lampau + PDF. Halaman Jadwal dan Kehadiran Peserta lama sudah dihapus. Baru diuji dengan API tiruan. Materi bisa ditambah dan dihapus di detail Jadwal dan di Hari Ini (`SessionMaterials`, di Hari Ini diringkas satu baris).
 - Tukar & Pindah (`/schedule-swaps`, `SwapPage` di `features/schedule`) selesai sebagai menu sendiri; bisa diajukan juga dari detail Jadwal. Halaman lama sudah dihapus. Baru diuji dengan API tiruan.
-- Kelas (`src/features/classes`, `/classes`) selesai & disetujui user; isinya di `PAGES.md`. Halaman Peserta & Rekap Kelas lama sudah dihapus. Baru diuji dengan API tiruan.
-- Langkah persis berikutnya: user memilih sumber % kehadiran kelompok (lihat Todo), lalu hapus Progress Materi & Tunggakan Tryout.
+- Kelas (`src/features/classes`, `/classes`) selesai & disetujui user; isinya di `PAGES.md`. Halaman Peserta & Rekap Kelas lama sudah dihapus. Baru diuji dengan API tiruan. % kehadiran hanya untuk kelas perwalian; kelompok menunggu backend (lihat Todo).
+- Langkah persis berikutnya: hapus Progress Materi & Tunggakan Tryout beserta komponen lamanya.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
@@ -20,7 +20,7 @@
 - [ ] Tukar & Pindah: coba dengan dua akun mentor asli dan jadwal uji (Terima langsung memindahkan jadwal)
 - [ ] Ditunda user 2026-12-17: check-out susulan. Server mencatat jam tombol ditekan, jadi sesi online yang terlambat check-out otomatis dibayar penuh (`q_payroll.py` `_hitung_sesi`); offline wajib di lokasi check-in
 - [ ] Kelas: coba dengan akun asli (wali kelas, mentor biasa, kelompok, booster)
-- [ ] Kelas: user ingin % kehadiran peserta kelompok secara keseluruhan untuk semua mentornya; mentor hanya bisa membaca jadwal sendiri, jadi butuh endpoint baru di backend (menunggu keputusan)
+- [ ] **Backend** (ditunda user 2026-12-17): endpoint rekap kehadiran kelompok dari semua sesi, termasuk mentor lain; rincian di `API.md` bagian D. Setelah ada, tampilkan % kehadiran di rincian kelompok
 - [ ] Hapus halaman & menu Progress Materi dan Tunggakan Tryout (`SCOPE.md`)
 - [ ] Terakhir: pindahkan `App.js` ke `src/app/`, `utils/api.js` & `utils/auth.js` ke `src/shared/lib/`, hapus token & folder lama
 - [ ] Deploy versi booster (manual oleh user, setelah backend); tukar jadwal & PDF booster belum diuji

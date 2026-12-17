@@ -72,10 +72,16 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 1. **Materi Progress berisiko terpotong**: FE tidak mengirim `page`/`limit` dan membuang `meta`, sedangkan backend membatasi 20 peserta per halaman.
 2. **Nama kelas private tidak ikut di `/jadwal` & `/jadwal/group`** (v1 memberi label `KELAS` dengan nama kosong); v2 memuatnya.
 3. **`/jadwal` & `/jadwal/group` mengabaikan filter tanggal untuk mentor**: selalu mengirim seluruh riwayat.
-4. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; `getMentorClassesWithBooster` ikut gagal walau booster ada.
+4. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; di FE dianggap daftar kosong (`getMentorClasses`).
 5. **Backend: `/materi/progress/monitoring` tidak memeriksa apakah mentor mengampu kelas itu** (tunggakan tryout memeriksa). Perbaikannya di repo backend.
 6. **Fungsi service mati**: `getScheduleById`, `getScheduleByIdGroup`, `createSchedule` & `updateSchedule` (khusus admin, mentor pasti 403).
 7. **File tidak diimpor siapa pun** (hapus di tahap penutup): `hooks/useToast`; `utils/location`; `data/attendance`; `components/ui/` TableSkeleton, Table, Skeleton, Loading, Spinner, ErrorState, FormField, Label.
 8. **Peserta yang belum dicatat dikirim sebagai `ALPHA`** di `/absensi/peserta/jadwal/:id`, dan `meta.alpha` ikut menghitungnya. Bedakan dengan `sudah_absen`.
 9. **Kelas private**: status absensi mentor & daftar kehadiran peserta membalas 404 (query hanya mencakup kelas, kelompok, booster).
 10. **Backend sebelum `20c097d`**: `POST /absensi/peserta` menyimpan data tetapi membalas 400 "Gagal menambahkan absensi peserta".
+
+## D. Dibutuhkan dari backend (belum ada)
+1. **Rekap kehadiran kelompok**, mis. `GET /absensi/rekap/kelompok/:id_kelompok`: kehadiran per peserta dari **semua** sesi kelompok, termasuk yang diajar mentor lain.
+   - Akses: mentor yang punya jadwal aktif di kelompok itu; selain itu 404.
+   - Bentuk `data` & `meta` sama dengan `/absensi/rekap/kelas/:id` (hitungan `build_rekap_peserta` dan `ringkasan_rekap_kelas` bisa dipakai ulang), ditambah `email` per peserta dan `nama_batch`.
+   - Ditunda user 2026-12-17: FE belum menampilkan % kehadiran kelompok dan tidak menghitungnya dari sesi mentor sendiri, karena angkanya bukan keseluruhan. Setelah endpoint ada, tampilkan di rincian kelompok (menu Kelas).
