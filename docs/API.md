@@ -18,7 +18,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `POST /auth/login` | `email, password` | Login |
 | `GET /profile` · `PUT /profile` | PUT: `nama?, no_hp?` | Modal profil |
 | `PUT /profile/password` | `password_lama, password_baru, konfirmasi_password_baru` | Modal profil |
-| `GET /profile/wali-kelas` | – | Layout (menu Rekap Kelas), Jadwal, Rekap Kelas |
+| `GET /profile/wali-kelas` | – | Jadwal, Kelas |
 | **Jadwal** | | |
 | `PATCH /jadwal/:id` | `tanggal_reschedule, waktu_mulai_reschedule, waktu_selesai_reschedule` | Modal reschedule |
 | `GET /jadwal/wali-kelas` | `bulan?` atau `start_date+end_date`, `id_paketkelas?, search?` | Jadwal (mode wali kelas) |
@@ -39,14 +39,14 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `POST /absensi/mentor/check-in` | form-data: `id_jadwal, latitude?, longitude?, accuracy?`, file **`evidence_url`** | Hari Ini |
 | `POST /absensi/mentor/check-out` | sama, tetapi file bernama **`evidence`** | Hari Ini |
 | **Absensi peserta** | | |
-| `GET /absensi/peserta/jadwal/:id_jadwal` | – | Hari Ini, Jadwal |
+| `GET /absensi/peserta/jadwal/:id_jadwal` | – (hanya jadwal sendiri) | Hari Ini, Jadwal, Kelas (anggota kelompok) |
 | `POST /absensi/peserta` | `id_jadwal, id_peserta, status_kehadiran` HADIR/IZIN/SAKIT/ALPHA | Hari Ini, Jadwal |
 | `PATCH` · `DELETE /absensi/peserta/:id` | PATCH: `status_kehadiran` | Hari Ini, Jadwal |
-| `GET /absensi/rekap/kelas/:id` · `/export` | `bulan?`; export = PDF | Rekap Kelas (khusus wali kelas) |
+| `GET /absensi/rekap/kelas/:id` · `/export` | `bulan?`; export = PDF | Kelas (khusus wali kelas) |
 | **Kelas, peserta, monitoring** | | |
 | `GET /paket-kelas/mentor` | – | Pilihan kelas |
-| `GET /absensi/kelas/peserta` | `id_paketkelas` | Peserta |
-| `GET /booster/mentor/me` · `/:id` | – | Pilihan booster, Peserta |
+| `GET /absensi/kelas/peserta` | `id_paketkelas` | Kelas |
+| `GET /booster/mentor/me` · `/:id` | – | Pilihan booster, Kelas |
 | `GET /tryout/tunggakan/monitoring` | `id_paketkelas, id_user?` | Tunggakan Tryout |
 | `GET /tryout/tunggakan/monitoring/booster` | `id_booster, id_user?` | Tunggakan Tryout |
 | `GET /materi/progress/monitoring` | `id_paketkelas, id_user?, id_modul?, page, limit` (default 20, maks 100) | Materi Progress |

@@ -16,8 +16,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 | Hari Ini | `/dashboard` | TodayPage (baru, `features/today`) |
 | Schedules | `/schedules` | SchedulePage |
 | Tukar & Pindah | `/schedule-swaps` | SwapPage |
-| Rekap Kelas (hanya wali kelas) | `/class-recap` | ClassRecapPage |
-| Participants | `/participants` | PesertaPage |
+| Kelas | `/classes/:classId?` | ClassesPage |
 | Materi Progress | `/materi-progress` | MateriProgressPage |
 | Tryout Arrears | `/tryout-arrears` | TryoutArrearsPage |
 
@@ -49,7 +48,7 @@ Sudah versi baru. Kalender bulanan + daftar sesi tanggal terpilih; klik sesi →
 Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan), sakelar "Jadwal mengajar saya", dan PDF kelas perwalian (filter kelas & tipe ikut berlaku).
 
 - **Jadwalkan Ulang** (modal): tanggal, jam mulai, jam selesai. Sesi online dipindah **sekaligus untuk semua kelasnya** (permintaan user 2026-12-17); kelas offline dipindah satu per satu, kelasnya dipilih di form. Dikirim per kelas karena endpoint satu grup khusus admin; gagal di tengah → disebutkan jumlah yang sudah pindah, Simpan lagi mengirim ulang semuanya.
-- **Status sesi lewat** (permintaan user 2026-12-17): *Terlaksana* = mentor check-in di salah satu kelasnya, tidak bisa dijadwalkan ulang; *Tidak terlaksana* = tanpa check-in, masih bisa; *Sudah lewat* = status belum/tidak bisa diketahui (kelas private, gagal dimuat), dikunci. Waktu baru wajib belum lewat. Dijaga di FE saja; backend tidak memeriksa. Rekap Kelas memakai arti lain: terlaksana = jadwal sudah dimulai.
+- **Status sesi lewat** (permintaan user 2026-12-17): *Terlaksana* = mentor check-in di salah satu kelasnya, tidak bisa dijadwalkan ulang; *Tidak terlaksana* = tanpa check-in, masih bisa; *Sudah lewat* = status belum/tidak bisa diketahui (kelas private, gagal dimuat), dikunci. Waktu baru wajib belum lewat. Dijaga di FE saja; backend tidak memeriksa. Rekap di Kelas memakai arti lain: terlaksana = jadwal sudah dimulai.
 - **Materi** (`SessionMaterials`, dipakai juga di Hari Ini): daftar, tambah, dan hapus langsung di tempatnya (di Hari Ini diringkas satu baris, sisanya lewat "+N lainnya"); berlaku untuk semua kelas dalam sesi. Link http(s), judul terisi otomatis (`tanggal_mentor_topik`) dan bisa diubah, tipe dokumen/video, opsi boleh diunduh. Hapus = hilang dari semua jadwal yang melampirkan. Balasan gagal → periksa data sebenarnya dulu supaya tidak ganda.
 - **Kehadiran** (`SessionAttendance`): sesi yang sudah lewat dan diajar sendiri; ringkasan, daftar peserta yang sama dengan Hari Ini (bisa dicatat, diubah, dihapus), dan satu PDF dengan bagian per kelas. PDF menulis "Belum dicatat", bukan Alpha (keputusan user 2026-12-17), dan terkunci bila ada daftar yang gagal dimuat.
 
@@ -65,11 +64,14 @@ Sudah versi baru.
 
 **Wajib dijaga**: unit yang ditukar adalah satu grup; Terima langsung memindahkan jadwal. Status: PENDING → DITERIMA / DITOLAK / DIBATALKAN / KADALUARSA (kedaluwarsa bila jadwal sudah mulai). Respons 409 → muat ulang daftar & detail.
 
-### Rekap Kelas (wali kelas)
-Pilih kelas (sengaja tidak otomatis) → filter bulan (dari backend, reset saat ganti kelas) → ringkasan → tabel per peserta: terlaksana/jadwal, hadir, izin, sakit, alpha, online, offline, % terlaksana, % keseluruhan. Cari; PDF dibuat backend.
+### Kelas
+Sudah versi baru. Gambaran umum dulu, rincian setelah dipilih (permintaan user 2026-12-17).
+- Tab Kelas (bawaan) / Kelompok / Booster di samping pencarian (nama atau batch). Per halaman: 4 kelas perwalian, 6 untuk yang lain. Ringkasan hanya dimuat untuk kartu yang tampil.
+- Kelas perwalian: cincin % kehadiran, sebaran peserta (batas 60% dan 80%), 3 peserta terendah. Kartu lain: jumlah peserta dan sesi mentor berikutnya. Semua booster aktif tampil, bukan hanya yang diajar.
+- Kelompok diambil dari jadwal mentor sendiri dan anggotanya dari daftar hadir jadwal itu, karena API kelompok khusus admin; tanpa email dan batch.
+- Rincian: nama & email. Kelas perwalian ditambah rekap dari backend (semua sesi kelas, filter bulan) dan PDF.
 
-### Peserta
-Pilih kelas/booster → tabel nama & email. Cari, atur jumlah per halaman.
+**Wajib dijaga**: % kehadiran kelas hanya untuk wali kelas (keputusan user 2026-12-17).
 
 ### Tunggakan Tryout
 Pilih kelas/booster → ringkasan (peserta, rata-rata progress, tunggakan) + grafik donat → tabel total soal, dikerjakan, tunggakan, progress. Cari, atur jumlah per halaman.
@@ -79,6 +81,6 @@ Pilih kelas (tanpa booster) → ringkasan + grafik donat → tabel total materi,
 
 ## Masalah yang ditemukan (belum diperbaiki)
 1. Bahasa menu dan judul di halaman lama campur Inggris/Indonesia.
-2. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 4 halaman; kandidat utama untuk disatukan.
+2. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 2 halaman lama tersisa; kandidat utama untuk disatukan.
 
 Masalah dari sisi data (Materi Progress terpotong 20, dll.): `docs/API.md` bagian C.

@@ -115,7 +115,7 @@ export function mergeSessions(own, homeroomRows, month) {
     );
 }
 
-function getClassKey(item) {
+export function getClassKey(item) {
   return (
     getClassFilterKey(item) ||
     (item.id_kelompok ? `k${item.id_kelompok}` : `p${item.id_mentorship}`)

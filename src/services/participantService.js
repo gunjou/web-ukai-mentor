@@ -24,6 +24,8 @@ export async function getMentorClassesWithBooster() {
       id_paketkelas: `b${item.id_booster}`,
       id_booster: item.id_booster,
       nama_kelas: `${item.nama_booster} (Booster)`,
+      nama_batch: item.nama_batch,
+      jumlah_peserta: item.jumlah_peserta,
     })),
   ];
 }

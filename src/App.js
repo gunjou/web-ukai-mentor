@@ -7,11 +7,10 @@ import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import TodayPage from "./features/today/pages/TodayPage";
 import LoginPage from "./features/auth/pages/LoginPage";
 import SchedulePage from "./features/schedule/pages/SchedulePage";
-import PesertaPage from "./pages/PesertaPage";
+import ClassesPage from "./features/classes/pages/ClassesPage";
 import TryoutArrearsPage from "./pages/TryoutArrearsPage";
 import MateriProgressPage from "./pages/MateriProgressPage";
 import SwapPage from "./features/schedule/pages/SwapPage";
-import ClassRecapPage from "./pages/ClassRecapPage";
 
 import { AuthProvider, useAuth } from "./features/auth/context/AuthContext";
 
@@ -82,13 +81,11 @@ function AppRoutes() {
 
           <Route path="/schedule-swaps" element={<SwapPage />} />
 
-          <Route path="/participants" element={<PesertaPage />} />
+          <Route path="/classes/:classId?" element={<ClassesPage />} />
 
           <Route path="/tryout-arrears" element={<TryoutArrearsPage />} />
 
           <Route path="/materi-progress" element={<MateriProgressPage />} />
-
-          <Route path="/class-recap" element={<ClassRecapPage />} />
         </Route>
       </Route>
 
