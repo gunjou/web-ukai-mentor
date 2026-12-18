@@ -8,8 +8,8 @@ export function formatDate(date, options) {
   }).format(date);
 }
 
-// Senin–Minggu menurut WIB; offset -1 = minggu lalu, 1 = minggu depan.
-export function getWeek(now, offset = 0) {
+// Senin–Minggu minggu ini menurut WIB.
+export function getWeek(now) {
   // en-CA menghasilkan YYYY-MM-DD, dibaca sebagai tengah malam UTC
   const today = new Date(
     new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(now)
@@ -17,7 +17,7 @@ export function getWeek(now, offset = 0) {
   const daysSinceMonday = (today.getUTCDay() + 6) % 7;
 
   return Array.from({ length: 7 }, (_, index) => {
-    const distance = index - daysSinceMonday + offset * 7;
+    const distance = index - daysSinceMonday;
     const date = new Date(today.getTime() + distance * DAY_MS);
 
     return {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { EyeIcon } from "@phosphor-icons/react";
 
 import Badge from "../../../shared/ui/Badge";
+import ClassChips from "../../../shared/ui/ClassChips";
 import DataTable from "../../../shared/ui/DataTable";
 import IconButton from "../../../shared/ui/IconButton";
 import Segmented from "../../../shared/ui/Segmented";
@@ -13,6 +14,10 @@ const STATUSES = [
   { value: "sakit", label: "Sakit", tone: "info" },
   { value: "alpha", label: "Alpha", tone: "danger" },
 ];
+
+const CLASSES = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"].map(
+  (name) => `Kelas ${name}`
+);
 
 const ROWS = [
   { id: 1, name: "Peserta 1", className: "Kelas Reguler A", present: 12, status: "hadir" },
@@ -59,6 +64,14 @@ export default function DataSection() {
           <Badge tone="info">ONLINE</Badge>
           <Badge tone="brand">OFFLINE</Badge>
         </div>
+      </Specimen>
+
+      <Specimen
+        name="Daftar kelas"
+        rule="Lebih dari 6 kelas diringkas, atau 2 di tempat sempit. Sisanya dibuka lewat tombol."
+      >
+        <ClassChips classes={CLASSES} className="" />
+        <ClassChips classes={CLASSES} max={2} />
       </Specimen>
 
       <Specimen

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { CalendarBlankIcon, SwapIcon, TrashIcon } from "@phosphor-icons/react";
+import { BellIcon, CalendarBlankIcon, SwapIcon, TrashIcon } from "@phosphor-icons/react";
 
 import Button from "../../../shared/ui/Button";
 import ConfirmDialog from "../../../shared/ui/ConfirmDialog";
 import Field from "../../../shared/ui/Field";
 import Modal from "../../../shared/ui/Modal";
+import Popover from "../../../shared/ui/Popover";
 import { Sheet, Specimen } from "./Specimen";
 
 export default function ModalSection() {
@@ -109,6 +110,29 @@ export default function ModalSection() {
             <dd className="font-semibold">Kelas Reguler A</dd>
           </dl>
         </Modal>
+      </Specimen>
+
+      <Specimen
+        name="Panel tombol"
+        rule="Untuk tombol di atas merah. Tertutup dengan Esc atau klik di luar; di bawah 1280px menempel di kanan atas layar."
+      >
+        <div className="flex justify-end rounded-2xl bg-brand p-4">
+          <Popover
+            label="Contoh notifikasi"
+            panelClassName="w-72"
+            trigger={<BellIcon size={18} aria-hidden="true" />}
+          >
+            {(closePanel) => (
+              <div className="space-y-3 p-5 text-sm">
+                <p className="font-bold">Permintaan menunggu</p>
+                <p className="text-fg-muted">Mentor B mengajukan tukar jadwal.</p>
+                <Button variant="secondary" size="sm" onClick={closePanel}>
+                  Tutup
+                </Button>
+              </div>
+            )}
+          </Popover>
+        </div>
       </Specimen>
     </Sheet>
   );

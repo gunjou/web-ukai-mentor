@@ -1,31 +1,13 @@
-import { useState } from "react";
-
 import { getWeek } from "../../../shared/lib/week";
 import Button from "../../../shared/ui/Button";
 import ScheduleCard from "../../../shared/ui/ScheduleCard";
-import WeekPicker from "../../../shared/ui/WeekPicker";
 import { Sheet, Specimen } from "./Specimen";
 
 export default function ScheduleSection() {
-  const week = getWeek(new Date());
-  const today = week.find((day) => day.isToday).key;
-  const [date, setDate] = useState(today);
+  const date = getWeek(new Date()).find((day) => day.isToday).key;
 
   return (
     <Sheet>
-      <Specimen
-        name="Pemilih minggu"
-        rule="Turunan kalender di Login. Blok kuning = hari dipilih, garis kuning = hari ini."
-      >
-        <div className="overflow-hidden rounded-2xl bg-brand pt-5">
-          <WeekPicker
-            value={date}
-            onChange={setDate}
-            counts={{ [week[0].key]: 1, [today]: 2, [week[5].key]: 3 }}
-          />
-        </div>
-      </Specimen>
-
       <Specimen
         name="Kartu jadwal"
         rule="Tanggal dan jam terbaca lebih dulu. Kuning lembut menandai jadwal terpilih."
