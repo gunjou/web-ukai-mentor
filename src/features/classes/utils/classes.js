@@ -37,7 +37,7 @@ export function getStudyGroups(sessions) {
         isTaught: true,
         type: "group",
         total: null,
-        rosterScheduleId: item.id_jadwal,
+        groupId: item.id_kelompok,
       });
     });
   return [...groups.values()].sort((a, b) =>
@@ -141,7 +141,17 @@ export function getSections(classes, { type, search, pages }) {
   }).filter((section) => section.total > 0);
 }
 
-// Rekap dari backend tidak memuat email
+// Rata-rata dari persentase tiap peserta, sama dengan ringkasan tunggakan dari backend
+export function summarizeMaterials(rows) {
+  const sum = (key) => rows.reduce((total, row) => total + Number(row[key] ?? 0), 0);
+
+  return {
+    average: rows.length ? Math.round((sum("progress_percentage") / rows.length) * 100) / 100 : 0,
+    unopened: sum("materi_belum_dibuka"),
+  };
+}
+
+// Rekap kelas dari backend tidak memuat email
 export function addEmails(recap, participants) {
   const emails = new Map(
     participants.map((item) => [item.id_peserta, item.email])

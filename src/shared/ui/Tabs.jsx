@@ -5,7 +5,7 @@ import { cn } from "../../utils/cn";
 const STEPS = { ArrowRight: 1, ArrowLeft: -1 };
 
 // Hanya untuk berpindah isi yang berbeda; children = isi tab aktif.
-export default function Tabs({ label, tabs, value, onChange, children }) {
+export default function Tabs({ label, tabs, value, onChange, listClassName, children }) {
   const id = useId();
   const listRef = useRef(null);
 
@@ -28,7 +28,7 @@ export default function Tabs({ label, tabs, value, onChange, children }) {
         role="tablist"
         aria-label={label}
         onKeyDown={handleKeyDown}
-        className="flex gap-6 overflow-x-auto border-b border-line"
+        className={cn("flex gap-6 overflow-x-auto border-b border-line", listClassName)}
       >
         {tabs.map((tab) => {
           const active = tab.value === value;

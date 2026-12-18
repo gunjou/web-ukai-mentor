@@ -47,9 +47,9 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `GET /paket-kelas/mentor` | – | Pilihan kelas |
 | `GET /absensi/kelas/peserta` | `id_paketkelas` | Kelas |
 | `GET /booster/mentor/me` · `/:id` | – | Pilihan booster, Kelas |
-| `GET /tryout/tunggakan/monitoring` | `id_paketkelas, id_user?` | Tunggakan Tryout |
-| `GET /tryout/tunggakan/monitoring/booster` | `id_booster, id_user?` | Tunggakan Tryout |
-| `GET /materi/progress/monitoring` | `id_paketkelas, id_user?, id_modul?, page, limit` (default 20, maks 100) | Materi Progress |
+| `GET /tryout/tunggakan/monitoring` | `id_paketkelas, id_user?` | Kelas (wali kelas) |
+| `GET /tryout/tunggakan/monitoring/booster` | `id_booster, id_user?` | Tidak dipakai |
+| `GET /materi/progress/monitoring` | `id_paketkelas, id_user?, id_modul?, page, limit` (default 20, maks 100) | Kelas (wali kelas) |
 
 ## B. Belum dipakai — keputusan (mengikuti `SCOPE.md`)
 
@@ -62,26 +62,27 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `/kelas-private/*`, `/forum/*`, `/komentar/*` | Mentorship, diskusi | Tidak dipakai |
 | `POST /auth/logout` | Blokir token; butuh body `jti` | Tidak dipakai untuk sekarang: daftar blokir hanya di memori server dan hilang saat restart |
 
-Dari bagian A, yang berhenti dipakai setelah refactor: `/jadwal`, `/jadwal/group` (sudah), `/materi/progress/monitoring`, `/tryout/tunggakan/monitoring` (+ `/booster`).
+Dari bagian A, yang berhenti dipakai setelah refactor: `/jadwal`, `/jadwal/group` (sudah), `/tryout/tunggakan/monitoring/booster`.
 
 **Filter tanggal jadwal v2: ditunda (disetujui user 2026-12-16).** Untuk mentor, `start_date`/`end_date` diabaikan sehingga seluruh riwayat selalu dikirim. Fungsi query-nya sudah mendukung tanggal; endpoint belum meneruskannya (`jadwal.py`, cabang `role != "admin"`). Refactor dimulai tanpa mengubah backend; filter ditambahkan hanya bila terasa lambat.
 
 Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan persetujuan), `/auth/login/web` & `/mobile`, `/auth/register/*`, `/peserta/template`, `/profile/kelas-saya`, `/paket-kelas/wali-kelas`, `/paket-kelas/:id`, `/peserta-kelas/:id/peserta`, `/jadwal-materi` per jadwal.
 
 ## C. Temuan untuk refactor
-1. **Materi Progress berisiko terpotong**: FE tidak mengirim `page`/`limit` dan membuang `meta`, sedangkan backend membatasi 20 peserta per halaman.
+1. Materi Progress dulu terpotong 20 peserta; sudah diperbaiki (bagian D no. 2).
 2. **Nama kelas private tidak ikut di `/jadwal` & `/jadwal/group`** (v1 memberi label `KELAS` dengan nama kosong); v2 memuatnya.
 3. **`/jadwal` & `/jadwal/group` mengabaikan filter tanggal untuk mentor**: selalu mengirim seluruh riwayat.
 4. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; di FE dianggap daftar kosong (`getMentorClasses`).
-5. **Backend: `/materi/progress/monitoring` tidak memeriksa apakah mentor mengampu kelas itu** (tunggakan tryout memeriksa). Perbaikannya di repo backend.
+5. `/materi/progress/monitoring` dulu tidak memeriksa akses mentor; sudah diperbaiki, lihat bagian D no. 2.
 6. **Fungsi service mati**: `getScheduleById`, `getScheduleByIdGroup`, `createSchedule` & `updateSchedule` (khusus admin, mentor pasti 403).
-7. **File tidak diimpor siapa pun** (hapus di tahap penutup): `hooks/useToast`; `utils/location`; `data/attendance`; `components/ui/` TableSkeleton, Table, Skeleton, Loading, Spinner, ErrorState, FormField, Label.
+7. File yang tidak diimpor siapa pun sudah dihapus (2026-12-17).
 8. **Peserta yang belum dicatat dikirim sebagai `ALPHA`** di `/absensi/peserta/jadwal/:id`, dan `meta.alpha` ikut menghitungnya. Bedakan dengan `sudah_absen`.
 9. **Kelas private**: status absensi mentor & daftar kehadiran peserta membalas 404 (query hanya mencakup kelas, kelompok, booster).
 10. **Backend sebelum `20c097d`**: `POST /absensi/peserta` menyimpan data tetapi membalas 400 "Gagal menambahkan absensi peserta".
 
-## D. Dibutuhkan dari backend (belum ada)
-1. **Rekap kehadiran kelompok**, mis. `GET /absensi/rekap/kelompok/:id_kelompok`: kehadiran per peserta dari **semua** sesi kelompok, termasuk yang diajar mentor lain.
+## D. Ditambahkan di backend 2026-12-17 (sudah di-deploy; dipakai menu Kelas)
+1. **`GET /absensi/rekap/kelompok/:id_kelompok`** `?bulan=YYYY-MM`: kehadiran per peserta dari **semua** sesi kelompok, termasuk yang diajar mentor lain.
    - Akses: mentor yang punya jadwal aktif di kelompok itu; selain itu 404.
-   - Bentuk `data` & `meta` sama dengan `/absensi/rekap/kelas/:id` (hitungan `build_rekap_peserta` dan `ringkasan_rekap_kelas` bisa dipakai ulang), ditambah `email` per peserta dan `nama_batch`.
-   - Ditunda user 2026-12-17: FE belum menampilkan % kehadiran kelompok dan tidak menghitungnya dari sesi mentor sendiri, karena angkanya bukan keseluruhan. Setelah endpoint ada, tampilkan di rincian kelompok (menu Kelas).
+   - Bentuk `data` & `meta` sama dengan `/absensi/rekap/kelas/:id`, ditambah `email` per peserta; `meta` memuat `id_kelompok`, `nama_kelompok`, `nama_batch`. Tidak ada PDF.
+2. **Progress materi & tunggakan tryout khusus wali kelas** (keputusan user 2026-12-17): `GET /materi/progress/monitoring` dan `GET /tryout/tunggakan/monitoring` menerima admin dan wali kelas kelas itu; mentor lain 403. `/tryout/tunggakan/monitoring/booster` tidak berubah.
+   - Progress materi dibatasi 20 peserta per halaman, maksimal `limit=100`; FE memuat semua halaman (`getMaterialProgress`).

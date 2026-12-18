@@ -90,8 +90,8 @@ test("kelompok diambil dari jadwal aktif, tidak dobel", () => {
       { status: 1, classes: [{ id_jadwal: 5, id_paketkelas: 1 }] },
     ])
   ).toMatchObject([
-    { id: "k9", name: "Kelompok 9", type: "group", rosterScheduleId: 2 },
-    { id: "k10", name: "Kelompok 10", type: "group", rosterScheduleId: 3 },
+    { id: "k9", name: "Kelompok 9", type: "group", groupId: 9 },
+    { id: "k10", name: "Kelompok 10", type: "group", groupId: 10 },
   ]);
 });
 

@@ -30,7 +30,7 @@ const typeColumn = (key, header) => ({
     value?.total_pertemuan ? `${value.hadir}/${value.terlaksana}` : "-",
 });
 
-// Rekap wali kelas, dari backend
+// Rekap kelas perwalian dan kelompok, dari backend
 const RECAP_COLUMNS = [
   name,
   {
@@ -72,11 +72,8 @@ const RECAP_COLUMNS = [
   },
 ];
 
-const NAME_COLUMNS = [
-  { ...name, render: (row) => <b className="min-w-0 break-words">{row.nama || "-"}</b> },
-];
 const EMAIL_COLUMNS = [
-  ...NAME_COLUMNS,
+  { ...name, render: (row) => <b className="min-w-0 break-words">{row.nama || "-"}</b> },
   {
     key: "email",
     header: "Email",
@@ -84,8 +81,50 @@ const EMAIL_COLUMNS = [
   },
 ];
 
-// Pasang key baru saat kelas, bulan, atau pencarian berubah, supaya kembali ke halaman 1.
-export default function ParticipantList({ rows, isRecap, hasEmail, isSearching }) {
+const percent = {
+  key: "progress_percentage",
+  header: "Progress",
+  align: "right",
+  render: (row) => <b>{row.progress_percentage}%</b>,
+};
+
+const MATERIAL_COLUMNS = [
+  name,
+  percent,
+  { key: "materi_dibuka", header: "Dibuka", align: "right" },
+  { key: "materi_belum_dibuka", header: "Belum dibuka", align: "right" },
+  { key: "total_materi", header: "Total materi", align: "right" },
+];
+
+const TRYOUT_COLUMNS = [
+  name,
+  percent,
+  { key: "soal_dikerjakan", header: "Dikerjakan", align: "right" },
+  { key: "tunggakan", header: "Tunggakan", align: "right" },
+  { key: "total_soal", header: "Total soal", align: "right" },
+];
+
+const VIEWS = {
+  list: { label: "Daftar peserta", columns: EMAIL_COLUMNS, rowKey: "id_peserta" },
+  attendance: {
+    label: "Rekap kehadiran peserta",
+    columns: RECAP_COLUMNS,
+    rowKey: "id_peserta",
+  },
+  materials: {
+    label: "Progress materi peserta",
+    columns: MATERIAL_COLUMNS,
+    rowKey: "id_user",
+  },
+  tryouts: {
+    label: "Tunggakan tryout peserta",
+    columns: TRYOUT_COLUMNS,
+    rowKey: "id_user",
+  },
+};
+
+// view: kunci VIEWS. Pasang key baru saat kelas, view, bulan, atau pencarian berubah, supaya kembali ke halaman 1.
+export default function ParticipantList({ rows, view, hasEmail, isSearching }) {
   const [page, setPage] = useState(1);
 
   if (rows.length === 0) {
@@ -105,16 +144,16 @@ export default function ParticipantList({ rows, isRecap, hasEmail, isSearching }
   // Jumlah peserta bisa berkurang saat dimuat ulang
   const current = Math.min(page, Math.ceil(rows.length / PAGE_SIZE));
 
-  const plainColumns = hasEmail ? EMAIL_COLUMNS : NAME_COLUMNS;
+  const { label, columns, rowKey } = VIEWS[view];
 
   return (
     <>
       <div className="overflow-x-auto px-4 pb-4 lg:px-2">
         <DataTable
-          label={isRecap ? "Rekap kehadiran peserta" : "Daftar peserta"}
-          columns={isRecap ? RECAP_COLUMNS : plainColumns}
+          label={label}
+          columns={columns}
           rows={rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
-          rowKey="id_peserta"
+          rowKey={rowKey}
         />
       </div>
       {rows.length > PAGE_SIZE && (

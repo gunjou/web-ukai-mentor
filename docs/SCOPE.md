@@ -12,7 +12,7 @@ Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih b
 | **Hari Ini** (halaman awal) | "Apa yang harus saya lakukan sekarang?" | Jadwal hari ini, check-in/out, kehadiran peserta jadwal itu, materi sesi itu (permintaan user 2026-12-17) | Dashboard, My Attendance, Attendance |
 | **Jadwal** | "Kapan saya mengajar, dan apa yang perlu diubah?" | Kalender, filter, detail, reschedule, lampiran materi, kehadiran peserta jadwal lampau (+ PDF); tampilan & PDF wali kelas | Schedules, Attendance |
 | **Tukar & Pindah** | "Siapa yang bisa menggantikan saya?" | Daftar, ajukan, dan jawab permintaan; menu sendiri supaya layout Jadwal tidak terganggu (permintaan user 2026-12-17) | Tukar & Pindah |
-| **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Gambaran per tab Kelas/Kelompok/Booster (jumlah peserta, sesi berikutnya, % kehadiran untuk wali kelas), lalu daftar peserta; rekap kehadiran + PDF khusus wali kelas (permintaan user 2026-12-17) | Participants, Rekap Kelas |
+| **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Gambaran per tab Kelas/Kelompok/Booster (jumlah peserta, sesi berikutnya, % kehadiran untuk wali kelas), lalu daftar peserta; rekap kehadiran + PDF, progress materi, dan tunggakan tryout khusus wali kelas; rekap kehadiran kelompok (permintaan user 2026-12-17) | Participants, Rekap Kelas, Materi Progress, Tunggakan Tryout |
 
 Tetap ada di luar menu: login, notifikasi request tukar, profil, ganti password, tema terang/gelap (default terang, pilihan disimpan di `localStorage`; rincian `UI-STYLE.md`).
 
@@ -20,7 +20,7 @@ Khusus development: menu **UI** (`/ui`), katalog komponen; tidak ikut ke hasil b
 
 ## Dihapus
 - Kartu statistik, grafik, absensi terbaru, dan Aksi Cepat di Dashboard.
-- Halaman Materi Progress dan Tunggakan Tryout, termasuk grafik donatnya.
+- Halaman Materi Progress dan Tunggakan Tryout, termasuk grafik donatnya; isinya pindah ke tab di rincian kelas perwalian. Tunggakan booster tidak ditampilkan lagi.
 - File dan fungsi service yang tidak terpakai (`API.md` bagian C: "Fungsi service mati" dan "File tidak diimpor siapa pun").
 
 Yang dihapus hanya tampilan di aplikasi ini. Endpoint backend tidak disentuh.
@@ -30,8 +30,8 @@ Payroll, hasil tryout, kelola modul/materi/video, forum & komentar, fitur kelas 
 
 ## Endpoint
 - Daftar & detail jadwal memakai `/jadwal/v2/group`, menggantikan `/jadwal` dan `/jadwal/group`.
-- Tidak dipakai lagi: `/materi/progress/monitoring`, `/tryout/tunggakan/monitoring`, `/tryout/tunggakan/monitoring/booster`.
-- Endpoint lain di `API.md` bagian A tetap dipakai. Tidak ada perubahan backend dalam refactor ini.
+- Tidak dipakai lagi: `/tryout/tunggakan/monitoring/booster`.
+- Endpoint lain di `API.md` bagian A tetap dipakai. Perubahan backend hanya yang tercatat di `API.md` bagian D.
 
 ## Aturan penjaga
 1. Fitur yang tidak tertulis di sini tidak dibuat. Bila perlu, dokumen ini diubah dulu atas persetujuan user.
