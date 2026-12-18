@@ -3,10 +3,17 @@
 ## Sekarang
 - **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas; halaman dan struktur lama sudah habis. Kerja di branch `refactor/3-menu`, bukan `main`; commit lokal belum semuanya di-push (cek `git status -sb`).
 - Semua menu lulus uji browser dengan API tiruan setelah perapian (2026-12-18, laptop & HP); katalog `/ui` sudah memuat semua komponen `shared/ui`. Belum teruji dengan akun asli: Login, Hari Ini, Jadwal, Tukar & Pindah. Kelas: rekap kelompok sudah dicoba dengan akun mentor asli, tab wali kelas belum.
-- Langkah persis berikutnya: uji dengan akun asli, lalu deploy (rincian di Todo).
+- Backend data menu Kelas selesai di-commit (`api-ukai-syndrome` `18d9bff`), menunggu push & deploy oleh user.
+- Langkah persis berikutnya: setelah backend tayang, kerjakan "Perbaikan menu Kelas" di Todo mulai no. 1; lalu uji dengan akun asli dan deploy FE.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
+- [ ] **Perbaikan menu Kelas** (data: `API.md` bagian E; usulan urutan, tampilannya dikonfirmasi ke user per langkah):
+  1. Rekap kehadiran: kolom Belum dicatat, nama kelompok (tandai yang belum punya), pilihan Semua/Online/Offline, filter kelompok
+  2. Rincian peserta (klik nama): sesi yang tidak dihadiri, materi belum dibuka, tryout belum selesai, kontak
+  3. Daftar sesi kelas & kelompok: jumlah hadir/izin/sakit/alpha, tandai yang belum dicatat
+  4. Progress Materi & Tunggakan Tryout: kontak, terakhir aktif, pesan "belum ada materi", tanda tryout sudah berakhir
+  5. Kartu kelompok: % kehadiran (datanya sudah dikirim backend)
 - [ ] Login: coba dengan akun asli (baru diuji dengan API tiruan)
 - [ ] Uji otomatis di browser: blokir semua host selain localhost, karena `.env` mengarah ke server luar; setelah uji dengan `REACT_APP_API_URL` tiruan, hapus `node_modules/.cache` (alamat tiruan ikut tersimpan)
 - [ ] Hari Ini: coba check-in/out dengan akun asli di HP (kamera & GPS butuh HTTPS)
