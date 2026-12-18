@@ -7,6 +7,7 @@ import { useToast } from "../../../shared/context/ToastContext";
 import { formatDate } from "../../../shared/lib/week";
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
+import EmptyState from "../../../shared/ui/EmptyState";
 import FilterSelect from "../../../shared/ui/FilterSelect";
 import PageHero from "../../../shared/ui/PageHero";
 import SearchInput from "../../../shared/ui/SearchInput";
@@ -19,6 +20,7 @@ import {
   filterRecap,
   filterSessions,
   getDetailTabs,
+  hasNoContent,
   searchParticipants,
   sortParticipants,
   summarizeAttendance,
@@ -45,6 +47,17 @@ const SEARCH = {
   },
 };
 const NAME_SEARCH = { label: "Cari nama", hint: "Coba nama lain." };
+
+const NO_CONTENT = {
+  materials: {
+    title: "Belum ada materi",
+    description: "Progress tampil setelah materi dibuka untuk kelas ini.",
+  },
+  tryouts: {
+    title: "Belum ada tryout",
+    description: "Tunggakan tampil setelah tryout dimulai.",
+  },
+};
 
 const TYPES = [
   { value: "", label: "Semua" },
@@ -114,6 +127,7 @@ export default function ClassDetail({ classItem }) {
   const { rows, summary, hasRecap, months, groups, ready, error, reload } =
     useParticipantList(classItem, view, month);
 
+  const noContent = hasNoContent(rows, view);
   // Kelompok terpilih bisa hilang setelah data dimuat ulang
   const activeGroup = groups.some((item) => item.value === group) ? group : "";
   const sorted = sortParticipants(rows, sort, type);
@@ -205,7 +219,8 @@ export default function ClassDetail({ classItem }) {
           </Alert>
         </div>
       )}
-      {ready && (
+      {noContent && <EmptyState {...NO_CONTENT[view]} />}
+      {ready && !noContent && (
         <ParticipantList
           key={`${view}|${month}|${type}|${activeGroup}|${onlyMissing}|${search}`}
           rows={listed}
@@ -249,7 +264,7 @@ export default function ClassDetail({ classItem }) {
               <Button
                 icon={FilePdfIcon}
                 onClick={exportPdf}
-                disabled={rows.length === 0}
+                disabled={rows.length === 0 || noContent}
               >
                 Unduh Rekap PDF
               </Button>
@@ -261,7 +276,7 @@ export default function ClassDetail({ classItem }) {
           {/* Tinggi tetap supaya tab tidak bergeser saat memuat */}
           <p className="mt-1 min-h-5 text-sm tabular-nums text-fg-muted">
             {ready && `${shown.length} ${isSessions ? "sesi sudah dimulai" : "peserta"}`}
-            {summary && shown.length > 0 && (
+            {summary && shown.length > 0 && !noContent && (
               <Summary view={view} summary={summary} rows={shown} />
             )}
           </p>

@@ -165,6 +165,14 @@ export function summarizeMaterials(rows) {
   };
 }
 
+const CONTENT_TOTALS = { materials: "total_materi", tryouts: "total_soal" };
+
+// Kelas yang belum punya materi/tryout: totalnya 0 untuk semua peserta
+export function hasNoContent(rows, view) {
+  const key = CONTENT_TOTALS[view];
+  return Boolean(key) && rows.length > 0 && rows.every((row) => !row[key]);
+}
+
 const NO_GROUP = "none";
 
 const getGroupKey = (row) => (row.id_kelompok ? String(row.id_kelompok) : NO_GROUP);
@@ -226,6 +234,8 @@ const SORT_VALUES = {
     return counts?.terlaksana ? counts.persentase_hadir : null;
   },
   progress_percentage: (row) => row.progress_percentage,
+  // "" = belum pernah, dianggap paling lama
+  last_opened_at: (row) => row.last_opened_at ?? "",
   tanggal_efektif: (row) =>
     row.tanggal_efektif ? `${row.tanggal_efektif} ${row.waktu_mulai_efektif}` : null,
   kehadiran_sesi: (row) => {

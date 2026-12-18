@@ -49,10 +49,13 @@ export function toMaterialDetail({ summary, modul }) {
 }
 
 export function toTryoutDetail({ summary, tryouts }) {
+  const unfinished = tryouts.filter((item) => item.tunggakan > 0);
+
   return {
     summary,
     groups: withItems([
-      { title: "Belum selesai", items: tryouts.filter((item) => item.tunggakan > 0) },
+      { title: "Masih bisa dikerjakan", items: unfinished.filter((item) => !item.sudah_berakhir) },
+      { title: "Sudah berakhir", items: unfinished.filter((item) => item.sudah_berakhir) },
     ]),
     all: tryouts,
   };

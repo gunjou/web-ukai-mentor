@@ -9,6 +9,7 @@ import {
   getStudyGroups,
   mergeClasses,
   searchParticipants,
+  hasNoContent,
   sortParticipants,
   sortRows,
   summarizeAttendance,
@@ -202,6 +203,25 @@ test("kehadiran diurutkan menurut tipe yang tampil, kunci tab lain diabaikan", (
   expect(ids("persentase_hadir", "")).toEqual([1, 3, 2]);
   expect(ids("persentase_hadir", "online")).toEqual([3, 1, 2]);
   expect(ids("progress_percentage", "")).toEqual([1, 2, 3]);
+});
+
+test("terakhir buka: yang belum pernah dianggap paling lama", () => {
+  const rows = ["2026-12-05T10:00:00", null, "2026-12-01T10:00:00"].map((last_opened_at) => ({
+    last_opened_at,
+  }));
+  const sort = (direction) =>
+    sortParticipants(rows, { key: "last_opened_at", direction }, "").map((row) => rows.indexOf(row));
+
+  expect(sort("asc")).toEqual([1, 2, 0]);
+  expect(sort("desc")).toEqual([0, 2, 1]);
+});
+
+test("kelas tanpa materi atau tryout dibedakan dari progress 0%", () => {
+  expect(hasNoContent([{ total_materi: 0 }, { total_materi: 0 }], "materials")).toBe(true);
+  expect(hasNoContent([{ total_materi: 4, materi_dibuka: 0 }], "materials")).toBe(false);
+  expect(hasNoContent([{ total_soal: 0 }], "tryouts")).toBe(true);
+  expect(hasNoContent([], "materials")).toBe(false);
+  expect(hasNoContent([{ terlaksana: 0 }], "attendance")).toBe(false);
 });
 
 test("sesi: yang sudah dimulai, terbaru dulu, bisa disaring dan diurutkan", () => {

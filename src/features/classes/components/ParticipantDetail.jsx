@@ -54,9 +54,9 @@ function Session({ item }) {
   );
 }
 
-function Material({ item, showModule }) {
+function Material({ item, inAll }) {
   return (
-    <Row title={item.judul} note={showModule && item.nama_modul}>
+    <Row title={item.judul} note={inAll && item.nama_modul}>
       {item.sudah_dibuka ? (
         <Badge tone="success">Dibuka {formatDay(item.last_opened_at)}</Badge>
       ) : (
@@ -66,7 +66,7 @@ function Material({ item, showModule }) {
   );
 }
 
-function Tryout({ item }) {
+function Tryout({ item, inAll }) {
   const end = item.access_end_at;
 
   return (
@@ -78,7 +78,7 @@ function Tryout({ item }) {
         end && item.sudah_berakhir && `ditutup ${formatDay(end)}`,
       ])}
     >
-      {item.sudah_berakhir && item.tunggakan > 0 && <Badge tone="danger">Sudah berakhir</Badge>}
+      {inAll && item.sudah_berakhir && item.tunggakan > 0 && <Badge tone="danger">Sudah berakhir</Badge>}
       {item.total_soal > 0 && item.tunggakan === 0 && <Badge tone="success">Selesai</Badge>}
     </Row>
   );
@@ -133,7 +133,8 @@ function Row({ title, note, children }) {
   );
 }
 
-function Group({ title, items, view, showModule }) {
+// inAll: di "Lihat semua", keterangan yang biasanya ada di judul grup ditulis per baris
+function Group({ title, items, view, inAll }) {
   const { Item, key } = VIEWS[view];
 
   return (
@@ -143,7 +144,7 @@ function Group({ title, items, view, showModule }) {
       </h3>
       <ul className="divide-y divide-line">
         {items.map((item) => (
-          <Item key={item[key]} item={item} showModule={showModule} />
+          <Item key={item[key]} item={item} inAll={inAll} />
         ))}
       </ul>
     </section>
@@ -187,7 +188,7 @@ function Panel({ view, monthLabel, detail, error, reload }) {
       <p className="text-sm tabular-nums">{getSummary(summary, monthLabel)}</p>
       {!showAll && groups.length === 0 && <p className="text-sm text-fg-muted">{clear}</p>}
       {showAll ? (
-        <Group title={`Semua ${noun}`} items={all} view={view} showModule />
+        <Group title={`Semua ${noun}`} items={all} view={view} inAll />
       ) : (
         groups.map((group) => <Group key={group.title} {...group} view={view} />)
       )}

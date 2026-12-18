@@ -47,7 +47,12 @@ test("materi per modul dan tryout: yang sudah selesai tidak ikut", () => {
   expect(materials.all).toHaveLength(3);
   expect(materials.summary.last_opened_at).toBe("2026-12-05T10:00:00");
 
-  const tryouts = [{ tunggakan: 0 }, { tunggakan: 5 }];
-  expect(toTryoutDetail({ summary: {}, tryouts }).groups[0].items).toEqual([{ tunggakan: 5 }]);
+  const open = { tunggakan: 5, sudah_berakhir: false };
+  const ended = { tunggakan: 3, sudah_berakhir: true };
+  const tryouts = [{ tunggakan: 0, sudah_berakhir: true }, ended, open];
+  expect(toTryoutDetail({ summary: {}, tryouts }).groups).toEqual([
+    { title: "Masih bisa dikerjakan", items: [open] },
+    { title: "Sudah berakhir", items: [ended] },
+  ]);
   expect(toTryoutDetail({ summary: {}, tryouts: [] }).groups).toEqual([]);
 });

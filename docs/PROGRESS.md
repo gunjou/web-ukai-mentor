@@ -3,13 +3,12 @@
 ## Sekarang
 - **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas; halaman dan struktur lama sudah habis. Kerja di branch `refactor/3-menu`, bukan `main`; commit lokal belum semuanya di-push (cek `git status -sb`).
 - Semua menu lulus uji browser dengan API tiruan setelah perapian (2026-12-18, laptop & HP); katalog `/ui` sudah memuat semua komponen `shared/ui`. Belum teruji dengan akun asli: Login, Hari Ini, Jadwal, Tukar & Pindah. Kelas: rekap kelompok sudah dicoba dengan akun mentor asli, tab wali kelas belum.
-- Backend data menu Kelas sudah di-push (`api-ukai-syndrome` `18d9bff`, 2026-12-18); sudah di-deploy (info user 2026-12-18). Perbaikan menu Kelas no. 1–3 (rekap, rincian peserta, tab Sesi), pengurutan kolom, tautan tab di kartu perwalian, PDF tiga rekapan kelas, dan PDF kelompok selesai, diuji dengan API tiruan; belum dicoba dengan akun wali kelas asli. Semua PDF dibuat FE (`recapPdf.js`); endpoint export backend tidak dipakai lagi.
-- Langkah persis berikutnya: kerjakan "Perbaikan menu Kelas" di Todo mulai no. 4; lalu uji dengan akun asli dan deploy FE.
+- Backend data menu Kelas sudah di-push (`api-ukai-syndrome` `18d9bff`, 2026-12-18); sudah di-deploy (info user 2026-12-18). Perbaikan menu Kelas no. 1–4 (rekap, rincian peserta, tab Sesi, Progress Materi & Tunggakan Tryout), pengurutan kolom, tautan tab di kartu perwalian, PDF tiga rekapan kelas, dan PDF kelompok selesai, diuji dengan API tiruan; belum dicoba dengan akun wali kelas asli. Semua PDF dibuat FE (`recapPdf.js`); endpoint export backend tidak dipakai lagi.
+- Langkah persis berikutnya: kerjakan "Perbaikan menu Kelas" di Todo no. 5; lalu uji dengan akun asli dan deploy FE.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
 - [ ] **Perbaikan menu Kelas** (data: `API.md` bagian E; usulan urutan, tampilannya dikonfirmasi ke user per langkah):
-  4. Progress Materi & Tunggakan Tryout: kontak, terakhir aktif, pesan "belum ada materi", tanda tryout sudah berakhir
   5. Kartu kelompok: % kehadiran (datanya sudah dikirim backend)
 - [ ] Login: coba dengan akun asli (baru diuji dengan API tiruan)
 - [ ] Uji otomatis di browser: blokir semua host selain localhost, karena `.env` mengarah ke server luar; setelah uji dengan `REACT_APP_API_URL` tiruan, hapus `node_modules/.cache` (alamat tiruan ikut tersimpan)

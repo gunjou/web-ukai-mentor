@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WhatsappLogoIcon } from "@phosphor-icons/react";
 
 import Badge from "../../../shared/ui/Badge";
 import DataTable from "../../../shared/ui/DataTable";
@@ -6,7 +7,7 @@ import EmptyState from "../../../shared/ui/EmptyState";
 import Pagination from "../../../shared/ui/Pagination";
 import { formatTime } from "../../../shared/lib/schedule";
 import { getRateTone, getRecordedCount } from "../utils/classes";
-import { formatDay } from "../utils/participantDetail";
+import { formatDay, getWhatsAppUrl } from "../utils/participantDetail";
 
 const PAGE_SIZE = 20;
 
@@ -184,20 +185,63 @@ const percent = {
   render: (row) => <b>{row.progress_percentage}%</b>,
 };
 
+const contact = {
+  key: "no_hp",
+  header: "Kontak",
+  render: (row) => {
+    const whatsApp = getWhatsAppUrl(row.no_hp);
+    if (!whatsApp) return <span className="min-w-0 break-words">{row.no_hp || "-"}</span>;
+    return (
+      <a
+        href={whatsApp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`WhatsApp ${row.nama || "peserta"}, ${row.no_hp}`}
+        className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap tabular-nums underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
+      >
+        <WhatsappLogoIcon size={16} aria-hidden="true" />
+        {row.no_hp}
+      </a>
+    );
+  },
+};
+
 const MATERIAL_COLUMNS = [
   name,
+  contact,
   percent,
-  { key: "materi_dibuka", header: "Dibuka", align: "right" },
+  {
+    key: "materi_dibuka",
+    header: "Dibuka",
+    align: "right",
+    render: (row) => `${row.materi_dibuka}/${row.total_materi}`,
+  },
   { key: "materi_belum_dibuka", header: "Belum dibuka", align: "right" },
-  { key: "total_materi", header: "Total materi", align: "right" },
+  {
+    key: "last_opened_at",
+    header: "Terakhir buka",
+    align: "right",
+    sortable: true,
+    render: (row) =>
+      row.last_opened_at ? (
+        <span className="whitespace-nowrap">{formatDay(row.last_opened_at)}</span>
+      ) : (
+        <span className="text-fg-muted">Belum pernah</span>
+      ),
+  },
 ];
 
 const TRYOUT_COLUMNS = [
   name,
+  contact,
   percent,
-  { key: "soal_dikerjakan", header: "Dikerjakan", align: "right" },
+  {
+    key: "soal_dikerjakan",
+    header: "Dikerjakan",
+    align: "right",
+    render: (row) => `${row.soal_dikerjakan}/${row.total_soal}`,
+  },
   { key: "tunggakan", header: "Tunggakan", align: "right" },
-  { key: "total_soal", header: "Total soal", align: "right" },
 ];
 
 const PARTICIPANT_EMPTY = {
