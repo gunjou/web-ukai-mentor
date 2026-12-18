@@ -31,12 +31,13 @@ export default function Toast({ open, type = "success", title, message, onClose 
 
   const { icon: Icon, color } = TYPES[type];
 
+  // top-20: di bawah tombol header, supaya menu dan akun tetap bisa ditekan
   return (
     <div
       ref={ref}
       popover="manual"
       role={type === "error" ? "alert" : "status"}
-      className="theme-ukai fixed bottom-auto left-auto right-4 top-4 m-0 z-[10000] flex w-[calc(100%-2rem)] max-w-sm animate-[toast-in_200ms_ease-out] items-start gap-3 rounded-2xl border border-line bg-card p-4 text-sm text-fg shadow-lg"
+      className="theme-ukai fixed bottom-auto left-auto right-4 top-20 m-0 z-[10000] flex w-[calc(100%-2rem)] max-w-sm animate-[toast-in_200ms_ease-out] items-start gap-3 rounded-2xl border border-line bg-card p-4 text-sm text-fg shadow-lg"
     >
       <Icon
         size={22}

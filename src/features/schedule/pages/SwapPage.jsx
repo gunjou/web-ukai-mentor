@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SwapIcon } from "@phosphor-icons/react";
 import { useLocation, useSearchParams } from "react-router-dom";
 
@@ -22,6 +22,11 @@ export default function SwapPage() {
   // null = form tertutup
   const [sessions, setSessions] = useState(null);
   const [opening, setOpening] = useState(false);
+
+  // Browser menyimpan state ini; tanpa dihapus, muat ulang halaman kembali ke Terkirim
+  useEffect(() => {
+    if (state?.sent) setParams({}, { replace: true });
+  }, [state, setParams]);
 
   // Pilihan lama belum tentu ada di daftar baru
   function changeView(next) {
