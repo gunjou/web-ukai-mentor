@@ -22,6 +22,7 @@ import {
   summarizeAttendance,
 } from "../utils/classes";
 import { exportRecapPdf } from "../utils/recapPdf";
+import ParticipantDetail from "./ParticipantDetail";
 import ParticipantList from "./ParticipantList";
 
 const TABS = HOMEROOM_TABS.map(({ value, label, short }) => ({
@@ -85,6 +86,7 @@ export default function ClassDetail({ classItem }) {
   const [type, setType] = useState("");
   const [group, setGroup] = useState("");
   const [sort, setSort] = useState(null);
+  const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState("");
   const { rows, summary, hasRecap, months, groups, ready, error, reload } =
     useParticipantList(classItem, view, month);
@@ -97,13 +99,14 @@ export default function ClassDetail({ classItem }) {
 
   const hasEmail = view === "attendance";
 
-  // Urutannya sama dengan tabel, tetapi selalu seluruh kelas: pencarian dan filter selain bulan tidak ikut
+  // Urutannya sama dengan tabel, tetapi selalu seluruh kelas/kelompok: pencarian dan filter selain bulan tidak ikut
   function exportPdf() {
     try {
       exportRecapPdf({
-        view,
-        className: classItem.name,
-        batch: classItem.batch,
+        view: listView,
+        name: classItem.name,
+        // Batch kelompok hanya ada di rekapnya
+        batch: classItem.batch || summary.nama_batch,
         homeroomTeacher: user?.nama,
         period: month && formatMonth(month),
         rows: sorted,
@@ -122,7 +125,7 @@ export default function ClassDetail({ classItem }) {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        {hasRecap && (
+        {classItem.isHomeroom && hasRecap && (
           <Segmented
             label="Tipe pertemuan"
             options={TYPES}
@@ -172,6 +175,7 @@ export default function ClassDetail({ classItem }) {
           isSearching={search.trim() !== ""}
           sort={sort}
           onSort={setSort}
+          onSelect={summary ? setSelected : undefined}
         />
       )}
       {!ready && !error && (
@@ -202,7 +206,7 @@ export default function ClassDetail({ classItem }) {
             >
               Semua Kelas
             </Button>
-            {classItem.isHomeroom && (
+            {(classItem.isHomeroom || classItem.type === "group") && (
               <Button
                 icon={FilePdfIcon}
                 onClick={exportPdf}
@@ -238,6 +242,14 @@ export default function ClassDetail({ classItem }) {
           <div className="pt-4">{content}</div>
         )}
       </section>
+      <ParticipantDetail
+        classItem={classItem}
+        row={selected}
+        view={view}
+        month={month}
+        monthLabel={month && formatMonth(month)}
+        onClose={() => setSelected(null)}
+      />
     </>
   );
 }

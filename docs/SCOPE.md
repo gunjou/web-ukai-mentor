@@ -12,7 +12,7 @@ Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih b
 | **Hari Ini** (halaman awal) | "Apa yang harus saya lakukan sekarang?" | Jadwal hari ini, check-in/out, kehadiran peserta jadwal itu, materi sesi itu (permintaan user 2026-12-17) | Dashboard, My Attendance, Attendance |
 | **Jadwal** | "Kapan saya mengajar, dan apa yang perlu diubah?" | Kalender, filter, detail, reschedule, lampiran materi, kehadiran peserta jadwal lampau (+ PDF); tampilan & PDF wali kelas | Schedules, Attendance |
 | **Tukar & Pindah** | "Siapa yang bisa menggantikan saya?" | Daftar, ajukan, dan jawab permintaan; menu sendiri supaya layout Jadwal tidak terganggu (permintaan user 2026-12-17) | Tukar & Pindah |
-| **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Gambaran per tab Kelas/Kelompok/Booster (jumlah peserta, sesi berikutnya, % kehadiran untuk wali kelas), lalu daftar peserta; rekap kehadiran + PDF, progress materi, dan tunggakan tryout khusus wali kelas; rekap kehadiran kelompok (permintaan user 2026-12-17) | Participants, Rekap Kelas, Materi Progress, Tunggakan Tryout |
+| **Kelas** | "Siapa peserta saya dan bagaimana kehadirannya?" | Gambaran per tab Kelas/Kelompok/Booster (jumlah peserta, sesi berikutnya, % kehadiran untuk wali kelas), lalu daftar peserta; rekap kehadiran + PDF, progress materi, dan tunggakan tryout khusus wali kelas; rekap kehadiran kelompok (permintaan user 2026-12-17) + PDF (permintaan user 2026-12-18); rincian per peserta (disetujui user 2026-12-18) | Participants, Rekap Kelas, Materi Progress, Tunggakan Tryout |
 
 Tetap ada di luar menu: login, notifikasi request tukar, profil, ganti password, tema terang/gelap (default terang, pilihan disimpan di `localStorage`; rincian `UI-STYLE.md`).
 

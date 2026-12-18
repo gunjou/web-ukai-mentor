@@ -10,7 +10,7 @@ import {
 } from "../../../shared/lib/pdf";
 import { getRateTone } from "./classes";
 
-// PDF tiga rekapan kelas perwalian. Gayanya mengikuti slip payroll di backend.
+// PDF tiga rekapan kelas perwalian dan rekap kehadiran kelompok. Gayanya mengikuti slip payroll di backend.
 
 const MARGIN = 14; // sama dengan drawPdfHeader
 const BOTTOM = 20; // ruang footer
@@ -143,6 +143,16 @@ const REPORTS = {
       "Progress = soal dikerjakan ÷ total soal. Rata-rata Progress = rata-rata progress setiap peserta.",
     ],
   },
+};
+
+REPORTS.groupAttendance = {
+  ...REPORTS.attendance,
+  title: "REKAP KEHADIRAN KELOMPOK",
+  unit: "Kelompok",
+  notes: [
+    ...REPORTS.attendance.notes.slice(0, -1),
+    "Jadwal dihitung dari semua jadwal kelompok ini, termasuk yang diajar mentor lain, sejak peserta bergabung.",
+  ],
 };
 
 // Isi kartu ringkasan & tabel, urutan baris sesuai rows. view: kunci REPORTS.
@@ -284,7 +294,7 @@ function drawNotes(doc, notes, startY) {
 }
 
 // Digambar terakhir karena memuat jumlah halaman
-function drawFooters(doc, className, now) {
+function drawFooters(doc, source, now) {
   const { width, height } = doc.internal.pageSize;
   const total = doc.internal.getNumberOfPages();
   const printedAt = now
@@ -298,7 +308,7 @@ function drawFooters(doc, className, now) {
     doc.line(MARGIN, height - 14, width - MARGIN, height - 14);
     setFont(doc, "normal", 7, PDF_BRAND.muted);
     doc.text(
-      `Dokumen ini dibuat otomatis oleh sistem Syndrome Ukai pada ${printedAt} WIB  ·  Kelas ${className}`,
+      `Dokumen ini dibuat otomatis oleh sistem Syndrome Ukai pada ${printedAt} WIB  ·  ${source}`,
       MARGIN,
       height - 9.5
     );
@@ -307,10 +317,10 @@ function drawFooters(doc, className, now) {
   }
 }
 
-// rows: seluruh peserta kelas, sudah terurut. period: nama bulan, kosong = semua; hanya untuk kehadiran.
-export function exportRecapPdf({ view, className, batch, homeroomTeacher, period, rows, summary }) {
+// rows: seluruh peserta kelas/kelompok (name), sudah terurut. homeroomTeacher hanya untuk kelas. period: nama bulan, kosong = semua; hanya untuk kehadiran.
+export function exportRecapPdf({ view, name, batch, homeroomTeacher, period, rows, summary }) {
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-  const { title, label, hasPeriod, columns, notes } = REPORTS[view];
+  const { title, label, unit = "Kelas", hasPeriod, columns, notes } = REPORTS[view];
   const report = getRecapReport(view, rows, summary);
   const now = new Date();
   const periodLabel = period || "Keseluruhan (ALL)";
@@ -323,11 +333,11 @@ export function exportRecapPdf({ view, className, batch, homeroomTeacher, period
     doc,
     [
       [
-        ["Kelas", className],
-        ["Wali Kelas", homeroomTeacher],
+        [unit, name],
+        unit === "Kelas" ? ["Wali Kelas", homeroomTeacher] : ["Batch", batch],
       ],
       [
-        ["Batch", batch],
+        ...(unit === "Kelas" ? [["Batch", batch]] : []),
         ...(hasPeriod ? [["Periode", periodLabel]] : []),
         ["Tanggal Cetak", formatDate(now)],
       ],
@@ -339,8 +349,10 @@ export function exportRecapPdf({ view, className, batch, homeroomTeacher, period
   setFont(doc, "bold", 10, PDF_BRAND.maroon);
   doc.text(`${label} Peserta`, MARGIN, cardsEnd + 9);
   drawNotes(doc, notes, drawTable(doc, report, columns, rows, cardsEnd + 12));
-  drawFooters(doc, className, now);
+  // "Kelompok 1" tidak menjadi "Kelompok Kelompok 1"
+  const hasUnit = name.toLowerCase().startsWith(unit.toLowerCase());
+  drawFooters(doc, hasUnit ? name : `${unit} ${name}`, now);
 
   const suffix = period || now.toLocaleDateString("sv-SE");
-  doc.save(`${[label, className, suffix].map(toFileName).join("-")}.pdf`);
+  doc.save(`${[label, name, suffix].map(toFileName).join("-")}.pdf`);
 }

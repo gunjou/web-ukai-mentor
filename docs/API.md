@@ -83,11 +83,11 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 ## D. Ditambahkan di backend 2026-12-17 (sudah di-deploy; dipakai menu Kelas)
 1. **`GET /absensi/rekap/kelompok/:id_kelompok`** `?bulan=YYYY-MM`: kehadiran per peserta dari **semua** sesi kelompok, termasuk yang diajar mentor lain.
    - Akses: mentor yang punya jadwal aktif di kelompok itu; selain itu 404.
-   - Bentuk `data` & `meta` sama dengan `/absensi/rekap/kelas/:id`, ditambah `email` per peserta; `meta` memuat `id_kelompok`, `nama_kelompok`, `nama_batch`. Tidak ada PDF.
+   - Bentuk `data` & `meta` sama dengan `/absensi/rekap/kelas/:id`, ditambah `email` per peserta; `meta` memuat `id_kelompok`, `nama_kelompok`, `nama_batch`. PDF dibuat FE.
 2. **Progress materi & tunggakan tryout khusus wali kelas** (keputusan user 2026-12-17): `GET /materi/progress/monitoring` dan `GET /tryout/tunggakan/monitoring` menerima admin dan wali kelas kelas itu; mentor lain 403. `/tryout/tunggakan/monitoring/booster` tidak berubah.
    - Progress materi dibatasi 20 peserta per halaman, maksimal `limit=100`; FE memuat semua halaman (`getMaterialProgress`).
 
-## E. Data menu Kelas (backend 2026-12-18, sudah di-deploy; FE baru memakai no. 1)
+## E. Data menu Kelas (backend 2026-12-18, sudah di-deploy; FE memakai no. 1, 3, 5, dan `id_user` di no. 6)
 Semua `?bulan=YYYY-MM` opsional. Akses kelas = wali kelas, kelompok = mentor yang punya jadwal di sana; selain itu 404.
 1. **`/absensi/rekap/kelas/:id`** (+ `/export`) dan **`/absensi/rekap/kelompok/:id`**: tambahan per peserta `email`, `id_kelompok`, `nama_kelompok` (null = belum punya kelompok), dan `belum_dicatat` (juga di `online`/`offline`).
    - Tanpa catatan: mentor check-in → Alpha; mentor tidak check-in → `belum_dicatat`, di luar `terlaksana` dan `persentase_hadir`.
@@ -98,4 +98,4 @@ Semua `?bulan=YYYY-MM` opsional. Akses kelas = wali kelas, kelompok = mentor yan
 4. **`/materi/progress/monitoring`**: tambahan `email, no_hp, last_opened_at`; peserta tetap dikirim (total 0) bila kelas belum punya materi terbuka.
 5. **`GET /materi/progress/monitoring/:id_user?id_paketkelas=`** (wali kelas, admin): `summary` dan `modul[]` (`nama_modul`, hitungan, `materi[]`: `judul, tipe_materi, sudah_dibuka, first_opened_at, last_opened_at`).
 6. **`/tryout/tunggakan/monitoring`**: tambahan `email, no_hp`; tryout yang aksesnya belum dimulai tidak dihitung. Dengan `id_user`, tiap tryout memuat `access_start_at, access_end_at, sudah_berakhir`.
-7. **Belum ada, ditunda (keputusan user 2026-12-18)**: nama peserta per sesi untuk sesi mentor lain (no. 2 hanya jumlah), rekap per tryout/per modul sekelas, rekap kehadiran booster, PDF kelompok, verifikasi susulan. Rekap kehadiran menolak admin (403).
+7. **Belum ada, ditunda (keputusan user 2026-12-18)**: nama peserta per sesi untuk sesi mentor lain (no. 2 hanya jumlah), rekap per tryout/per modul sekelas, rekap kehadiran booster, verifikasi susulan. Rekap kehadiran menolak admin (403).

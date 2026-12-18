@@ -12,9 +12,20 @@ const name = {
   key: "nama",
   header: "Peserta",
   sortable: true,
-  render: (row) => (
+  render: (row, onSelect) => (
     <span className="min-w-0">
-      <b className="block break-words">{row.nama || "-"}</b>
+      {onSelect ? (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => onSelect(row)}
+          className="block w-full break-words text-right font-bold underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent lg:text-left"
+        >
+          {row.nama || "-"}
+        </button>
+      ) : (
+        <b className="block break-words">{row.nama || "-"}</b>
+      )}
       {row.email && (
         <span className="block break-all text-[13px] text-fg-muted">{row.email}</span>
       )}
@@ -24,9 +35,9 @@ const name = {
 
 const nameWithGroup = {
   ...name,
-  render: (row) => (
+  render: (row, onSelect) => (
     <span className="min-w-0">
-      {name.render(row)}
+      {name.render(row, onSelect)}
       {row.id_kelompok ? (
         <span className="block break-words text-[13px] text-fg-muted">
           {row.nama_kelompok}
@@ -150,6 +161,7 @@ const VIEWS = {
 };
 
 // view: kunci VIEWS. Pasang key baru saat kelas, view, filter, atau pencarian berubah, supaya kembali ke halaman 1.
+// onSelect: nama bisa diklik; kosong = hanya teks.
 // rows sudah terurut menurut sort; disimpan di induk karena PDF memakai urutan yang sama.
 export default function ParticipantList({
   rows,
@@ -158,6 +170,7 @@ export default function ParticipantList({
   isSearching,
   sort,
   onSort,
+  onSelect,
 }) {
   const [page, setPage] = useState(1);
 
@@ -191,7 +204,11 @@ export default function ParticipantList({
       <div className="overflow-x-auto px-4 pb-4 lg:px-2">
         <DataTable
           label={label}
-          columns={columns}
+          columns={columns.map((column) =>
+            onSelect && column.key === "nama"
+              ? { ...column, render: (row) => column.render(row, onSelect) }
+              : column
+          )}
           rows={rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
           rowKey={rowKey}
           sort={sort}

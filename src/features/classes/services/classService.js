@@ -2,6 +2,11 @@ import { getClassAttendanceRecap } from "../../../shared/services/attendanceServ
 import { getClassParticipants } from "./participantService";
 import { api } from "../../../shared/lib/api";
 import { summarizeMaterials } from "../utils/classes";
+import {
+  toAttendanceDetail,
+  toMaterialDetail,
+  toTryoutDetail,
+} from "../utils/participantDetail";
 
 const MATERIAL_PAGE_SIZE = 100; // batas tertinggi dari backend
 
@@ -53,4 +58,25 @@ export async function getTryoutArrears({ id }) {
     `/tryout/tunggakan/monitoring?${new URLSearchParams({ id_paketkelas: id })}`
   );
   return { rows: data.peserta, summary: data.summary };
+}
+
+// Satu peserta, lihat participantDetail.js. Materi & tryout hanya untuk kelas perwalian.
+export async function getParticipantDetail(classItem, participantId, view, month) {
+  const { id, type, groupId } = classItem;
+
+  if (view === "materials") {
+    const query = new URLSearchParams({ id_paketkelas: id });
+    const { data } = await api(`/materi/progress/monitoring/${participantId}?${query}`);
+    return toMaterialDetail(data);
+  }
+  if (view === "tryouts") {
+    const query = new URLSearchParams({ id_paketkelas: id, id_user: participantId });
+    const { data } = await api(`/tryout/tunggakan/monitoring?${query}`);
+    return toTryoutDetail(data);
+  }
+
+  const source = type === "group" ? `kelompok/${groupId}` : `kelas/${id}`;
+  const query = month ? `?${new URLSearchParams({ bulan: month })}` : "";
+  const { data } = await api(`/absensi/rekap/${source}/peserta/${participantId}${query}`);
+  return toAttendanceDetail(data);
 }

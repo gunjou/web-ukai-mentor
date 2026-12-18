@@ -46,4 +46,5 @@ test("isi PDF kehadiran mengikuti urutan baris", () => {
   ]);
   expect(head).toHaveLength(body[0].length);
   expect(cards[2]).toEqual(["Kehadiran (Terlaksana)", "50%"]);
+  expect(getRecapReport("groupAttendance", rows, { rate: 50, overall: 25 }).body).toEqual(body);
 });

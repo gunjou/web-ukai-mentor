@@ -1,5 +1,5 @@
 import { api } from "../../../shared/lib/api";
-import { getAttendance, getMaterialProgress } from "./classService";
+import { getAttendance, getMaterialProgress, getParticipantDetail } from "./classService";
 
 jest.mock("../../../shared/lib/api", () => ({ api: jest.fn() }));
 
@@ -32,4 +32,22 @@ test("kelompok memakai rekap semua sesi dengan filter bulan", async () => {
   const result = await getAttendance({ id: "k9", groupId: 9, type: "group" }, "2026-10");
   expect(api).toHaveBeenLastCalledWith("/absensi/rekap/kelompok/9?bulan=2026-10");
   expect(result).toEqual({ rows: [{ id_peserta: 1 }], summary: { total_peserta: 1 } });
+});
+
+test("rincian peserta memakai alamat sesuai kelas, kelompok, dan tab", async () => {
+  api.mockResolvedValue({
+    data: { peserta: {}, sesi: [], summary: {}, modul: [], tryouts: [] },
+  });
+  const homeroom = { id: "5", type: "class" };
+
+  await getParticipantDetail(homeroom, 7, "attendance", "2026-10");
+  expect(api).toHaveBeenLastCalledWith("/absensi/rekap/kelas/5/peserta/7?bulan=2026-10");
+  await getParticipantDetail({ id: "k9", groupId: 9, type: "group" }, 7, "attendance", "");
+  expect(api).toHaveBeenLastCalledWith("/absensi/rekap/kelompok/9/peserta/7");
+  await getParticipantDetail(homeroom, 7, "materials", "2026-10");
+  expect(api).toHaveBeenLastCalledWith("/materi/progress/monitoring/7?id_paketkelas=5");
+  await getParticipantDetail(homeroom, 7, "tryouts", "");
+  expect(api).toHaveBeenLastCalledWith(
+    "/tryout/tunggakan/monitoring?id_paketkelas=5&id_user=7"
+  );
 });
