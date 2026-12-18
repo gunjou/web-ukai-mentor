@@ -7,9 +7,7 @@ import { summarizeRecap } from "../utils/classes";
 
 async function fetchSummary(item) {
   if (item.isHomeroom) return summarizeRecap(await getClassAttendanceRecap(item.id));
-  if (item.type === "group") {
-    return { total: (await getGroupRecap(item)).meta.total_peserta };
-  }
+  if (item.type === "group") return summarizeRecap(await getGroupRecap(item));
   return { total: item.total ?? (await getClassParticipants(item.id)).length };
 }
 
