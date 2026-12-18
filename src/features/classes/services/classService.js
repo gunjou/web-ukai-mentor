@@ -1,7 +1,7 @@
 import { getClassAttendanceRecap } from "../../../shared/services/attendanceService";
 import { getClassParticipants } from "./participantService";
 import { api } from "../../../shared/lib/api";
-import { summarizeMaterials } from "../utils/classes";
+import { getStartedSessions, summarizeMaterials } from "../utils/classes";
 import {
   toAttendanceDetail,
   toMaterialDetail,
@@ -60,9 +60,22 @@ export async function getTryoutArrears({ id }) {
   return { rows: data.peserta, summary: data.summary };
 }
 
+// suffix: bagian setelah id. month: "YYYY-MM", kosong = keseluruhan.
+function getRecapPath({ id, type, groupId }, suffix, month) {
+  const source = type === "group" ? `kelompok/${groupId}` : `kelas/${id}`;
+  const query = month ? `?${new URLSearchParams({ bulan: month })}` : "";
+  return `/absensi/rekap/${source}/${suffix}${query}`;
+}
+
+// Jumlah kehadiran per sesi, termasuk sesi mentor lain
+export async function getSessionRecap(classItem, month) {
+  const { data, meta } = await api(getRecapPath(classItem, "sesi", month));
+  return { rows: getStartedSessions(data), summary: meta };
+}
+
 // Satu peserta, lihat participantDetail.js. Materi & tryout hanya untuk kelas perwalian.
 export async function getParticipantDetail(classItem, participantId, view, month) {
-  const { id, type, groupId } = classItem;
+  const { id } = classItem;
 
   if (view === "materials") {
     const query = new URLSearchParams({ id_paketkelas: id });
@@ -75,8 +88,6 @@ export async function getParticipantDetail(classItem, participantId, view, month
     return toTryoutDetail(data);
   }
 
-  const source = type === "group" ? `kelompok/${groupId}` : `kelas/${id}`;
-  const query = month ? `?${new URLSearchParams({ bulan: month })}` : "";
-  const { data } = await api(`/absensi/rekap/${source}/peserta/${participantId}${query}`);
+  const { data } = await api(getRecapPath(classItem, `peserta/${participantId}`, month));
   return toAttendanceDetail(data);
 }

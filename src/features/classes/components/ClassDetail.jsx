@@ -11,12 +11,14 @@ import FilterSelect from "../../../shared/ui/FilterSelect";
 import PageHero from "../../../shared/ui/PageHero";
 import SearchInput from "../../../shared/ui/SearchInput";
 import Segmented from "../../../shared/ui/Segmented";
+import Switch from "../../../shared/ui/Switch";
 import Skeleton from "../../../shared/ui/Skeleton";
 import Tabs from "../../../shared/ui/Tabs";
 import useParticipantList from "../hooks/useParticipantList";
 import {
-  HOMEROOM_TABS,
   filterRecap,
+  filterSessions,
+  getDetailTabs,
   searchParticipants,
   sortParticipants,
   summarizeAttendance,
@@ -25,7 +27,7 @@ import { exportRecapPdf } from "../utils/recapPdf";
 import ParticipantDetail from "./ParticipantDetail";
 import ParticipantList from "./ParticipantList";
 
-const TABS = HOMEROOM_TABS.map(({ value, label, short }) => ({
+const toTab = ({ value, label, short }) => ({
   value,
   label: (
     <>
@@ -33,7 +35,16 @@ const TABS = HOMEROOM_TABS.map(({ value, label, short }) => ({
       <span className="hidden sm:inline">{label}</span>
     </>
   ),
-}));
+});
+
+const SEARCH = {
+  attendance: { label: "Cari nama atau email", hint: "Coba nama atau email lain." },
+  sessions: {
+    label: "Cari topik atau mentor",
+    hint: "Coba kata lain atau ubah filternya.",
+  },
+};
+const NAME_SEARCH = { label: "Cari nama", hint: "Coba nama lain." };
 
 const TYPES = [
   { value: "", label: "Semua" },
@@ -46,6 +57,18 @@ function formatMonth(month) {
 }
 
 function Summary({ view, summary, rows }) {
+  if (view === "sessions") {
+    const missing = rows.filter((row) => row.belum_dicatat > 0).length;
+    return missing > 0 ? (
+      <>
+        {" · "}
+        <b className="text-warning-text">{missing}</b> belum dicatat lengkap
+      </>
+    ) : (
+      " · semuanya sudah dicatat"
+    );
+  }
+
   if (view === "attendance") {
     if (!rows.some((row) => row.terlaksana > 0)) return " · belum ada sesi terlaksana";
     const { rate, overall } = summarizeAttendance(rows);
@@ -78,14 +101,14 @@ export default function ClassDetail({ classItem }) {
   // Tab ada di alamat (?tab=) supaya bisa ditautkan dan tidak hilang saat dimuat ulang
   const [params, setParams] = useSearchParams();
   const tab = params.get("tab");
-  const view =
-    classItem.isHomeroom && HOMEROOM_TABS.some((item) => item.value === tab)
-      ? tab
-      : "attendance";
+  const tabs = getDetailTabs(classItem);
+  const view = tabs.some((item) => item.value === tab) ? tab : "attendance";
+  const isSessions = view === "sessions";
   const [month, setMonth] = useState("");
   const [type, setType] = useState("");
   const [group, setGroup] = useState("");
   const [sort, setSort] = useState(null);
+  const [onlyMissing, setOnlyMissing] = useState(false);
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState("");
   const { rows, summary, hasRecap, months, groups, ready, error, reload } =
@@ -95,9 +118,18 @@ export default function ClassDetail({ classItem }) {
   const activeGroup = groups.some((item) => item.value === group) ? group : "";
   const sorted = sortParticipants(rows, sort, type);
   const shown = hasRecap ? filterRecap(sorted, { type, group: activeGroup }) : sorted;
-  const listView = classItem.type === "group" ? "groupAttendance" : view;
+  const listView =
+    classItem.type === "group" && view === "attendance" ? "groupAttendance" : view;
+  const listed = isSessions
+    ? filterSessions(shown, { search, onlyMissing })
+    : searchParticipants(shown, search);
+  const { label: searchLabel, hint: searchHint } = SEARCH[view] ?? NAME_SEARCH;
 
-  const hasEmail = view === "attendance";
+  function changeTab(value) {
+    // Kata kunci peserta tidak berarti untuk sesi, dan sebaliknya
+    if (isSessions || value === "sessions") setSearch("");
+    setParams({ tab: value }, { replace: true });
+  }
 
   // Urutannya sama dengan tabel, tetapi selalu seluruh kelas/kelompok: pencarian dan filter selain bulan tidak ikut
   function exportPdf() {
@@ -121,7 +153,7 @@ export default function ClassDetail({ classItem }) {
     <>
       <div className="flex flex-wrap items-center gap-2 px-5 pb-4">
         <SearchInput
-          label={hasEmail ? "Cari nama atau email" : "Cari nama"}
+          label={searchLabel}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -151,6 +183,13 @@ export default function ClassDetail({ classItem }) {
             onChange={setMonth}
           />
         )}
+        {isSessions && (
+          <Switch
+            label="Hanya yang belum dicatat"
+            checked={onlyMissing}
+            onChange={(event) => setOnlyMissing(event.target.checked)}
+          />
+        )}
       </div>
 
       {error && (
@@ -168,18 +207,18 @@ export default function ClassDetail({ classItem }) {
       )}
       {ready && (
         <ParticipantList
-          key={`${view}|${month}|${type}|${activeGroup}|${search}`}
-          rows={searchParticipants(shown, search)}
+          key={`${view}|${month}|${type}|${activeGroup}|${onlyMissing}|${search}`}
+          rows={listed}
           view={summary ? listView : "list"}
-          hasEmail={hasEmail}
-          isSearching={search.trim() !== ""}
+          searchHint={searchHint}
+          isSearching={search.trim() !== "" || (isSessions && onlyMissing && rows.length > 0)}
           sort={sort}
           onSort={setSort}
-          onSelect={summary ? setSelected : undefined}
+          onSelect={summary && !isSessions ? setSelected : undefined}
         />
       )}
       {!ready && !error && (
-        <div role="status" aria-label="Memuat peserta" className="space-y-4 px-5 pb-6">
+        <div role="status" aria-label={isSessions ? "Memuat sesi" : "Memuat peserta"} className="space-y-4 px-5 pb-6">
           {Array.from({ length: 6 }, (_, index) => (
             <Skeleton key={index} className="h-9 w-full" />
           ))}
@@ -196,7 +235,7 @@ export default function ClassDetail({ classItem }) {
         className="overflow-hidden rounded-2xl border border-line bg-card"
       >
         <div className="px-5 pt-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-h-10 items-center justify-between gap-2">
             <Button
               variant="ghost"
               size="sm"
@@ -206,7 +245,7 @@ export default function ClassDetail({ classItem }) {
             >
               Semua Kelas
             </Button>
-            {(classItem.isHomeroom || classItem.type === "group") && (
+            {tabs.length > 0 && !isSessions && (
               <Button
                 icon={FilePdfIcon}
                 onClick={exportPdf}
@@ -221,19 +260,19 @@ export default function ClassDetail({ classItem }) {
           </h2>
           {/* Tinggi tetap supaya tab tidak bergeser saat memuat */}
           <p className="mt-1 min-h-5 text-sm tabular-nums text-fg-muted">
-            {ready && `${shown.length} peserta`}
+            {ready && `${shown.length} ${isSessions ? "sesi sudah dimulai" : "peserta"}`}
             {summary && shown.length > 0 && (
               <Summary view={view} summary={summary} rows={shown} />
             )}
           </p>
         </div>
 
-        {classItem.isHomeroom ? (
+        {tabs.length > 0 ? (
           <Tabs
             label="Data kelas"
-            tabs={TABS}
+            tabs={tabs.map(toTab)}
             value={view}
-            onChange={(value) => setParams({ tab: value }, { replace: true })}
+            onChange={changeTab}
             listClassName="mt-2 px-5"
           >
             {content}

@@ -50,6 +50,15 @@ export const HOMEROOM_TABS = [
   { value: "tryouts", label: "Tunggakan Tryout", short: "Tryout" },
 ];
 
+const SESSIONS_TAB = { value: "sessions", label: "Sesi", short: "Sesi" };
+
+// Tab di rincian; kosong = tanpa tab
+export function getDetailTabs({ isHomeroom, type }) {
+  const [attendance, ...others] = HOMEROOM_TABS;
+  if (isHomeroom) return [attendance, SESSIONS_TAB, ...others];
+  return type === "group" ? [attendance, SESSIONS_TAB] : [];
+}
+
 export const LOW_RATE = 60;
 
 /*
@@ -217,6 +226,12 @@ const SORT_VALUES = {
     return counts?.terlaksana ? counts.persentase_hadir : null;
   },
   progress_percentage: (row) => row.progress_percentage,
+  tanggal_efektif: (row) =>
+    row.tanggal_efektif ? `${row.tanggal_efektif} ${row.waktu_mulai_efektif}` : null,
+  kehadiran_sesi: (row) => {
+    const recorded = getRecordedCount(row);
+    return recorded > 0 ? row.hadir / recorded : null;
+  },
 };
 
 /*
@@ -226,6 +241,29 @@ const SORT_VALUES = {
 export function sortParticipants(rows, sort, type) {
   if (!sort) return rows;
   return sortRows(rows, (row) => SORT_VALUES[sort.key](row, type), sort.direction);
+}
+
+// Peserta yang kehadirannya sudah tercatat di satu sesi
+export function getRecordedCount(session) {
+  return session.total_peserta - session.belum_dicatat;
+}
+
+// Hanya sesi yang sudah dimulai, terbaru dulu; jadwal mendatang ada di menu Jadwal
+export function getStartedSessions(sessions) {
+  return sessions.filter((session) => session.sudah_dimulai).reverse();
+}
+
+export function filterSessions(sessions, { search, onlyMissing }) {
+  const keyword = search.trim().toLowerCase();
+  return sessions.filter(
+    (session) =>
+      (!onlyMissing || session.belum_dicatat > 0) &&
+      [session.topik, session.nama_mentor, session.nama_kelompok]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(keyword)
+  );
 }
 
 export function getRateTone(rate) {

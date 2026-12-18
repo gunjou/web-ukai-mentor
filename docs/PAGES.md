@@ -70,8 +70,9 @@ Sudah versi baru. Gambaran umum dulu, rincian setelah dipilih (permintaan user 2
 - Rekap kehadiran (kelas perwalian & kelompok): pilihan Semua/Online/Offline (mengganti hitungan tabel dan ringkasan) dan filter kelompok hanya di kelas perwalian (permintaan user 2026-12-18). "Belum dicatat" tidak mengurangi % Kehadiran.
 - Unduh Rekap PDF: satu tombol di kanan atas isi kelas perwalian (mengikuti tab aktif) dan kelompok (kehadiran), bukan di judul halaman. Semuanya dibuat FE (`recapPdf.js`), gaya slip payroll backend; memuat No. HP, dan email kecil di bawah nama. Urutan baris sama dengan web (`sortParticipants`), tetapi selalu seluruh kelas/kelompok: hanya bulan yang ikut, bukan pencarian, Online/Offline, atau kelompok (permintaan user 2026-12-18).
 - Judul kolom Peserta, Kehadiran, dan Progress bisa diklik untuk mengurutkan, hanya di ≥ 1024px; yang belum punya sesi terlaksana selalu di akhir (permintaan user 2026-12-18).
+- Tab Sesi (kelas perwalian & kelompok): kehadiran per sesi yang sudah dimulai, termasuk sesi mentor lain; filter bulan dan "Hanya yang belum dicatat". Hadir dihitung dari peserta yang sudah dicatat. Tidak bisa diklik (backend hanya mengirim jumlah) dan tanpa PDF (disetujui user 2026-12-18).
 - Rincian peserta (`ParticipantDetail`, klik nama): yang perlu perhatian dulu (tidak hadir, belum dicatat, materi belum dibuka, tryout belum selesai), sisanya lewat "Lihat semua". Kelas perwalian tiga tab; kelompok hanya kehadiran; kelas biasa & booster tidak bisa diklik. Bulan mengikuti tabel, pilihan Online/Offline tidak. Tombol WhatsApp hanya untuk nomor 08xx yang utuh.
-- Rincian kelas: nama & email. Kelas perwalian punya tab Kehadiran (rekap semua sesi, filter bulan), Progress Materi, dan Tunggakan Tryout.
+- Rincian kelas: nama & email. Kelas perwalian punya tab Kehadiran (rekap semua sesi, filter bulan), Sesi, Progress Materi, dan Tunggakan Tryout.
 
 **Wajib dijaga**: % kehadiran kelas, progress materi, dan tunggakan tryout hanya untuk wali kelas (keputusan user 2026-12-17).
 

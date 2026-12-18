@@ -1,8 +1,11 @@
 import {
   filterRecap,
+  filterSessions,
+  getDetailTabs,
   getGroupOptions,
   getRateTone,
   getSections,
+  getStartedSessions,
   getStudyGroups,
   mergeClasses,
   searchParticipants,
@@ -199,6 +202,49 @@ test("kehadiran diurutkan menurut tipe yang tampil, kunci tab lain diabaikan", (
   expect(ids("persentase_hadir", "")).toEqual([1, 3, 2]);
   expect(ids("persentase_hadir", "online")).toEqual([3, 1, 2]);
   expect(ids("progress_percentage", "")).toEqual([1, 2, 3]);
+});
+
+test("sesi: yang sudah dimulai, terbaru dulu, bisa disaring dan diurutkan", () => {
+  const session = (id_jadwal, hadir, belum_dicatat, sudah_dimulai = true) => ({
+    id_jadwal,
+    tanggal_efektif: `2026-12-0${id_jadwal}`,
+    waktu_mulai_efektif: "10:00:00",
+    topik: id_jadwal === 1 ? null : `Topik ${id_jadwal}`,
+    nama_mentor: "Budi",
+    total_peserta: 10,
+    hadir,
+    belum_dicatat,
+    sudah_dimulai,
+  });
+  const rows = getStartedSessions([
+    session(1, 9, 0),
+    session(2, 0, 10),
+    session(3, 2, 6),
+    session(4, 0, 0, false),
+  ]);
+  const ids = (list) => list.map((item) => item.id_jadwal);
+  const sort = (key, direction) => ids(sortParticipants(rows, { key, direction }, ""));
+
+  expect(ids(rows)).toEqual([3, 2, 1]);
+  expect(ids(filterSessions(rows, { search: "", onlyMissing: true }))).toEqual([3, 2]);
+  expect(ids(filterSessions(rows, { search: "topik 2", onlyMissing: false }))).toEqual([2]);
+  expect(ids(filterSessions(rows, { search: "null", onlyMissing: false }))).toEqual([]);
+  expect(sort("tanggal_efektif", "asc")).toEqual([1, 2, 3]);
+  // Dihitung dari yang sudah dicatat: 2/4, 9/10; yang belum dicatat sama sekali di akhir
+  expect(sort("kehadiran_sesi", "asc")).toEqual([3, 1, 2]);
+  expect(sort("nama", "asc")).toEqual([3, 2, 1]);
+});
+
+test("tab rincian per jenis kelas", () => {
+  const values = (item) => getDetailTabs(item).map((tab) => tab.value);
+  expect(values({ isHomeroom: true, type: "class" })).toEqual([
+    "attendance",
+    "sessions",
+    "materials",
+    "tryouts",
+  ]);
+  expect(values({ isHomeroom: false, type: "group" })).toEqual(["attendance", "sessions"]);
+  expect(values({ isHomeroom: false, type: "class" })).toEqual([]);
 });
 
 test("batas warna persentase", () => {

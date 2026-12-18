@@ -4,7 +4,9 @@ import Badge from "../../../shared/ui/Badge";
 import DataTable from "../../../shared/ui/DataTable";
 import EmptyState from "../../../shared/ui/EmptyState";
 import Pagination from "../../../shared/ui/Pagination";
-import { getRateTone } from "../utils/classes";
+import { formatTime } from "../../../shared/lib/schedule";
+import { getRateTone, getRecordedCount } from "../utils/classes";
+import { formatDay } from "../utils/participantDetail";
 
 const PAGE_SIZE = 20;
 
@@ -51,6 +53,18 @@ const nameWithGroup = {
   ),
 };
 
+const MISSING_COLUMN = {
+  key: "belum_dicatat",
+  header: "Belum dicatat",
+  align: "right",
+  render: (row) =>
+    row.belum_dicatat ? (
+      <b className="text-warning-text">{row.belum_dicatat}</b>
+    ) : (
+      row.belum_dicatat
+    ),
+};
+
 // Rekap kelas perwalian dan kelompok, dari backend
 const RECAP_COLUMNS = [
   {
@@ -80,17 +94,7 @@ const RECAP_COLUMNS = [
     render: (row) =>
       row.alpha ? <b className="text-danger-text">{row.alpha}</b> : row.alpha,
   },
-  {
-    key: "belum_dicatat",
-    header: "Belum dicatat",
-    align: "right",
-    render: (row) =>
-      row.belum_dicatat ? (
-        <b className="text-warning-text">{row.belum_dicatat}</b>
-      ) : (
-        row.belum_dicatat
-      ),
-  },
+  MISSING_COLUMN,
   {
     key: "persentase_keseluruhan",
     header: "Semua jadwal",
@@ -100,6 +104,67 @@ const RECAP_COLUMNS = [
         ? `${row.persentase_keseluruhan}% dari ${row.total_pertemuan}`
         : "-",
   },
+];
+
+// Jumlah hanya berarti bila ada peserta yang sudah dicatat
+const sessionCount = (key, header) => ({
+  key,
+  header,
+  align: "right",
+  render: (row) => (getRecordedCount(row) > 0 ? row[key] : "-"),
+});
+
+const SESSION_COLUMNS = [
+  {
+    key: "tanggal_efektif",
+    header: "Tanggal",
+    sortable: true,
+    render: (row) => (
+      <span className="min-w-0 lg:whitespace-nowrap">
+        <b className="block">
+          {formatDay(row.tanggal_efektif, {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          })}
+        </b>
+        <span className="block text-[13px] text-fg-muted">
+          {formatTime(row.waktu_mulai_efektif)} ·{" "}
+          {row.type_pertemuan === "ONLINE" ? "Online" : "Offline"}
+        </span>
+      </span>
+    ),
+  },
+  {
+    key: "topik",
+    header: "Sesi",
+    render: (row) => (
+      <span className="min-w-0">
+        <b className="block break-words">{row.topik?.trim() || "Tanpa topik"}</b>
+        <span className="block break-words text-[13px] text-fg-muted">
+          {[row.nama_mentor, row.nama_kelompok].filter(Boolean).join(" · ")}
+        </span>
+        {row.belum_dicatat > 0 && !row.mentor_check_in && (
+          <span className="block text-[13px] text-warning-text">Mentor tidak check-in</span>
+        )}
+      </span>
+    ),
+  },
+  {
+    key: "kehadiran_sesi",
+    header: "Hadir",
+    align: "right",
+    sortable: true,
+    render: (row) => {
+      const recorded = getRecordedCount(row);
+      return recorded > 0 ? `${row.hadir}/${recorded}` : "-";
+    },
+  },
+  sessionCount("izin", "Izin"),
+  sessionCount("sakit", "Sakit"),
+  sessionCount("alpha", "Alpha"),
+  MISSING_COLUMN,
 ];
 
 const EMAIL_COLUMNS = [
@@ -135,6 +200,11 @@ const TRYOUT_COLUMNS = [
   { key: "total_soal", header: "Total soal", align: "right" },
 ];
 
+const PARTICIPANT_EMPTY = {
+  title: "Belum ada peserta",
+  description: "Peserta aktif akan tampil di sini.",
+};
+
 const VIEWS = {
   list: { label: "Daftar peserta", columns: EMAIL_COLUMNS, rowKey: "id_peserta" },
   attendance: {
@@ -147,6 +217,15 @@ const VIEWS = {
     label: "Rekap kehadiran peserta",
     columns: [name, ...RECAP_COLUMNS],
     rowKey: "id_peserta",
+  },
+  sessions: {
+    label: "Kehadiran per sesi",
+    columns: SESSION_COLUMNS,
+    rowKey: "id_jadwal",
+    empty: {
+      title: "Belum ada sesi",
+      description: "Sesi tampil di sini setelah dimulai.",
+    },
   },
   materials: {
     label: "Progress materi peserta",
@@ -161,37 +240,34 @@ const VIEWS = {
 };
 
 // view: kunci VIEWS. Pasang key baru saat kelas, view, filter, atau pencarian berubah, supaya kembali ke halaman 1.
+// searchHint: saran bila pencarian tidak menemukan apa pun.
 // onSelect: nama bisa diklik; kosong = hanya teks.
 // rows sudah terurut menurut sort; disimpan di induk karena PDF memakai urutan yang sama.
 export default function ParticipantList({
   rows,
   view,
-  hasEmail,
+  searchHint,
   isSearching,
   sort,
   onSort,
   onSelect,
 }) {
   const [page, setPage] = useState(1);
+  const { label, columns, rowKey, empty = PARTICIPANT_EMPTY } = VIEWS[view];
 
   if (rows.length === 0) {
     return isSearching ? (
       <EmptyState
         title="Tidak ada yang cocok"
-        description={hasEmail ? "Coba nama atau email lain." : "Coba nama lain."}
+        description={searchHint}
       />
     ) : (
-      <EmptyState
-        title="Belum ada peserta"
-        description="Peserta aktif akan tampil di sini."
-      />
+      <EmptyState {...empty} />
     );
   }
 
   // Jumlah peserta bisa berkurang saat dimuat ulang
   const current = Math.min(page, Math.ceil(rows.length / PAGE_SIZE));
-
-  const { label, columns, rowKey } = VIEWS[view];
 
   function changeSort(key) {
     const isAscending = sort?.key === key && sort.direction === "asc";

@@ -1,5 +1,5 @@
 import { api } from "../../../shared/lib/api";
-import { getAttendance, getMaterialProgress, getParticipantDetail } from "./classService";
+import { getAttendance, getMaterialProgress, getParticipantDetail, getSessionRecap } from "./classService";
 
 jest.mock("../../../shared/lib/api", () => ({ api: jest.fn() }));
 
@@ -50,4 +50,14 @@ test("rincian peserta memakai alamat sesuai kelas, kelompok, dan tab", async () 
   expect(api).toHaveBeenLastCalledWith(
     "/tryout/tunggakan/monitoring?id_paketkelas=5&id_user=7"
   );
+});
+
+test("sesi kelompok memakai alamat kelompok dan filter bulan", async () => {
+  api.mockResolvedValue({ data: [], meta: { total_sesi: 0 } });
+
+  expect(await getSessionRecap({ id: "k9", groupId: 9, type: "group" }, "2026-10")).toEqual({
+    rows: [],
+    summary: { total_sesi: 0 },
+  });
+  expect(api).toHaveBeenLastCalledWith("/absensi/rekap/kelompok/9/sesi?bulan=2026-10");
 });
