@@ -8,6 +8,8 @@
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
+- [ ] Segera deploy FE ini: di versi yang masih tayang, Progress Materi & Tunggakan Tryout membalas 403 untuk mentor non-wali
+- [ ] Backend `api/auth.py` belum di-commit (2026-12-18): hanya contoh email & password login di Swagger; pastikan bukan akun asli sebelum commit, atau batalkan
 - [ ] Login: coba dengan akun asli (baru diuji dengan API tiruan)
 - [ ] Uji otomatis di browser: blokir semua host selain localhost, karena `.env` mengarah ke server luar; setelah uji dengan `REACT_APP_API_URL` tiruan, hapus `node_modules/.cache` (alamat tiruan ikut tersimpan)
 - [ ] Hari Ini: coba check-in/out dengan akun asli di HP (kamera & GPS butuh HTTPS)
@@ -17,7 +19,6 @@
 - [ ] Tukar & Pindah: coba dengan dua akun mentor asli dan jadwal uji (Terima langsung memindahkan jadwal)
 - [ ] Ditunda user 2026-12-17: check-out susulan. Server mencatat jam tombol ditekan, jadi sesi online yang terlambat check-out otomatis dibayar penuh (`q_payroll.py` `_hitung_sesi`); offline wajib di lokasi check-in
 - [ ] Kelas: coba dengan akun wali kelas asli (empat tab, rincian peserta, PDF) dan tema gelap; sekalian tinjau apakah tab Sesi terpakai (dipertahankan dulu, user 2026-12-18)
-- [ ] Segera deploy FE ini: di versi yang masih tayang, Progress Materi & Tunggakan Tryout membalas 403 untuk mentor non-wali
 - [ ] Deploy versi booster (manual oleh user, setelah backend); tukar jadwal & PDF booster belum diuji
 - [ ] Ditunda, hanya bila client minta: Rekap Kelas booster (backend belum ada)
 

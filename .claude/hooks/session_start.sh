@@ -7,5 +7,5 @@ if [ -f docs/PROGRESS.md ]; then
   awk '/^## Sekarang/{p=1;next} /^## /{p=0} p' docs/PROGRESS.md
 fi
 echo "== git status (ringkas) =="
-git status --short 2>/dev/null | head -30
+git status -sb 2>/dev/null | head -30
 exit 0
