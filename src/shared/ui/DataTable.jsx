@@ -1,11 +1,35 @@
+import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/react";
+
 import { cn } from "../lib/cn";
 
+const ARIA_SORT = { asc: "ascending", desc: "descending" };
+
+function SortButton({ column, direction, onSort }) {
+  const Icon = { asc: CaretUpIcon, desc: CaretDownIcon }[direction] ?? CaretUpDownIcon;
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(column.key)}
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap font-bold uppercase tracking-wide hover:text-fg",
+        direction && "text-fg"
+      )}
+    >
+      {column.header}
+      <Icon size={14} aria-hidden="true" />
+    </button>
+  );
+}
+
 /*
- * columns: [{ key, header, align?: "right", render?: (row) => node }]
+ * columns: [{ key, header, align?: "right", render?: (row) => node, sortable? }]
+ * Kolom sortable bisa diurutkan dari judulnya bila onSort dikirim.
+ * sort: { key, direction: "asc" | "desc" } | null. Pemanggil yang mengurutkan rows.
  * Di bawah 1024px tiap baris menjadi kartu. Role ditulis eksplisit karena
  * display selain table menghapus makna tabel bagi pembaca layar.
  */
-export default function DataTable({ label, columns, rows, rowKey }) {
+export default function DataTable({ label, columns, rows, rowKey, sort, onSort }) {
   return (
     <table
       role="table"
@@ -19,12 +43,21 @@ export default function DataTable({ label, columns, rows, rowKey }) {
               key={column.key}
               role="columnheader"
               scope="col"
+              aria-sort={sort?.key === column.key ? ARIA_SORT[sort.direction] : undefined}
               className={cn(
                 "border-b border-line px-4 py-3 text-[11.5px] font-bold uppercase tracking-wide text-fg-subtle",
                 column.align === "right" ? "text-right" : "text-left"
               )}
             >
-              {column.header}
+              {onSort && column.sortable ? (
+                <SortButton
+                  column={column}
+                  direction={sort?.key === column.key ? sort.direction : null}
+                  onSort={onSort}
+                />
+              ) : (
+                column.header
+              )}
             </th>
           ))}
         </tr>

@@ -3,13 +3,12 @@
 ## Sekarang
 - **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas; halaman dan struktur lama sudah habis. Kerja di branch `refactor/3-menu`, bukan `main`; commit lokal belum semuanya di-push (cek `git status -sb`).
 - Semua menu lulus uji browser dengan API tiruan setelah perapian (2026-12-18, laptop & HP); katalog `/ui` sudah memuat semua komponen `shared/ui`. Belum teruji dengan akun asli: Login, Hari Ini, Jadwal, Tukar & Pindah. Kelas: rekap kelompok sudah dicoba dengan akun mentor asli, tab wali kelas belum.
-- Backend data menu Kelas selesai di-commit (`api-ukai-syndrome` `18d9bff`), menunggu push & deploy oleh user.
-- Langkah persis berikutnya: setelah backend tayang, kerjakan "Perbaikan menu Kelas" di Todo mulai no. 1; lalu uji dengan akun asli dan deploy FE.
+- Backend data menu Kelas sudah di-push (`api-ukai-syndrome` `18d9bff`, 2026-12-18); sudah di-deploy (info user 2026-12-18). Perbaikan menu Kelas no. 1, pengurutan kolom, tautan tab di kartu perwalian, dan PDF tiga rekapan selesai, diuji dengan API tiruan; belum dicoba dengan akun wali kelas asli. Ketiga PDF dibuat FE (`recapPdf.js`); endpoint export backend tidak dipakai lagi.
+- Langkah persis berikutnya: kerjakan "Perbaikan menu Kelas" di Todo mulai no. 2; lalu uji dengan akun asli dan deploy FE.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
 - [ ] **Perbaikan menu Kelas** (data: `API.md` bagian E; usulan urutan, tampilannya dikonfirmasi ke user per langkah):
-  1. Rekap kehadiran: kolom Belum dicatat, nama kelompok (tandai yang belum punya), pilihan Semua/Online/Offline, filter kelompok
   2. Rincian peserta (klik nama): sesi yang tidak dihadiri, materi belum dibuka, tryout belum selesai, kontak
   3. Daftar sesi kelas & kelompok: jumlah hadir/izin/sakit/alpha, tandai yang belum dicatat
   4. Progress Materi & Tunggakan Tryout: kontak, terakhir aktif, pesan "belum ada materi", tanda tryout sudah berakhir

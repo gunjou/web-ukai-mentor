@@ -25,9 +25,6 @@ export async function api(endpoint, options = {}) {
     });
   }
 
-  // Download file (mis. PDF); error tetap dibaca sebagai JSON di bawah
-  if (response.ok && options.responseType === "blob") return response.blob();
-
   const data = await response.json().catch(() => null);
   const message = data?.message || data?.msg;
 

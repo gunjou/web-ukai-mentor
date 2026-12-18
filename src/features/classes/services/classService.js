@@ -1,7 +1,7 @@
 import { getClassAttendanceRecap } from "../../../shared/services/attendanceService";
 import { getClassParticipants } from "./participantService";
 import { api } from "../../../shared/lib/api";
-import { addEmails, summarizeMaterials } from "../utils/classes";
+import { summarizeMaterials } from "../utils/classes";
 
 const MATERIAL_PAGE_SIZE = 100; // batas tertinggi dari backend
 
@@ -16,7 +16,7 @@ export function getGroupRecap({ groupId }, month) {
  * summary null = daftar peserta saja: % kehadiran kelas hanya untuk wali kelas.
  */
 export async function getAttendance(classItem, month) {
-  const { id, type, isHomeroom, isTaught } = classItem;
+  const { id, type, isHomeroom } = classItem;
 
   if (type === "group") {
     const { data, meta } = await getGroupRecap(classItem, month);
@@ -24,12 +24,8 @@ export async function getAttendance(classItem, month) {
   }
   if (!isHomeroom) return { rows: await getClassParticipants(id), summary: null };
 
-  const [recap, participants] = await Promise.all([
-    getClassAttendanceRecap(id, month),
-    // Hanya pelengkap email; backend membatasinya ke kelas yang diampu
-    isTaught ? getClassParticipants(id).catch(() => []) : [],
-  ]);
-  return { rows: addEmails(recap.data, participants), summary: recap.meta };
+  const { data, meta } = await getClassAttendanceRecap(id, month);
+  return { rows: data, summary: meta };
 }
 
 export async function getMaterialProgress({ id }) {

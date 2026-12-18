@@ -5,6 +5,7 @@ import {
   getMaterialProgress,
   getTryoutArrears,
 } from "../services/classService";
+import { getGroupOptions } from "../utils/classes";
 
 const LOADERS = {
   attendance: getAttendance,
@@ -14,7 +15,7 @@ const LOADERS = {
 
 // view: kunci LOADERS. month hanya berlaku untuk attendance.
 export default function useParticipantList(classItem, view, month) {
-  // { key, rows, summary }
+  // { key, view, rows, summary }
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const latest = useRef(0);
@@ -25,7 +26,7 @@ export default function useParticipantList(classItem, view, month) {
     setError("");
     try {
       const data = await LOADERS[view](classItem, month);
-      if (request === latest.current) setResult({ key, ...data });
+      if (request === latest.current) setResult({ key, view, ...data });
     } catch (err) {
       if (request === latest.current) {
         setError(`Peserta gagal dimuat. ${err.message}`);
@@ -40,11 +41,15 @@ export default function useParticipantList(classItem, view, month) {
   }, [load]);
 
   const ready = result?.key === key;
+  // Tetap ada saat berganti bulan, supaya filternya tidak hilang
+  const recap =
+    view === "attendance" && result?.view === view && result.summary ? result : null;
   return {
     rows: ready ? result.rows : [],
     summary: ready ? result.summary : null,
-    // Tetap ada saat berganti bulan, supaya filternya tidak hilang
-    months: (view === "attendance" && result?.summary?.daftar_bulan) || [],
+    hasRecap: recap !== null,
+    months: recap?.summary.daftar_bulan ?? [],
+    groups: recap ? getGroupOptions(recap.rows) : [],
     ready,
     error,
     reload: load,

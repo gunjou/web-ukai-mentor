@@ -43,21 +43,7 @@ export function deleteParticipantAttendance(idAbsensi) {
 }
 
 // Rekap kehadiran peserta satu kelas (wali kelas). month: "YYYY-MM", kosong = keseluruhan.
-function recapPath(idPaketKelas, month, suffix = "") {
-  const query = month ? `?${new URLSearchParams({ bulan: month })}` : "";
-  return `/absensi/rekap/kelas/${idPaketKelas}${suffix}${query}`;
-}
-
 export function getClassAttendanceRecap(idPaketKelas, month) {
-  return api(recapPath(idPaketKelas, month));
-}
-
-export async function downloadClassAttendanceRecapPdf(idPaketKelas, month, filename) {
-  const blob = await api(recapPath(idPaketKelas, month, "/export"), { responseType: "blob" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
+  const query = month ? `?${new URLSearchParams({ bulan: month })}` : "";
+  return api(`/absensi/rekap/kelas/${idPaketKelas}${query}`);
 }

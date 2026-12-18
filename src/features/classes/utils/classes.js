@@ -13,7 +13,6 @@ export function mergeClasses(taught, homeroom) {
     name: item.nama_kelas,
     batch: taughtById.get(item.id_paketkelas)?.nama_batch ?? "",
     isHomeroom: homeroomIds.has(item.id_paketkelas),
-    isTaught: taughtById.has(item.id_paketkelas),
     type: item.id_booster ? "booster" : "class",
     // Hanya booster yang jumlahnya ikut dikirim di daftar
     total: item.jumlah_peserta ?? null,
@@ -34,7 +33,6 @@ export function getStudyGroups(sessions) {
         name: item.nama_kelompok,
         batch: "",
         isHomeroom: false,
-        isTaught: true,
         type: "group",
         total: null,
         groupId: item.id_kelompok,
@@ -44,6 +42,13 @@ export function getStudyGroups(sessions) {
     a.name.localeCompare(b.name, "id", { numeric: true })
   );
 }
+
+// Data kelas perwalian, khusus wali kelas; backend menolak mentor lain (403). short: untuk HP
+export const HOMEROOM_TABS = [
+  { value: "attendance", label: "Kehadiran", short: "Kehadiran" },
+  { value: "materials", label: "Progress Materi", short: "Materi" },
+  { value: "tryouts", label: "Tunggakan Tryout", short: "Tryout" },
+];
 
 export const LOW_RATE = 60;
 
@@ -151,12 +156,39 @@ export function summarizeMaterials(rows) {
   };
 }
 
-// Rekap kelas dari backend tidak memuat email
-export function addEmails(recap, participants) {
-  const emails = new Map(
-    participants.map((item) => [item.id_peserta, item.email])
-  );
-  return recap.map((row) => ({ ...row, email: emails.get(row.id_peserta) }));
+const NO_GROUP = "none";
+
+const getGroupKey = (row) => (row.id_kelompok ? String(row.id_kelompok) : NO_GROUP);
+
+// Pilihan filter kelompok dari isi rekap; "Belum punya kelompok" di akhir.
+export function getGroupOptions(rows) {
+  const names = new Map(rows.map((row) => [getGroupKey(row), row.nama_kelompok]));
+  const hasNoGroup = names.delete(NO_GROUP);
+  return [
+    ...[...names]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, "id", { numeric: true })),
+    ...(hasNoGroup ? [{ value: NO_GROUP, label: "Belum punya kelompok" }] : []),
+  ];
+}
+
+// type: "" | "online" | "offline", hitungan baris diganti hitungan tipe itu. group "" = semua.
+export function filterRecap(rows, { type, group }) {
+  return rows
+    .filter((row) => !group || getGroupKey(row) === group)
+    .map((row) => (type ? { ...row, ...row[type] } : row));
+}
+
+// Rumusnya sama dengan ringkasan rekap di backend
+export function summarizeAttendance(rows) {
+  const sum = (key) => rows.reduce((total, row) => total + row[key], 0);
+  const percent = (total) =>
+    total ? Math.round((sum("hadir") * 10000) / total) / 100 : 0;
+
+  return {
+    rate: percent(sum("terlaksana")),
+    overall: percent(sum("total_pertemuan")),
+  };
 }
 
 export function searchParticipants(rows, search) {
@@ -166,12 +198,37 @@ export function searchParticipants(rows, search) {
   );
 }
 
+// Nilai kosong (null) selalu di akhir, ke arah mana pun diurutkan
+export function sortRows(rows, getValue, direction) {
+  const sign = direction === "desc" ? -1 : 1;
+  return [...rows].sort((rowA, rowB) => {
+    const a = getValue(rowA) ?? null;
+    const b = getValue(rowB) ?? null;
+    if (a === null || b === null) return (a === null) - (b === null);
+    const order = typeof a === "string" ? a.localeCompare(b, "id") : a - b;
+    return order * sign;
+  });
+}
+
+const SORT_VALUES = {
+  nama: (row) => row.nama,
+  persentase_hadir: (row, type) => {
+    const counts = type ? row[type] : row;
+    return counts?.terlaksana ? counts.persentase_hadir : null;
+  },
+  progress_percentage: (row) => row.progress_percentage,
+};
+
+/*
+ * Urutan yang sama untuk tabel dan PDF. sort: { key, direction } | null, key = kunci SORT_VALUES.
+ * type: lihat filterRecap; kehadiran diurutkan menurut tipe yang sedang tampil.
+ */
+export function sortParticipants(rows, sort, type) {
+  if (!sort) return rows;
+  return sortRows(rows, (row) => SORT_VALUES[sort.key](row, type), sort.direction);
+}
+
 export function getRateTone(rate) {
   if (rate >= 80) return "success";
   return rate >= LOW_RATE ? "warning" : "danger";
-}
-
-export function getRecapFilename(className, month) {
-  const slug = className.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-  return `rekap_kehadiran_${slug}_${month || "all"}.pdf`;
 }

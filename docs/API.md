@@ -42,7 +42,7 @@ Swagger: `<REACT_APP_API_URL>/docs`. Bila dokumen ini beda dengan kode backend, 
 | `GET /absensi/peserta/jadwal/:id_jadwal` | – (hanya jadwal sendiri) | Hari Ini, Jadwal, Kelas (anggota kelompok) |
 | `POST /absensi/peserta` | `id_jadwal, id_peserta, status_kehadiran` HADIR/IZIN/SAKIT/ALPHA | Hari Ini, Jadwal |
 | `PATCH` · `DELETE /absensi/peserta/:id` | PATCH: `status_kehadiran` | Hari Ini, Jadwal |
-| `GET /absensi/rekap/kelas/:id` · `/export` | `bulan?`; export = PDF | Kelas (khusus wali kelas) |
+| `GET /absensi/rekap/kelas/:id` · `/export` | `bulan?`; export = PDF | Kelas (khusus wali kelas); export tidak dipakai lagi sejak 2026-12-18, PDF dibuat FE |
 | **Kelas, peserta, monitoring** | | |
 | `GET /paket-kelas/mentor` | – | Pilihan kelas |
 | `GET /absensi/kelas/peserta` | `id_paketkelas` | Kelas |
@@ -87,7 +87,7 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 2. **Progress materi & tunggakan tryout khusus wali kelas** (keputusan user 2026-12-17): `GET /materi/progress/monitoring` dan `GET /tryout/tunggakan/monitoring` menerima admin dan wali kelas kelas itu; mentor lain 403. `/tryout/tunggakan/monitoring/booster` tidak berubah.
    - Progress materi dibatasi 20 peserta per halaman, maksimal `limit=100`; FE memuat semua halaman (`getMaterialProgress`).
 
-## E. Data menu Kelas (backend 2026-12-18, belum di-deploy; FE belum memakainya)
+## E. Data menu Kelas (backend 2026-12-18, sudah di-deploy; FE baru memakai no. 1)
 Semua `?bulan=YYYY-MM` opsional. Akses kelas = wali kelas, kelompok = mentor yang punya jadwal di sana; selain itu 404.
 1. **`/absensi/rekap/kelas/:id`** (+ `/export`) dan **`/absensi/rekap/kelompok/:id`**: tambahan per peserta `email`, `id_kelompok`, `nama_kelompok` (null = belum punya kelompok), dan `belum_dicatat` (juga di `online`/`offline`).
    - Tanpa catatan: mentor check-in → Alpha; mentor tidak check-in → `belum_dicatat`, di luar `terlaksana` dan `persentase_hadir`.

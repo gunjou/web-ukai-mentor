@@ -11,6 +11,7 @@ const PAGE_SIZE = 20;
 const name = {
   key: "nama",
   header: "Peserta",
+  sortable: true,
   render: (row) => (
     <span className="min-w-0">
       <b className="block break-words">{row.nama || "-"}</b>
@@ -21,22 +22,31 @@ const name = {
   ),
 };
 
-// Hadir dari sesi terlaksana per tipe pertemuan
-const typeColumn = (key, header) => ({
-  key,
-  header,
-  align: "right",
-  render: ({ [key]: value }) =>
-    value?.total_pertemuan ? `${value.hadir}/${value.terlaksana}` : "-",
-});
+const nameWithGroup = {
+  ...name,
+  render: (row) => (
+    <span className="min-w-0">
+      {name.render(row)}
+      {row.id_kelompok ? (
+        <span className="block break-words text-[13px] text-fg-muted">
+          {row.nama_kelompok}
+        </span>
+      ) : (
+        <span className="mt-1 block">
+          <Badge>Belum punya kelompok</Badge>
+        </span>
+      )}
+    </span>
+  ),
+};
 
 // Rekap kelas perwalian dan kelompok, dari backend
 const RECAP_COLUMNS = [
-  name,
   {
     key: "persentase_hadir",
     header: "Kehadiran",
     align: "right",
+    sortable: true,
     render: (row) =>
       row.terlaksana ? (
         <Badge tone={getRateTone(row.persentase_hadir)}>{row.persentase_hadir}%</Badge>
@@ -59,8 +69,17 @@ const RECAP_COLUMNS = [
     render: (row) =>
       row.alpha ? <b className="text-danger-text">{row.alpha}</b> : row.alpha,
   },
-  typeColumn("online", "Online"),
-  typeColumn("offline", "Offline"),
+  {
+    key: "belum_dicatat",
+    header: "Belum dicatat",
+    align: "right",
+    render: (row) =>
+      row.belum_dicatat ? (
+        <b className="text-warning-text">{row.belum_dicatat}</b>
+      ) : (
+        row.belum_dicatat
+      ),
+  },
   {
     key: "persentase_keseluruhan",
     header: "Semua jadwal",
@@ -85,6 +104,7 @@ const percent = {
   key: "progress_percentage",
   header: "Progress",
   align: "right",
+  sortable: true,
   render: (row) => <b>{row.progress_percentage}%</b>,
 };
 
@@ -108,7 +128,13 @@ const VIEWS = {
   list: { label: "Daftar peserta", columns: EMAIL_COLUMNS, rowKey: "id_peserta" },
   attendance: {
     label: "Rekap kehadiran peserta",
-    columns: RECAP_COLUMNS,
+    columns: [nameWithGroup, ...RECAP_COLUMNS],
+    rowKey: "id_peserta",
+  },
+  // Satu kelompok: nama kelompoknya sama di semua baris
+  groupAttendance: {
+    label: "Rekap kehadiran peserta",
+    columns: [name, ...RECAP_COLUMNS],
     rowKey: "id_peserta",
   },
   materials: {
@@ -123,8 +149,16 @@ const VIEWS = {
   },
 };
 
-// view: kunci VIEWS. Pasang key baru saat kelas, view, bulan, atau pencarian berubah, supaya kembali ke halaman 1.
-export default function ParticipantList({ rows, view, hasEmail, isSearching }) {
+// view: kunci VIEWS. Pasang key baru saat kelas, view, filter, atau pencarian berubah, supaya kembali ke halaman 1.
+// rows sudah terurut menurut sort; disimpan di induk karena PDF memakai urutan yang sama.
+export default function ParticipantList({
+  rows,
+  view,
+  hasEmail,
+  isSearching,
+  sort,
+  onSort,
+}) {
   const [page, setPage] = useState(1);
 
   if (rows.length === 0) {
@@ -146,6 +180,12 @@ export default function ParticipantList({ rows, view, hasEmail, isSearching }) {
 
   const { label, columns, rowKey } = VIEWS[view];
 
+  function changeSort(key) {
+    const isAscending = sort?.key === key && sort.direction === "asc";
+    onSort({ key, direction: isAscending ? "desc" : "asc" });
+    setPage(1);
+  }
+
   return (
     <>
       <div className="overflow-x-auto px-4 pb-4 lg:px-2">
@@ -154,6 +194,8 @@ export default function ParticipantList({ rows, view, hasEmail, isSearching }) {
           columns={columns}
           rows={rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
           rowKey={rowKey}
+          sort={sort}
+          onSort={changeSort}
         />
       </div>
       {rows.length > PAGE_SIZE && (

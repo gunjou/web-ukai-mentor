@@ -1,37 +1,59 @@
 import { useState } from "react";
 import { ArrowLeftIcon, FilePdfIcon } from "@phosphor-icons/react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
+import { useAuth } from "../../../shared/context/AuthContext";
 import { useToast } from "../../../shared/context/ToastContext";
-import { downloadClassAttendanceRecapPdf } from "../../../shared/services/attendanceService";
 import { formatDate } from "../../../shared/lib/week";
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
 import FilterSelect from "../../../shared/ui/FilterSelect";
 import PageHero from "../../../shared/ui/PageHero";
 import SearchInput from "../../../shared/ui/SearchInput";
+import Segmented from "../../../shared/ui/Segmented";
 import Skeleton from "../../../shared/ui/Skeleton";
 import Tabs from "../../../shared/ui/Tabs";
 import useParticipantList from "../hooks/useParticipantList";
-import { getRecapFilename, searchParticipants } from "../utils/classes";
+import {
+  HOMEROOM_TABS,
+  filterRecap,
+  searchParticipants,
+  sortParticipants,
+  summarizeAttendance,
+} from "../utils/classes";
+import { exportRecapPdf } from "../utils/recapPdf";
 import ParticipantList from "./ParticipantList";
 
-// Khusus wali kelas; backend menolak mentor lain (403)
-const TABS = [
-  { value: "attendance", label: "Kehadiran" },
-  { value: "materials", label: "Progress Materi" },
-  { value: "tryouts", label: "Tunggakan Tryout" },
+const TABS = HOMEROOM_TABS.map(({ value, label, short }) => ({
+  value,
+  label: (
+    <>
+      <span className="sm:hidden">{short}</span>
+      <span className="hidden sm:inline">{label}</span>
+    </>
+  ),
+}));
+
+const TYPES = [
+  { value: "", label: "Semua" },
+  { value: "online", label: "Online" },
+  { value: "offline", label: "Offline" },
 ];
+
+function formatMonth(month) {
+  return formatDate(new Date(`${month}-01`), { month: "long", year: "numeric" });
+}
 
 function Summary({ view, summary, rows }) {
   if (view === "attendance") {
     if (!rows.some((row) => row.terlaksana > 0)) return " · belum ada sesi terlaksana";
+    const { rate, overall } = summarizeAttendance(rows);
     return (
       <>
         {" · kehadiran "}
-        <b className="text-fg">{summary.persentase_hadir_kelas}%</b>
+        <b className="text-fg">{rate}%</b>
         {" dari sesi terlaksana, "}
-        {summary.persentase_keseluruhan_kelas}% dari semua jadwal
+        {overall}% dari semua jadwal
       </>
     );
   }
@@ -50,31 +72,46 @@ function Summary({ view, summary, rows }) {
 
 export default function ClassDetail({ classItem }) {
   const toast = useToast();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [view, setView] = useState("attendance");
+  // Tab ada di alamat (?tab=) supaya bisa ditautkan dan tidak hilang saat dimuat ulang
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab");
+  const view =
+    classItem.isHomeroom && HOMEROOM_TABS.some((item) => item.value === tab)
+      ? tab
+      : "attendance";
   const [month, setMonth] = useState("");
+  const [type, setType] = useState("");
+  const [group, setGroup] = useState("");
+  const [sort, setSort] = useState(null);
   const [search, setSearch] = useState("");
-  const [exporting, setExporting] = useState(false);
-  const { rows, summary, months, ready, error, reload } = useParticipantList(
-    classItem,
-    view,
-    month
-  );
+  const { rows, summary, hasRecap, months, groups, ready, error, reload } =
+    useParticipantList(classItem, view, month);
+
+  // Kelompok terpilih bisa hilang setelah data dimuat ulang
+  const activeGroup = groups.some((item) => item.value === group) ? group : "";
+  const sorted = sortParticipants(rows, sort, type);
+  const shown = hasRecap ? filterRecap(sorted, { type, group: activeGroup }) : sorted;
+  const listView = classItem.type === "group" ? "groupAttendance" : view;
 
   const hasEmail = view === "attendance";
 
-  async function exportPdf() {
-    setExporting(true);
+  // Urutannya sama dengan tabel, tetapi selalu seluruh kelas: pencarian dan filter selain bulan tidak ikut
+  function exportPdf() {
     try {
-      await downloadClassAttendanceRecapPdf(
-        classItem.id,
-        month,
-        getRecapFilename(classItem.name, month)
-      );
+      exportRecapPdf({
+        view,
+        className: classItem.name,
+        batch: classItem.batch,
+        homeroomTeacher: user?.nama,
+        period: month && formatMonth(month),
+        rows: sorted,
+        summary: view === "attendance" ? summarizeAttendance(rows) : summary,
+      });
     } catch (err) {
-      toast.error(`PDF gagal diunduh. ${err.message}`);
+      toast.error(`PDF gagal dibuat. ${err.message}`);
     }
-    setExporting(false);
   }
 
   const content = (
@@ -85,17 +122,28 @@ export default function ClassDetail({ classItem }) {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
+        {hasRecap && (
+          <Segmented
+            label="Tipe pertemuan"
+            options={TYPES}
+            value={type}
+            onChange={setType}
+          />
+        )}
+        {classItem.isHomeroom && groups.length > 1 && (
+          <FilterSelect
+            label="Kelompok"
+            allLabel="Semua kelompok"
+            options={groups}
+            value={activeGroup}
+            onChange={setGroup}
+          />
+        )}
         {months.length > 0 && (
           <FilterSelect
             label="Bulan"
             allLabel="Semua bulan"
-            options={months.map((value) => ({
-              value,
-              label: formatDate(new Date(`${value}-01`), {
-                month: "long",
-                year: "numeric",
-              }),
-            }))}
+            options={months.map((value) => ({ value, label: formatMonth(value) }))}
             value={month}
             onChange={setMonth}
           />
@@ -117,11 +165,13 @@ export default function ClassDetail({ classItem }) {
       )}
       {ready && (
         <ParticipantList
-          key={`${view}|${month}|${search}`}
-          rows={searchParticipants(rows, search)}
-          view={summary ? view : "list"}
+          key={`${view}|${month}|${type}|${activeGroup}|${search}`}
+          rows={searchParticipants(shown, search)}
+          view={summary ? listView : "list"}
           hasEmail={hasEmail}
           isSearching={search.trim() !== ""}
+          sort={sort}
+          onSort={setSort}
         />
       )}
       {!ready && !error && (
@@ -136,43 +186,40 @@ export default function ClassDetail({ classItem }) {
 
   return (
     <>
-      <PageHero
-        title="Kelas"
-        action={
-          classItem.isHomeroom && view === "attendance" && (
-            <Button
-              icon={FilePdfIcon}
-              onClick={exportPdf}
-              loading={exporting}
-              disabled={rows.length === 0}
-            >
-              Unduh Rekap PDF
-            </Button>
-          )
-        }
-      />
+      <PageHero title="Kelas" />
       <section
         aria-labelledby="class-name"
         className="overflow-hidden rounded-2xl border border-line bg-card"
       >
         <div className="px-5 pt-4">
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={ArrowLeftIcon}
-            className="-ml-3"
-            onClick={() => navigate("/classes")}
-          >
-            Semua Kelas
-          </Button>
+          <div className="flex items-center justify-between gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={ArrowLeftIcon}
+              className="-ml-3"
+              onClick={() => navigate("/classes")}
+            >
+              Semua Kelas
+            </Button>
+            {classItem.isHomeroom && (
+              <Button
+                icon={FilePdfIcon}
+                onClick={exportPdf}
+                disabled={rows.length === 0}
+              >
+                Unduh Rekap PDF
+              </Button>
+            )}
+          </div>
           <h2 id="class-name" className="mt-1 break-words text-base font-bold">
             {classItem.name}
           </h2>
           {/* Tinggi tetap supaya tab tidak bergeser saat memuat */}
           <p className="mt-1 min-h-5 text-sm tabular-nums text-fg-muted">
-            {ready && `${rows.length} peserta`}
-            {summary && rows.length > 0 && (
-              <Summary view={view} summary={summary} rows={rows} />
+            {ready && `${shown.length} peserta`}
+            {summary && shown.length > 0 && (
+              <Summary view={view} summary={summary} rows={shown} />
             )}
           </p>
         </div>
@@ -182,7 +229,7 @@ export default function ClassDetail({ classItem }) {
             label="Data kelas"
             tabs={TABS}
             value={view}
-            onChange={setView}
+            onChange={(value) => setParams({ tab: value }, { replace: true })}
             listClassName="mt-2 px-5"
           >
             {content}

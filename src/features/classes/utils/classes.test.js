@@ -1,11 +1,14 @@
 import {
-  addEmails,
+  filterRecap,
+  getGroupOptions,
   getRateTone,
-  getRecapFilename,
   getSections,
   getStudyGroups,
   mergeClasses,
   searchParticipants,
+  sortParticipants,
+  sortRows,
+  summarizeAttendance,
   summarizeRecap,
   summarizeSessions,
 } from "./classes";
@@ -24,8 +27,8 @@ test("kelas perwalian di depan, tidak dobel, booster tetap ada", () => {
   );
 
   expect(classes).toMatchObject([
-    { id: "2", batch: "Batch 1", isHomeroom: true, isTaught: true },
-    { id: "3", batch: "", isHomeroom: true, isTaught: false },
+    { id: "2", batch: "Batch 1", isHomeroom: true },
+    { id: "3", batch: "", isHomeroom: true },
     { id: "1", isHomeroom: false, type: "class", total: null },
     { id: "b1", isHomeroom: false, type: "booster", total: 0 },
   ]);
@@ -124,25 +127,85 @@ test("pencarian dan halaman per tab", () => {
 });
 
 test("email ditambahkan ke rekap dan ikut dicari", () => {
-  const rows = addEmails(
-    [
-      { id_peserta: 1, nama: "Ani" },
-      { id_peserta: 2, nama: null },
-    ],
-    [{ id_peserta: 1, email: "satu@contoh.id" }]
-  );
+  const rows = [
+    { id_peserta: 1, nama: "Ani", email: "satu@contoh.id" },
+    { id_peserta: 2, nama: null },
+  ];
 
   expect(searchParticipants(rows, " SATU@ ")).toEqual([rows[0]]);
   expect(searchParticipants(rows, "")).toHaveLength(2);
   expect(searchParticipants(rows, "undefined")).toHaveLength(0);
 });
 
-test("batas warna persentase dan nama file PDF", () => {
+test("rekap disaring per kelompok dan tipe, ringkasannya dihitung ulang", () => {
+  const count = (hadir, terlaksana, total_pertemuan) => ({
+    hadir,
+    terlaksana,
+    total_pertemuan,
+  });
+  const rows = [
+    { id_peserta: 1, id_kelompok: 10, nama_kelompok: "Kelompok 10", ...count(3, 4, 6), online: count(1, 2, 3), offline: count(2, 2, 3) },
+    { id_peserta: 2, id_kelompok: null, nama_kelompok: null, ...count(0, 2, 3), online: count(0, 2, 3), offline: count(0, 0, 0) },
+    { id_peserta: 3, id_kelompok: 2, nama_kelompok: "Kelompok 2", ...count(1, 1, 1), online: count(0, 0, 0), offline: count(1, 1, 1) },
+  ];
+
+  expect(getGroupOptions(rows).map((item) => item.label)).toEqual([
+    "Kelompok 2",
+    "Kelompok 10",
+    "Belum punya kelompok",
+  ]);
+  expect(filterRecap(rows, { type: "", group: "" })).toEqual(rows);
+  expect(summarizeAttendance(rows)).toEqual({ rate: 57.14, overall: 40 });
+
+  const online = filterRecap(rows, { type: "online", group: "10" });
+  expect(online).toHaveLength(1);
+  expect(online[0]).toMatchObject({ id_peserta: 1, ...count(1, 2, 3) });
+
+  const noGroup = filterRecap(rows, { type: "offline", group: "none" });
+  expect(noGroup.map((row) => row.id_peserta)).toEqual([2]);
+  expect(summarizeAttendance(noGroup)).toEqual({ rate: 0, overall: 0 });
+});
+
+test("urutan dua arah, nilai kosong tetap di akhir", () => {
+  const rows = [
+    { nama: "budi", rate: null },
+    { nama: "Citra", rate: 100 },
+    { nama: null, rate: 0 },
+    { nama: "Ani", rate: 50 },
+  ];
+  const names = (direction) =>
+    sortRows(rows, (row) => row.nama, direction).map((row) => row.nama);
+  const rates = (direction) =>
+    sortRows(rows, (row) => row.rate, direction).map((row) => row.rate);
+
+  expect(names("asc")).toEqual(["Ani", "budi", "Citra", null]);
+  expect(names("desc")).toEqual(["Citra", "budi", "Ani", null]);
+  expect(rates("asc")).toEqual([0, 50, 100, null]);
+  expect(rates("desc")).toEqual([100, 50, 0, null]);
+});
+
+test("kehadiran diurutkan menurut tipe yang tampil, kunci tab lain diabaikan", () => {
+  const row = (id_peserta, all, online) => ({
+    id_peserta,
+    terlaksana: 2,
+    persentase_hadir: all,
+    online: { terlaksana: online === null ? 0 : 1, persentase_hadir: online ?? 0 },
+  });
+  const rows = [row(1, 50, 100), row(2, 100, null), row(3, 75, 50)];
+  const ids = (key, type) =>
+    sortParticipants(rows, { key, direction: "asc" }, type).map((item) => item.id_peserta);
+
+  expect(sortParticipants(rows, null, "")).toBe(rows);
+  expect(ids("persentase_hadir", "")).toEqual([1, 3, 2]);
+  expect(ids("persentase_hadir", "online")).toEqual([3, 1, 2]);
+  expect(ids("progress_percentage", "")).toEqual([1, 2, 3]);
+});
+
+test("batas warna persentase", () => {
   expect([80, 79.99, 60, 59.99].map(getRateTone)).toEqual([
     "success",
     "warning",
     "warning",
     "danger",
   ]);
-  expect(getRecapFilename("Kelas A/1", "")).toBe("rekap_kehadiran_kelas_a_1_all.pdf");
 });

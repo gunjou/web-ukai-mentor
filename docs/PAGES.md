@@ -65,9 +65,12 @@ Sudah versi baru.
 ### Kelas
 Sudah versi baru. Gambaran umum dulu, rincian setelah dipilih (permintaan user 2026-12-17).
 - Tab Kelas (bawaan) / Kelompok / Booster di samping pencarian (nama atau batch). Per halaman: 4 kelas perwalian, 6 untuk yang lain. Ringkasan hanya dimuat untuk kartu yang tampil.
-- Kelas perwalian: cincin % kehadiran, sebaran peserta (batas 60% dan 80%), 3 peserta terendah. Kartu lain: jumlah peserta dan sesi mentor berikutnya. Semua booster aktif tampil, bukan hanya yang diajar.
+- Kelas perwalian: cincin % kehadiran, sebaran peserta (batas 60% dan 80%), 3 peserta terendah, dan tautan langsung ke tiap tab (`?tab=`) supaya progress materi & tunggakan tryout terlihat dari luar (permintaan user 2026-12-18). Kartu lain: jumlah peserta dan sesi mentor berikutnya. Semua booster aktif tampil, bukan hanya yang diajar.
 - Kelompok diambil dari jadwal mentor sendiri dan rinciannya dari rekap kelompok (semua sesi, termasuk mentor lain; filter bulan, tanpa PDF), karena API kelompok khusus admin; tanpa batch.
-- Rincian: nama & email. Kelas perwalian punya tab Kehadiran (rekap semua sesi, filter bulan, PDF), Progress Materi, dan Tunggakan Tryout.
+- Rekap kehadiran (kelas perwalian & kelompok): pilihan Semua/Online/Offline mengganti hitungan tabel dan ringkasan; filter kelompok hanya di kelas perwalian. "Belum dicatat" tidak mengurangi % Kehadiran.
+- Unduh Rekap PDF: satu tombol di kanan atas isi kelas perwalian, bukan di judul halaman, mengikuti tab aktif. Ketiganya dibuat FE (`recapPdf.js`), gaya slip payroll backend; memuat No. HP, dan email kecil di bawah nama. Urutan baris sama dengan web (`sortParticipants`), tetapi selalu seluruh kelas: hanya bulan yang ikut, bukan pencarian, Online/Offline, atau kelompok (permintaan user 2026-12-18).
+- Judul kolom Peserta, Kehadiran, dan Progress bisa diklik untuk mengurutkan, hanya di ≥ 1024px; yang belum punya sesi terlaksana selalu di akhir (permintaan user 2026-12-18).
+- Rincian: nama & email. Kelas perwalian punya tab Kehadiran (rekap semua sesi, filter bulan), Progress Materi, dan Tunggakan Tryout.
 
 **Wajib dijaga**: % kehadiran kelas, progress materi, dan tunggakan tryout hanya untuk wali kelas (keputusan user 2026-12-17).
 
