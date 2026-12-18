@@ -105,7 +105,7 @@ Angka, jam, dan tanggal memakai `tabular-nums`.
 - **Badge**: latar `*-50` + teks & garis senada. Kehadiran: HADIR `success`, IZIN `warning`, SAKIT `info`, ALPHA `danger`, belum absen `neutral`.
 - **Kartu jadwal**: blok tanggal kiri (hari, tanggal besar, bulan) dipisah garis putus-putus; kanan jam besar, badge tipe (ONLINE `info`, OFFLINE `brand`), mentor, chip kelas (maksimal 6, lalu "+N lainnya" untuk membuka dan "Ringkas" untuk menutup). Terpilih/tujuan = nada kuning lembut.
 - **Modal**: kotak ikon 48px `accent-50` + eyebrow (konteks) + judul (aksi) + 1 kalimat keterangan. Isi scroll di dalam. Footer kanan: Batal, lalu aksi utama; hanya info → "Tutup". Esc/klik latar menutup, kecuali sedang menyimpan. Lebar: `sm` konfirmasi, `md` form pendek, `lg` form dengan daftar, `xl` detail.
-- **Lapisan**: modal, konfirmasi, dan laci memakai `<dialog>` (selalu teratas, tanpa z-index); dropdown & pratinjau 80, toast 100 (sementara 10000, di atas modal lama). Error saat modal terbuka tampil sebagai alert di dalam modal, karena toast tertutup modal.
+- **Lapisan**: modal, konfirmasi, dan laci memakai `<dialog>` (selalu teratas, tanpa z-index); dropdown & pratinjau 80, toast memakai `popover` (di atas modal), letaknya di bawah tombol header supaya menu & akun tetap bisa ditekan. Error saat modal terbuka tampil sebagai alert di dalam modal, karena toast tertutup modal.
 - **Memuat**: skeleton berbentuk isi; spinner hanya di tombol. **Kosong**: apa yang terjadi + saran. **Gagal**: alert + "Coba Lagi".
 - **Konfirmasi & toast**: buatan sendiri dengan gaya di atas, bukan `window.confirm`/`alert`.
 - Animasi singkat dan mati bila `prefers-reduced-motion`.

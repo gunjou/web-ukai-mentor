@@ -1,13 +1,9 @@
 # Progres — web-ukai-mentor
 
 ## Sekarang
-- Tahap: **refactor 9 menu → 4** (`docs/SCOPE.md`) dengan struktur per fitur (`CLAUDE.md` Arsitektur). Login selesai & disetujui user (`src/features/auth`), jadi contoh struktur untuk fitur berikutnya. Kerja di branch `refactor/3-menu`, bukan `main`.
-- Layout baru (`src/app/layout`) membungkus semua halaman; komponen dasar di `src/shared/ui`, dilihat di `/ui` (hanya development); ikon Phosphor. Layout lama sudah dihapus.
-- Hari Ini (`src/features/today`, `/dashboard`) selesai: kehadiran peserta + check-in/out mentor (online langsung, offline lewat modal lokasi + foto). Absensi Mentor & Dashboard lama sudah dihapus. Check-in/out baru diuji dengan API, kamera, dan GPS tiruan.
-- Jadwal (`src/features/schedule`, `/schedules`) tahap 1–3: kalender, filter, detail, jadwalkan ulang, status terlaksana, PDF wali kelas, kehadiran peserta jadwal lampau + PDF. Halaman Jadwal dan Kehadiran Peserta lama sudah dihapus. Baru diuji dengan API tiruan. Materi bisa ditambah dan dihapus di detail Jadwal dan di Hari Ini (`SessionMaterials`, di Hari Ini diringkas satu baris).
-- Tukar & Pindah (`/schedule-swaps`, `SwapPage` di `features/schedule`) selesai sebagai menu sendiri; bisa diajukan juga dari detail Jadwal. Halaman lama sudah dihapus. Baru diuji dengan API tiruan.
-- Kelas (`src/features/classes`, `/classes`) selesai & disetujui user; isinya di `PAGES.md`. Halaman Peserta & Rekap Kelas lama sudah dihapus. Kelompok menampilkan rekap kehadiran (sudah dicoba dengan akun mentor asli).
-- Halaman & menu Progress Materi dan Tunggakan Tryout lama sudah dihapus beserta komponen mati dan `recharts`; isinya kini tab di kelas perwalian (disetujui user). Tahap penutup & perapian selesai 2026-12-18: struktur lama habis, fitur tidak saling mengimpor (kode bersama di `shared/`, komponen domain di `shared/components`), helper PDF di `shared/lib/pdf.js` (hasil PDF terbukti identik), nama service berbahasa Inggris, lint 0 masalah. Belum dicoba di browser setelah perapian. Langkah persis berikutnya: coba semua menu (`npm start`), lalu uji dengan akun asli dan deploy.
+- **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas; halaman dan struktur lama sudah habis. Kerja di branch `refactor/3-menu`, bukan `main`; commit lokal belum semuanya di-push (cek `git status -sb`).
+- Semua menu lulus uji browser dengan API tiruan setelah perapian (2026-12-18, laptop & HP); katalog `/ui` sudah memuat semua komponen `shared/ui`. Belum teruji dengan akun asli: Login, Hari Ini, Jadwal, Tukar & Pindah. Kelas: rekap kelompok sudah dicoba dengan akun mentor asli, tab wali kelas belum.
+- Langkah persis berikutnya: uji dengan akun asli, lalu deploy (rincian di Todo).
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
