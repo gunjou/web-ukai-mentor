@@ -18,5 +18,5 @@ test("panah kiri dari tab pertama berputar ke tab terakhir", () => {
 
   fireEvent.keyDown(screen.getByRole("tab", { name: "A" }), { key: "ArrowLeft" });
   expect(onChange).toHaveBeenCalledWith("b");
-  expect(document.activeElement).toBe(screen.getByRole("tab", { name: "B" }));
+  expect(screen.getByRole("tab", { name: "B" })).toHaveFocus();
 });

@@ -74,7 +74,7 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 3. **`/jadwal` & `/jadwal/group` mengabaikan filter tanggal untuk mentor**: selalu mengirim seluruh riwayat.
 4. **`/paket-kelas/mentor` membalas 404 bila mentor tanpa kelas**; di FE dianggap daftar kosong (`getMentorClasses`).
 5. `/materi/progress/monitoring` dulu tidak memeriksa akses mentor; sudah diperbaiki, lihat bagian D no. 2.
-6. **Fungsi service mati**: `getScheduleById`, `getScheduleByIdGroup`, `createSchedule` & `updateSchedule` (khusus admin, mentor pasti 403).
+6. Fungsi service mati (`getScheduleById`, `getScheduleByIdGroup`, `createSchedule`, `updateSchedule`) sudah dihapus (2026-12-18).
 7. File yang tidak diimpor siapa pun sudah dihapus (2026-12-17).
 8. **Peserta yang belum dicatat dikirim sebagai `ALPHA`** di `/absensi/peserta/jadwal/:id`, dan `meta.alpha` ikut menghitungnya. Bedakan dengan `sudah_absen`.
 9. **Kelas private**: status absensi mentor & daftar kehadiran peserta membalas 404 (query hanya mencakup kelas, kelompok, booster).

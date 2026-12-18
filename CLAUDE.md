@@ -2,15 +2,14 @@
 
 Aplikasi mentor UKAI Syndrome: jadwal, absensi mentor & peserta, tukar/pindah jadwal, kelas (peserta, rekap kehadiran; progress materi & tunggakan tryout khusus wali kelas). Mendukung jadwal & peserta **booster**.
 
-**Refactor 9 menu → 4** (Hari Ini, Jadwal, Tukar & Pindah, Kelas): halaman lama sudah habis, tersisa perapian folder. Tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`.
+**Refactor 9 menu → 4** (Hari Ini, Jadwal, Tukar & Pindah, Kelas): halaman lama dan struktur lama sudah habis; tersisa uji dengan akun asli dan deploy. Tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`.
 
 ## Arsitektur (kode saat ini)
-- React 19 + CRA, react-router-dom 7, fetch wrapper `src/utils/api.js`, Tailwind, @phosphor-icons/react (ikon), jspdf.
+- React 19 + CRA, react-router-dom 7, fetch wrapper `src/shared/lib/api.js`, Tailwind, @phosphor-icons/react (ikon), jspdf.
 - Backend: Flask `../api-ukai-syndrome` (jadwal v1, absensi, `/booster/mentor/me`).
-- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes|ui-kit>/{pages,components,hooks,services,utils,context}` `src/shared/{ui,lib,hooks}` untuk yang dipakai lintas fitur, dan `src/app/layout` untuk bingkai aplikasi (menu di `navigation.js`). Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`. Komponen baru di `shared/ui` ikut ditampilkan di `features/ui-kit` (`/ui`, hanya development).
-- Sisa struktur lama: `services/`, `utils/`, `context/`, `hooks/`, `components/ui/LoadingSpinner`. Tidak ditambah; dipindah di tahap penutup.
+- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes|ui-kit>/{pages,components,hooks,services,utils,context}` `src/shared/{ui,components,lib,hooks,context,services}` untuk yang dipakai lintas fitur (`ui` = komponen dasar tanpa logika bisnis; `components` = komponen domain seperti daftar peserta & materi sesi). Fitur tidak saling mengimpor: yang dipakai dua fitur pindah ke `shared`, dan `src/app/layout` untuk bingkai aplikasi (menu di `navigation.js`). Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`. Komponen baru di `shared/ui` ikut ditampilkan di `features/ui-kit` (`/ui`, hanya development).
 - Halaman tampil di dalam `shared/ui/PageFrame`; judul & tombolnya lewat `<PageHero>`. Halaman tanpa bingkai (Login) dibungkus kelas `theme-ukai` (fokus, reduced-motion).
-- Booster: `src/utils/target.js` (`getBoosterName` = fallback nama setelah kelas/kelompok, `getClassFilterKey`); picker kelas+booster di `services/participantService.js` (id booster berprefix `b`).
+- Booster: `src/shared/lib/target.js` (`getBoosterName` = fallback nama setelah kelas/kelompok, `getClassFilterKey`); picker kelas+booster di `features/classes/services/participantService.js` (id booster berprefix `b`).
 
 ## Aturan kerja (wajib)
 - **Konfirmasi dulu** sebelum apa pun yang mengubah kode/alur/data (edit, commit, uji yang menulis DB). Membaca file boleh.

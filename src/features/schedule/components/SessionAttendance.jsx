@@ -6,11 +6,11 @@ import { formatDate } from "../../../shared/lib/week";
 import Button from "../../../shared/ui/Button";
 import Modal from "../../../shared/ui/Modal";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { exportAttendancePdf } from "../../../utils/attendancePdf";
-import ParticipantRoster from "../../today/components/ParticipantRoster";
-import ParticipantSummary from "../../today/components/ParticipantSummary";
-import { getRoster } from "../../today/utils/session";
+import { exportAttendancePdf } from "../utils/attendancePdf";
+import ParticipantRoster from "../../../shared/components/ParticipantRoster";
+import ParticipantSummary from "../../../shared/components/ParticipantSummary";
 import useSessionAttendance from "../hooks/useSessionAttendance";
+import { getRoster } from "../../../shared/lib/roster";
 
 // Kehadiran peserta sesi yang sudah lewat: ringkasan, daftar yang bisa diubah, dan PDF.
 export default function SessionAttendance({ session }) {

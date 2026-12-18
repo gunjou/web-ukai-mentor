@@ -1,7 +1,7 @@
 import { KeyIcon, SignOutIcon, UserIcon } from "@phosphor-icons/react";
 import { useNavigate } from "react-router-dom";
 
-import { useAuth } from "../../features/auth/context/AuthContext";
+import { useAuth } from "../../shared/context/AuthContext";
 import Popover from "../../shared/ui/Popover";
 
 const ITEM =

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { ArrowLeftIcon, FilePdfIcon } from "@phosphor-icons/react";
 import { useNavigate } from "react-router-dom";
 
-import { useToast } from "../../../context/ToastContext";
-import { downloadRekapAbsensiKelasPdf } from "../../../services/attendanceService";
+import { useToast } from "../../../shared/context/ToastContext";
+import { downloadClassAttendanceRecapPdf } from "../../../shared/services/attendanceService";
 import { formatDate } from "../../../shared/lib/week";
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
@@ -66,7 +66,7 @@ export default function ClassDetail({ classItem }) {
   async function exportPdf() {
     setExporting(true);
     try {
-      await downloadRekapAbsensiKelasPdf(
+      await downloadClassAttendanceRecapPdf(
         classItem.id,
         month,
         getRecapFilename(classItem.name, month)

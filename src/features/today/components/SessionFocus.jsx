@@ -1,17 +1,11 @@
 import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
 import ClassChips from "../../../shared/ui/ClassChips";
-import {
-  formatClock,
-  formatDuration,
-  getClassNames,
-  getMentorState,
-  getPhase,
-  toMinutes,
-} from "../utils/session";
-import SessionMaterials from "../../schedule/components/SessionMaterials";
+import { formatDuration, getMentorState, getPhase } from "../utils/session";
+import { formatClock, getClassNames, toMinutes } from "../../../shared/lib/session";
+import SessionMaterials from "../../../shared/components/SessionMaterials";
 import MentorCheck from "./MentorCheck";
-import ParticipantSummary from "./ParticipantSummary";
+import ParticipantSummary from "../../../shared/components/ParticipantSummary";
 
 function describePhase(session, now) {
   const start = toMinutes(session.waktu_mulai_efektif);

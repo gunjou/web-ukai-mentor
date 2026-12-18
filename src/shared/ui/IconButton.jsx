@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 // sm: aksi baris tabel. md: sejajar kontrol toolbar.
 export default function IconButton({

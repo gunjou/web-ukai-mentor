@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { UserIcon } from "@phosphor-icons/react";
 
-import { useToast } from "../../context/ToastContext";
-import { useAuth } from "../../features/auth/context/AuthContext";
-import { getProfile, updateProfile } from "../../services/profileService";
+import { useToast } from "../../shared/context/ToastContext";
+import { useAuth } from "../../shared/context/AuthContext";
+import { getProfile, updateProfile } from "../../shared/services/profileService";
 import Alert from "../../shared/ui/Alert";
 import Button from "../../shared/ui/Button";
 import Field from "../../shared/ui/Field";

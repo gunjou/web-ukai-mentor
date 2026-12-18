@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const TONES = {
   danger: "border-danger-text bg-danger-50 text-danger-text",

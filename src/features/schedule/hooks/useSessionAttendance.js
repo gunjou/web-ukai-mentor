@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import useSaveAttendance from "../../today/hooks/useSaveAttendance";
-import { getSessionParticipants } from "../../today/services/todayService";
-import { replaceParticipant } from "../../today/utils/session";
+import useSaveAttendance from "../../../shared/hooks/useSaveAttendance";
+import { getSessionParticipants } from "../../../shared/services/participantAttendance";
+import { replaceParticipant } from "../../../shared/lib/roster";
 
 // Kehadiran peserta satu sesi. attendance null = masih dimuat.
 export default function useSessionAttendance(session) {

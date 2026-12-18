@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const TONES = {
   neutral: "bg-surface text-fg-muted",

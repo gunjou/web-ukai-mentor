@@ -1,6 +1,6 @@
 import { useId, useRef } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const STEPS = { ArrowRight: 1, ArrowLeft: -1 };
 

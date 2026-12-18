@@ -3,78 +3,11 @@
 @tailwind utilities;
 
 :root {
-  /* ========================================
-     Brand / Primary
-  ======================================== */
-
-  --color-primary-50: #fdf6e8;
-  --color-primary-100: #faecd0;
-  --color-primary-200: #f5d7a0;
-  --color-primary-300: #edbd68;
-  --color-primary-400: #dfa13a;
-  --color-primary-500: #d38c0e;
-  --color-primary-600: #b9780b;
-  --color-primary-700: #985f0a;
-  --color-primary-800: #794a0b;
-  --color-primary-900: #5c3809;
-
-  /* ========================================
-     Background
-  ======================================== */
-
-  --background: #f7f6f5;
-  --background-secondary: #ffffff;
-  --background-tertiary: #f1efed;
-
-  /* ========================================
-     Foreground
-  ======================================== */
-
-  --foreground: #1f1a1a;
-  --foreground-secondary: #5f5755;
-  --foreground-muted: #736b68;
-
-  /* ========================================
-     Border
-  ======================================== */
-
-  --border: #e9e6e3;
-  --border-light: #f1efed;
-
-  /* ========================================
-     Card
-  ======================================== */
-
   --card: #ffffff;
-  --card-foreground: #1f1a1a;
-
-  /* ========================================
-     Input
-  ======================================== */
-
-  --input: #ffffff;
-  --input-border: #d8d3cf;
-  --input-placeholder: #736b68;
-
-  /* ========================================
-     Status
-  ======================================== */
-
   --success: #16a34a;
-  --success-light: #dcfce7;
-
   --warning: #c9690c;
-  --warning-light: #fef3c7;
-
   --danger: #d02a3a;
-  --danger-light: #fee2e2;
-
   --info: #2673c0;
-  --info-light: #e0f2fe;
-
-  /* ========================================
-     Radius
-  ======================================== */
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -82,73 +15,17 @@
   --radius-xl: 1rem;
   --radius-2xl: 1rem;
 
-  /* ========================================
-     Shadow
-  ======================================== */
-
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
   --shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
   --shadow-lg: 0 10px 30px rgb(15 23 42 / 0.1);
 }
 
 .dark {
-  /* ========================================
-     Background
-  ======================================== */
-
-  --background: #171313;
-  --background-secondary: #211b1b;
-  --background-tertiary: #2b2423;
-
-  /* ========================================
-     Foreground
-  ======================================== */
-
-  --foreground: #f5f1ef;
-  --foreground-secondary: #c4bab6;
-  --foreground-muted: #a1958f;
-
-  /* ========================================
-     Border
-  ======================================== */
-
-  --border: #3a3130;
-  --border-light: #2b2423;
-
-  /* ========================================
-     Card
-  ======================================== */
-
   --card: #211b1b;
-  --card-foreground: #f5f1ef;
-
-  /* ========================================
-     Input
-  ======================================== */
-
-  --input: #171313;
-  --input-border: #4a3f3d;
-  --input-placeholder: #a1958f;
-
-  /* ========================================
-     Status
-  ======================================== */
-
   --success: #22c55e;
-  --success-light: #14532d;
-
   --warning: #f59e0b;
-  --warning-light: #78350f;
-
   --danger: #ef4444;
-  --danger-light: #7f1d1d;
-
   --info: #38bdf8;
-  --info-light: #0c4a6e;
-
-  /* ========================================
-     Shadow
-  ======================================== */
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.25);
@@ -224,8 +101,8 @@ body {
   margin: 0;
   min-width: 320px;
 
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface);
+  color: var(--fg);
 
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
@@ -292,13 +169,8 @@ button:disabled {
 ======================================== */
 
 ::selection {
-  background: var(--color-primary-100);
-  color: var(--color-primary-900);
-}
-
-.dark ::selection {
-  background: var(--color-primary-800);
-  color: white;
+  background: var(--accent-50);
+  color: var(--fg);
 }
 
 /* ========================================
@@ -306,7 +178,7 @@ button:disabled {
 ======================================== */
 
 :focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

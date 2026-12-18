@@ -1,12 +1,6 @@
-import { api } from "../../../utils/api";
-import { getMentorAttendanceStatus } from "../../../services/attendanceService";
-import { rescheduleSchedule } from "../../../services/scheduleService";
-
-// Semua sesi milik mentor ini; backend tidak memfilter tanggal untuk mentor.
-export async function getOwnSessions() {
-  const response = await api("/jadwal/v2/group");
-  return response?.data ?? [];
-}
+import { api } from "../../../shared/lib/api";
+import { getMentorAttendanceStatus } from "../../../shared/services/attendanceService";
+import { rescheduleSchedule } from "../../../shared/services/scheduleService";
 
 // Jadwal semua kelas perwalian dalam satu bulan ("YYYY-MM"), satu baris per kelas.
 export async function getHomeroomSchedules(month) {

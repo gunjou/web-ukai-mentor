@@ -1,4 +1,4 @@
-import { getBoosterName } from "../../utils/target";
+import { getBoosterName } from "./target";
 
 // "19:00:00" atau "2026-12-16T19:00:00" (WIB) -> menit sejak tengah malam
 export function toMinutes(value) {

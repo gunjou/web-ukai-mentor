@@ -1,4 +1,4 @@
-import { getClassKey, isPast } from "../../schedule/utils/schedule";
+import { getClassKey, isPast } from "../../../shared/lib/schedule";
 
 // Kelas perwalian di depan. taught: kelas & booster yang diampu, homeroom: kelas perwalian.
 export function mergeClasses(taught, homeroom) {

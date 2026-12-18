@@ -5,7 +5,7 @@ import FilterSelect from "../../../shared/ui/FilterSelect";
 import Pagination from "../../../shared/ui/Pagination";
 import Segmented from "../../../shared/ui/Segmented";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 import useSwapRequests, { PAGE_SIZE } from "../hooks/useSwapRequests";
 import { SWAP_STATUS } from "../utils/swap";
 import SwapFocus, { FOCUS_PANEL, SwapFocusSkeleton } from "./SwapFocus";

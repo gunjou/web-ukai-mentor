@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 
 import { ReactComponent as Logo } from "../../assets/logo-syndrome.svg";
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 import useMediaQuery from "../hooks/useMediaQuery";
 import { HeroSlotContext } from "./PageHero";
 

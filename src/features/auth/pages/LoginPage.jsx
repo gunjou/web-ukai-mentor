@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 import { ReactComponent as Logo } from "../../../assets/logo-syndrome.svg";
 import LoginForm from "../components/LoginForm";
 import WeekStrip from "../components/WeekStrip";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../../shared/context/AuthContext";
 
 export default function LoginPage() {
   const { isAuthenticated, loading } = useAuth();

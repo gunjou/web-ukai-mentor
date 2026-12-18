@@ -3,7 +3,7 @@ import { ArrowRightIcon, ArrowsLeftRightIcon, UserIcon } from "@phosphor-icons/r
 import { formatClock, getClassName } from "../../../shared/lib/session";
 import { formatDate } from "../../../shared/lib/week";
 import ClassChips from "../../../shared/ui/ClassChips";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 
 // Lembar kalender kecil; pembaca layar mendapat tanggal lengkapnya
 function CalendarTile({ date }) {

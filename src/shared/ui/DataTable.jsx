@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 /*
  * columns: [{ key, header, align?: "right", render?: (row) => node }]

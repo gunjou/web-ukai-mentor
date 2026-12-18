@@ -3,7 +3,8 @@ import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
 import EmptyState from "../../../shared/ui/EmptyState";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { getState, isRescheduled } from "../utils/schedule";
+import { isRescheduled } from "../../../shared/lib/schedule";
+import { getState } from "../utils/schedule";
 import StateBadge from "./StateBadge";
 
 // Lampiran berlaku untuk seluruh sesi, jadi diambil angka terbanyak di antara kelasnya

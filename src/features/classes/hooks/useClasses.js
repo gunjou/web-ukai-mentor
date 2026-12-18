@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { getMentorClassesWithBooster } from "../../../services/participantService";
-import { getWaliKelasStatus } from "../../../services/profileService";
-import { getOwnSessions } from "../../schedule/services/scheduleService";
+import { getMentorClassesWithBooster } from "../services/participantService";
+import { getHomeroomStatus } from "../../../shared/services/profileService";
 import { getStudyGroups, mergeClasses, summarizeSessions } from "../utils/classes";
+import { getOwnSessions } from "../../../shared/services/scheduleService";
 
 // sessions: lihat summarizeSessions; null = gagal dimuat
 export default function useClasses() {
@@ -16,7 +16,7 @@ export default function useClasses() {
     try {
       const [taught, status, sessions] = await Promise.all([
         getMentorClassesWithBooster(),
-        getWaliKelasStatus().catch(() => null),
+        getHomeroomStatus().catch(() => null),
         getOwnSessions().catch(() => null),
       ]);
       setData({

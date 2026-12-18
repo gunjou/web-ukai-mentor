@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 import { formatDate, getWeek } from "../lib/week";
 import { BRAND_BUTTON } from "./brandButton";
 

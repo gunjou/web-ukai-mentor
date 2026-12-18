@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 
-import { useToast } from "../../../context/ToastContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import Alert from "../../../shared/ui/Alert";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../../shared/context/AuthContext";
 import { login } from "../services/authService";
 import { getLoginErrorMessage } from "../utils/loginError";
 import LoginField from "./LoginField";
@@ -53,7 +53,6 @@ export default function LoginForm() {
       });
       toast.success("Login berhasil.", { title: "Selamat datang" });
     } catch (requestError) {
-      console.error("Login error:", requestError);
       setError(getLoginErrorMessage(requestError));
     } finally {
       setLoading(false);

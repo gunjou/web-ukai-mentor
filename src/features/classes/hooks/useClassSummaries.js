@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getRekapAbsensiKelas } from "../../../services/attendanceService";
-import { getClassParticipants } from "../../../services/participantService";
+import { getClassAttendanceRecap } from "../../../shared/services/attendanceService";
+import { getClassParticipants } from "../services/participantService";
 import { getGroupRecap } from "../services/classService";
 import { summarizeRecap } from "../utils/classes";
 
 async function fetchSummary(item) {
-  if (item.isHomeroom) return summarizeRecap(await getRekapAbsensiKelas(item.id));
+  if (item.isHomeroom) return summarizeRecap(await getClassAttendanceRecap(item.id));
   if (item.type === "group") {
     return { total: (await getGroupRecap(item)).meta.total_peserta };
   }

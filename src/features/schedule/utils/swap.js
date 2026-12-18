@@ -10,7 +10,7 @@ export const SWAP_STATUS = {
   KADALUARSA: { label: "Kedaluwarsa", tone: "neutral" },
 };
 
-export function formatSlot(date, start, end) {
+function formatSlot(date, start, end) {
   const day = formatDate(new Date(date), {
     weekday: "short",
     day: "numeric",

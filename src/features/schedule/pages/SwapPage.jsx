@@ -2,12 +2,12 @@ import { useState } from "react";
 import { SwapIcon } from "@phosphor-icons/react";
 import { useLocation, useSearchParams } from "react-router-dom";
 
-import { useToast } from "../../../context/ToastContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import Button from "../../../shared/ui/Button";
 import PageHero from "../../../shared/ui/PageHero";
 import SwapFormModal from "../components/SwapFormModal";
 import SwapRequests from "../components/SwapRequests";
-import { getOwnSessions } from "../services/scheduleService";
+import { getOwnSessions } from "../../../shared/services/scheduleService";
 
 const SENT_VIEW = { type: "keluar", status: "PENDING", page: 1 };
 

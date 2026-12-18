@@ -1,6 +1,7 @@
 import { CalendarBlankIcon } from "@phosphor-icons/react";
 
 import { formatClock, getClassNames } from "../../../shared/lib/session";
+import { isRescheduled } from "../../../shared/lib/schedule";
 import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
 import Button from "../../../shared/ui/Button";
@@ -11,10 +12,9 @@ import {
   canSwap,
   getState,
   isMovedTogether,
-  isRescheduled,
 } from "../utils/schedule";
 import SessionAttendance from "./SessionAttendance";
-import SessionMaterials from "./SessionMaterials";
+import SessionMaterials from "../../../shared/components/SessionMaterials";
 import StateBadge from "./StateBadge";
 
 const STATE_NOTES = {

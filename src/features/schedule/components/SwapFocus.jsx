@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { SwapIcon } from "@phosphor-icons/react";
 
-import { useToast } from "../../../context/ToastContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import Alert from "../../../shared/ui/Alert";
 import Badge from "../../../shared/ui/Badge";
 import Button from "../../../shared/ui/Button";
 import ConfirmDialog from "../../../shared/ui/ConfirmDialog";
 import Field from "../../../shared/ui/Field";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 import { getScheduleSwapDetail, respondToScheduleSwap } from "../services/swapService";
 import {
   SWAP_STATUS,

@@ -1,5 +1,5 @@
 import { formatDate, getWeek } from "../../../shared/lib/week";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 
 export default function WeekStrip({ now = new Date() }) {
   const week = getWeek(now);

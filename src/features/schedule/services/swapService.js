@@ -1,4 +1,4 @@
-import { api } from "../../../utils/api";
+import { api } from "../../../shared/lib/api";
 
 function buildQuery(params = {}) {
   const query = new URLSearchParams();

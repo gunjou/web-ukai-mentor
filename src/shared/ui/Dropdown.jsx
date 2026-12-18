@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const GAP = 6;
 const MARGIN = 16;

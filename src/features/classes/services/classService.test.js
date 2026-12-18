@@ -1,7 +1,7 @@
-import { api } from "../../../utils/api";
+import { api } from "../../../shared/lib/api";
 import { getAttendance, getMaterialProgress } from "./classService";
 
-jest.mock("../../../utils/api", () => ({ api: jest.fn() }));
+jest.mock("../../../shared/lib/api", () => ({ api: jest.fn() }));
 
 const row = (id_user, progress_percentage, materi_belum_dibuka) => ({
   id_user,

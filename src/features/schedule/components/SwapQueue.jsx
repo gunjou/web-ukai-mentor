@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { formatDate } from "../../../shared/lib/week";
 import Badge from "../../../shared/ui/Badge";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 import { SWAP_STATUS, formatDeadline, getSides } from "../utils/swap";
 
 const formatDay = (group) =>

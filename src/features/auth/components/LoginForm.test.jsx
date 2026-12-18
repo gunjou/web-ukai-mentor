@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { ToastProvider } from "../../../context/ToastContext";
-import { AuthProvider } from "../context/AuthContext";
+import { ToastProvider } from "../../../shared/context/ToastContext";
+import { AuthProvider } from "../../../shared/context/AuthContext";
 import { login } from "../services/authService";
 import LoginForm from "./LoginForm";
 

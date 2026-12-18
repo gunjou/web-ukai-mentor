@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 import { formatDate } from "../lib/week";
 import Badge from "./Badge";
 import ClassChips from "./ClassChips";

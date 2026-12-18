@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import Badge from "../../../shared/ui/Badge";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 import { LOW_RATE } from "../utils/classes";
 import RateRing from "./RateRing";
 

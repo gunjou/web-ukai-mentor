@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const SIZES = {
   sm: "max-w-[420px]",

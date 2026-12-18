@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const TONES = {
   accent: "peer-checked:border-accent peer-checked:bg-accent-50 peer-checked:text-fg",

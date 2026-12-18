@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { FilePdfIcon } from "@phosphor-icons/react";
 import { useNavigate } from "react-router-dom";
 
-import { useToast } from "../../../context/ToastContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import { getWeek } from "../../../shared/lib/week";
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
@@ -10,7 +10,7 @@ import FilterSelect from "../../../shared/ui/FilterSelect";
 import PageHero from "../../../shared/ui/PageHero";
 import Segmented from "../../../shared/ui/Segmented";
 import Switch from "../../../shared/ui/Switch";
-import { exportWaliKelasSchedulePdf } from "../../../utils/schedulePdf";
+import { exportHomeroomSchedulePdf } from "../utils/schedulePdf";
 import DaySessions from "../components/DaySessions";
 import MonthCalendar from "../components/MonthCalendar";
 import RescheduleModal from "../components/RescheduleModal";
@@ -111,7 +111,7 @@ export default function SchedulePage() {
       toast.error("Tidak ada jadwal kelas perwalian untuk dibuat PDF.");
       return;
     }
-    exportWaliKelasSchedulePdf({
+    exportHomeroomSchedulePdf({
       schedules: rows,
       bulan: month,
       className: classOptions.find((item) => item.value === filters.classKey)?.label,

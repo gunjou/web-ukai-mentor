@@ -7,7 +7,7 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 const TYPES = {
   success: { icon: CheckCircleIcon, color: "text-success-text" },

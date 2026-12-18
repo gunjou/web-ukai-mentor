@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 // Susun beberapa blok mengikuti bentuk isi yang dimuat.
 export default function Skeleton({ className }) {

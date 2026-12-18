@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getJumlahLampiran } from "../../../services/jadwalMateriService";
-import { getWaliKelasStatus } from "../../../services/profileService";
-import {
-  getHomeroomSchedules,
-  getOwnSessions,
-  getSessionCheckIn,
-} from "../services/scheduleService";
+import { getMaterialCounts } from "../../../shared/services/materialService";
+import { getHomeroomStatus } from "../../../shared/services/profileService";
+import { getHomeroomSchedules, getSessionCheckIn } from "../services/scheduleService";
 import { getSessionKey, getState, mergeSessions } from "../utils/schedule";
+import { getOwnSessions } from "../../../shared/services/scheduleService";
 
 const PARALLEL_CHECKS = 4;
 
@@ -28,7 +25,7 @@ export default function useSchedule(month) {
     try {
       const [sessions, status] = await Promise.all([
         getOwnSessions(),
-        getWaliKelasStatus().catch(() => null),
+        getHomeroomStatus().catch(() => null),
       ]);
       setOwn((current) => ({
         sessions,
@@ -135,7 +132,7 @@ export default function useSchedule(month) {
   const loadCounts = useCallback(async () => {
     if (!ownIds) return;
     const ids = ownIds.split(",");
-    const result = await getJumlahLampiran(ids).catch(() => null);
+    const result = await getMaterialCounts(ids).catch(() => null);
     if (!result) return;
     // Jadwal yang materinya habis dihapus bisa tidak ada di balasan
     const empty = Object.fromEntries(ids.map((id) => [id, 0]));

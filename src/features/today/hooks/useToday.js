@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useToast } from "../../../context/ToastContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import { getWeek } from "../../../shared/lib/week";
-import { getWibNow } from "../../../utils/time";
+import { getWibNow } from "../../../shared/lib/time";
 import { getToday, recordMentorAttendance } from "../services/todayService";
-import { getPhase, replaceMentor, replaceParticipant } from "../utils/session";
-import useSaveAttendance from "./useSaveAttendance";
+import { getPhase, replaceMentor } from "../utils/session";
+import useSaveAttendance from "../../../shared/hooks/useSaveAttendance";
+import { replaceParticipant } from "../../../shared/lib/roster";
 
 function readClock() {
   const wib = getWibNow();

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 // classes: nama kelas. Lebih dari max diringkas, bisa dibuka dan ditutup lagi.
 export default function ClassChips({ classes, max = 6, className = "mt-3" }) {

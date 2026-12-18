@@ -1,6 +1,6 @@
-import { getRekapAbsensiKelas } from "../../../services/attendanceService";
-import { getClassParticipants } from "../../../services/participantService";
-import { api } from "../../../utils/api";
+import { getClassAttendanceRecap } from "../../../shared/services/attendanceService";
+import { getClassParticipants } from "./participantService";
+import { api } from "../../../shared/lib/api";
 import { addEmails, summarizeMaterials } from "../utils/classes";
 
 const MATERIAL_PAGE_SIZE = 100; // batas tertinggi dari backend
@@ -25,7 +25,7 @@ export async function getAttendance(classItem, month) {
   if (!isHomeroom) return { rows: await getClassParticipants(id), summary: null };
 
   const [recap, participants] = await Promise.all([
-    getRekapAbsensiKelas(id, month),
+    getClassAttendanceRecap(id, month),
     // Hanya pelengkap email; backend membatasinya ke kelas yang diampu
     isTaught ? getClassParticipants(id).catch(() => []) : [],
   ]);

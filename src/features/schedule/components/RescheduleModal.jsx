@@ -8,7 +8,8 @@ import ClassChips from "../../../shared/ui/ClassChips";
 import Field from "../../../shared/ui/Field";
 import Modal from "../../../shared/ui/Modal";
 import { rescheduleClasses } from "../services/scheduleService";
-import { canReschedule, isMovedTogether, isPast } from "../utils/schedule";
+import { canReschedule, isMovedTogether } from "../utils/schedule";
+import { isPast } from "../../../shared/lib/schedule";
 
 // onChanged dipanggil juga bila baru sebagian yang pindah.
 export default function RescheduleModal({ session, onClose, onChanged, onSaved }) {

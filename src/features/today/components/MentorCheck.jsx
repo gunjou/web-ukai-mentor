@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
-import { formatClock } from "../utils/session";
+import { formatClock } from "../../../shared/lib/session";
 import CheckModal from "./CheckModal";
 
 function describe({ state, checkInAt, checkOutAt, opensAt }, session) {

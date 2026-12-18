@@ -1,6 +1,6 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 
 export default function SearchInput({ label, className, ...props }) {
   return (

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 import MentorCheck from "./MentorCheck";
 
@@ -52,7 +52,7 @@ test("online langsung tercatat tanpa modal", async () => {
   const onCheck = setup({ type_pertemuan: "ONLINE" });
   expect(onCheck).toHaveBeenCalledWith("check-in", undefined);
   expect(screen.queryByRole("dialog")).toBeNull();
-  await act(async () => {});
+  await act(() => Promise.resolve());
 });
 
 test("offline: memakai GPS terbaik, menolak yang tidak akurat, dan wajib foto", () => {
@@ -71,8 +71,7 @@ test("offline: memakai GPS terbaik, menolak yang tidak akurat, dan wajib foto", 
   expect(screen.getByText(/±15 m/)).toBeTruthy();
 
   const dialog = screen.getByRole("dialog");
-  const submit = [...dialog.querySelectorAll("footer button")].pop();
-  expect(submit.disabled).toBe(true);
+  expect(within(dialog).getByRole("button", { name: "Check-in" })).toBeDisabled();
 });
 
 test("kamera dimatikan bila modal ditutup saat izin masih ditanyakan", async () => {
@@ -102,15 +101,11 @@ test("pratinjau dicerminkan hanya untuk kamera depan", async () => {
     enumerateDevices: async () => [{ kind: "videoinput" }, { kind: "videoinput" }],
   };
   setup();
-  await act(async () => {
-    fireEvent.click(screen.getByRole("button", { name: "Buka Kamera" }));
-  });
-  const video = document.querySelector("video");
+  fireEvent.click(screen.getByRole("button", { name: "Buka Kamera" }));
+  const video = await screen.findByLabelText("Pratinjau kamera");
   expect(video.className).not.toMatch(/-scale-x-100/);
 
   fireEvent.loadedData(video);
-  await act(async () => {
-    fireEvent.click(screen.getByRole("button", { name: "Ganti Kamera" }));
-  });
-  expect(video.className).toMatch(/-scale-x-100/);
+  fireEvent.click(screen.getByRole("button", { name: "Ganti Kamera" }));
+  await waitFor(() => expect(video).toHaveClass("-scale-x-100"));
 });

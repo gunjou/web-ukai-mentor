@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { KeyIcon } from "@phosphor-icons/react";
 
-import { useToast } from "../../context/ToastContext";
-import { updatePassword } from "../../services/profileService";
+import { useToast } from "../../shared/context/ToastContext";
+import { updatePassword } from "../../shared/services/profileService";
 import Alert from "../../shared/ui/Alert";
 import Button from "../../shared/ui/Button";
 import Field from "../../shared/ui/Field";

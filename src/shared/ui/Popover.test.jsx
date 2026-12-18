@@ -14,7 +14,7 @@ test("Esc menutup dan mengembalikan fokus; klik di luar juga menutup", () => {
   fireEvent.mouseDown(screen.getByText("Isi panel"));
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.queryByText("Isi panel")).toBeNull();
-  expect(document.activeElement).toBe(trigger);
+  expect(trigger).toHaveFocus();
 
   fireEvent.click(trigger);
   fireEvent.mouseDown(document.body);

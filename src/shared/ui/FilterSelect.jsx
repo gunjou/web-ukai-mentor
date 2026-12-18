@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "../lib/cn";
 import Dropdown from "./Dropdown";
 
 // Filter pil untuk banyak pilihan. value "" = tidak memfilter.

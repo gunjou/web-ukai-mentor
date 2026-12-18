@@ -4,7 +4,7 @@ import { formatClock } from "../../../shared/lib/session";
 import { formatDate } from "../../../shared/lib/week";
 import Button from "../../../shared/ui/Button";
 import IconButton from "../../../shared/ui/IconButton";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 import { getMonthDays, getState, shiftMonth } from "../utils/schedule";
 
 const WEEKDAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];

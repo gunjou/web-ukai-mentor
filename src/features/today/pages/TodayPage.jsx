@@ -6,12 +6,13 @@ import EmptyState from "../../../shared/ui/EmptyState";
 import PageHero from "../../../shared/ui/PageHero";
 import ScheduleCard from "../../../shared/ui/ScheduleCard";
 import Skeleton from "../../../shared/ui/Skeleton";
-import { cn } from "../../../utils/cn";
-import ParticipantRoster from "../components/ParticipantRoster";
+import { cn } from "../../../shared/lib/cn";
+import ParticipantRoster from "../../../shared/components/ParticipantRoster";
 import SessionFocus from "../components/SessionFocus";
 import SessionList from "../components/SessionList";
 import useToday from "../hooks/useToday";
-import { formatClock, getClassNames, pickSession } from "../utils/session";
+import { pickSession } from "../utils/session";
+import { formatClock, getClassNames } from "../../../shared/lib/session";
 
 function TodaySkeleton() {
   return (

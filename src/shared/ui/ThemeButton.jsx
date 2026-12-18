@@ -1,6 +1,6 @@
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 
-import useTheme from "../../hooks/useTheme";
+import { useTheme } from "../context/ThemeContext";
 import { BRAND_BUTTON } from "./brandButton";
 
 export default function ThemeButton() {

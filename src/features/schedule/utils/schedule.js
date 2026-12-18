@@ -1,5 +1,5 @@
 import { getClassName } from "../../../shared/lib/session";
-import { getClassFilterKey } from "../../../utils/target";
+import { getClassKey, isPast } from "../../../shared/lib/schedule";
 
 export function getMonthDays(month) {
   const [year, number] = month.split("-").map(Number);
@@ -20,23 +20,6 @@ export function shiftMonth(month, distance) {
   return new Date(Date.UTC(year, number - 1 + distance, 1))
     .toISOString()
     .slice(0, 7);
-}
-
-export function isRescheduled(session) {
-  return Boolean(
-    session.tanggal_reschedule ||
-      session.waktu_mulai_reschedule ||
-      session.waktu_selesai_reschedule
-  );
-}
-
-// "YYYY-MM-DD HH:MM:SS" WIB, bisa dibandingkan langsung sebagai teks
-function getWibStamp(now) {
-  return now.toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" });
-}
-
-export function isPast(date, time, now = new Date()) {
-  return `${date} ${time}` < getWibStamp(now);
 }
 
 /*
@@ -113,13 +96,6 @@ export function mergeSessions(own, homeroomRows, month) {
         `${b.tanggal_efektif} ${b.waktu_mulai_efektif}`
       )
     );
-}
-
-export function getClassKey(item) {
-  return (
-    getClassFilterKey(item) ||
-    (item.id_kelompok ? `k${item.id_kelompok}` : `p${item.id_mentorship}`)
-  );
 }
 
 export function getClassOptions(classes) {

@@ -1,12 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { cn } from "../../../utils/cn";
-import {
-  formatClock,
-  getClassNames,
-  getMentorState,
-  getPhase,
-} from "../utils/session";
+import { cn } from "../../../shared/lib/cn";
+import { getMentorState, getPhase } from "../utils/session";
+import { formatClock, getClassNames } from "../../../shared/lib/session";
 
 const PHASES = { upcoming: "Nanti", active: "Berlangsung", finished: "Selesai" };
 const ATTENTION = {

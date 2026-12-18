@@ -1,12 +1,12 @@
-import { rescheduleSchedule } from "../../../services/scheduleService";
-import { getMentorAttendanceStatus } from "../../../services/attendanceService";
+import { rescheduleSchedule } from "../../../shared/services/scheduleService";
+import { getMentorAttendanceStatus } from "../../../shared/services/attendanceService";
 import { getSessionCheckIn, rescheduleClasses } from "./scheduleService";
 
-jest.mock("../../../utils/api", () => ({ api: jest.fn() }));
-jest.mock("../../../services/attendanceService", () => ({
+jest.mock("../../../shared/lib/api", () => ({ api: jest.fn() }));
+jest.mock("../../../shared/services/attendanceService", () => ({
   getMentorAttendanceStatus: jest.fn(),
 }));
-jest.mock("../../../services/scheduleService", () => ({
+jest.mock("../../../shared/services/scheduleService", () => ({
   rescheduleSchedule: jest.fn(),
 }));
 

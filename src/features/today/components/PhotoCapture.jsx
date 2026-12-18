@@ -3,7 +3,7 @@ import { CameraIcon, CameraRotateIcon } from "@phosphor-icons/react";
 
 import Alert from "../../../shared/ui/Alert";
 import Button from "../../../shared/ui/Button";
-import { cn } from "../../../utils/cn";
+import { cn } from "../../../shared/lib/cn";
 
 // Bingkai mengikuti arah kamera: tegak di HP, mendatar di laptop
 const FRAME =
@@ -167,6 +167,7 @@ export default function PhotoCapture({ photo, onChange, disabled }) {
         <div className="mt-3">
           <video
             ref={videoRef}
+            aria-label="Pratinjau kamera"
             autoPlay
             playsInline
             muted

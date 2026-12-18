@@ -3,11 +3,11 @@
 Tujuan: satu standar tampilan lintas aplikasi UKAI. Komponen boleh berbeda, **style tetap sama**.
 Sumber: `../web-ukai-syndrome` branch `main`, commit `c9da80e` (`docs/UI-STYLE.md`, `docs/UI-STANDARD.md`, `src/components/ui`), dibaca 2026-12-16.
 Cara melihat acuan tanpa pindah branch: `git -C ../web-ukai-syndrome show main:<path>`; contoh hidup: route `/komponen-ui`. Contoh hidup aplikasi ini: `/ui` (khusus development), komponennya di `src/shared/ui`.
-Berlaku untuk halaman hasil refactor (`SCOPE.md`). Isi halaman lama tidak diubah gayanya, tetapi bingkai, huruf, dan warna netralnya sudah ikut token ini.
+Berlaku untuk semua halaman (`SCOPE.md`).
 
 ## Aturan utama
 1. **Nama token, warna, ukuran, dan radius sama** dengan acuan. Kode komponen ditulis sendiri di sini, tidak disalin.
-2. Di halaman tidak ada hex atau kelas warna lepas (`bg-blue-500`, `text-gray-700`, `bg-white`); pakai token.
+2. Di halaman tidak ada hex atau kelas warna lepas (`bg-blue-500`, `text-gray-700`, `bg-white`); pakai token. Pengecualian (keputusan user 2026-12-18): `white` dan `white/xx` di atas `brand` (bingkai, hero, Login, avatar akun), serta `black/50` untuk latar belakang modal/laci. Halaman `/ui` (khusus development) tidak terikat aturan ini.
 3. Polos dan rapi: tanpa gradien hias, glow, garis aksen berwarna, emoji, atau ikon berlebihan. Juga tanpa watermark di luar sidebar, sapaan kosong, dan ikon/kalimat yang hanya mengulang label.
 4. **Merah = identitas atau bahaya, bukan aktif/terpilih.** Aktif/terpilih = teks gelap tebal + kuning lembut.
 5. **Teks putih di atas kuning dilarang**; pakai `ink`.
@@ -80,7 +80,7 @@ Tidak ada di acuan; palet di bawah khusus aplikasi ini. Tema terang tetap sama d
 Angka, jam, dan tanggal memakai `tabular-nums`.
 
 ## Bentuk
-- Kartu & panel `rounded-2xl`, garis `line`, latar putih. Tombol, filter, chip, badge `rounded-full`. Input 10px. Tombol ikon baris tabel `rounded-lg`.
+- Kartu & panel `rounded-2xl`, garis `line`, latar `card`. Tombol, filter, chip, badge `rounded-full`. Input 10px. Tombol ikon baris tabel `rounded-lg`.
 - Tinggi kontrol 40px; tombol kecil dan tombol ikon 32px (batas minimal target sentuh).
 - Bayangan netral dan tipis; hanya panel melayang dan modal yang lebih tebal.
 

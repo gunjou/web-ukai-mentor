@@ -8,7 +8,7 @@ import Button from "../../shared/ui/Button";
 import EmptyState from "../../shared/ui/EmptyState";
 import Popover from "../../shared/ui/Popover";
 import Skeleton from "../../shared/ui/Skeleton";
-import { formatScheduleDate, formatTime } from "../../utils/schedule";
+import { formatScheduleDate, formatTime } from "../../shared/lib/schedule";
 
 const REFRESH_MS = 60000;
 
@@ -58,7 +58,6 @@ export default function NotificationMenu() {
         Number(response?.meta?.total ?? result?.meta?.total ?? list.length)
       );
     } catch (loadError) {
-      console.error("Gagal memuat notifikasi:", loadError);
       setError(loadError.message || "Notifikasi gagal dimuat.");
     } finally {
       setLoading(false);
