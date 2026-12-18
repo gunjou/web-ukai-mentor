@@ -11,8 +11,8 @@ export async function getMentorClasses() {
 }
 
 /*
- * Kelas + booster yang diampu, untuk picker halaman Peserta & Tunggakan Tryout.
- * Booster memakai id_paketkelas berprefix "b" (mis. "b12") agar picker yang ada tetap dipakai.
+ * Kelas + booster yang diampu, untuk menu Kelas.
+ * Booster memakai id_paketkelas berprefix "b" (mis. "b12") supaya tidak bentrok dengan id kelas.
  */
 export async function getMentorClassesWithBooster() {
   const [classes, boosters] = await Promise.all([
@@ -56,41 +56,4 @@ export async function getClassParticipants(id_paketkelas) {
   );
 
   return response?.data || [];
-}
-
-export async function getTryoutArrearsMonitoring(id_paketkelas, id_user) {
-  if (!id_paketkelas) {
-    return [];
-  }
-
-  const idBooster = getBoosterId(id_paketkelas);
-  const params = new URLSearchParams(
-    idBooster
-      ? { id_booster: idBooster }
-      : { id_paketkelas: String(id_paketkelas) }
-  );
-
-  if (id_user) {
-    params.set("id_user", String(id_user));
-  }
-
-  const response = await api(
-    `/tryout/tunggakan/monitoring${idBooster ? "/booster" : ""}?${params}`
-  );
-
-  return response?.data ?? response ?? [];
-}
-
-export async function getMateriProgressMonitoring(id_paketkelas) {
-  if (!id_paketkelas) {
-    return [];
-  }
-
-  const params = new URLSearchParams({
-    id_paketkelas: String(id_paketkelas),
-  });
-
-  const response = await api(`/materi/progress/monitoring?${params}`);
-
-  return response?.data ?? response ?? [];
 }

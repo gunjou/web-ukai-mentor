@@ -8,8 +8,6 @@ import TodayPage from "./features/today/pages/TodayPage";
 import LoginPage from "./features/auth/pages/LoginPage";
 import SchedulePage from "./features/schedule/pages/SchedulePage";
 import ClassesPage from "./features/classes/pages/ClassesPage";
-import TryoutArrearsPage from "./pages/TryoutArrearsPage";
-import MateriProgressPage from "./pages/MateriProgressPage";
 import SwapPage from "./features/schedule/pages/SwapPage";
 
 import { AuthProvider, useAuth } from "./features/auth/context/AuthContext";
@@ -82,10 +80,6 @@ function AppRoutes() {
           <Route path="/schedule-swaps" element={<SwapPage />} />
 
           <Route path="/classes/:classId?" element={<ClassesPage />} />
-
-          <Route path="/tryout-arrears" element={<TryoutArrearsPage />} />
-
-          <Route path="/materi-progress" element={<MateriProgressPage />} />
         </Route>
       </Route>
 

@@ -14,11 +14,9 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 |---|---|---|
 | – | `/login` | LoginPage (baru, `features/auth`) |
 | Hari Ini | `/dashboard` | TodayPage (baru, `features/today`) |
-| Schedules | `/schedules` | SchedulePage |
-| Tukar & Pindah | `/schedule-swaps` | SwapPage |
-| Kelas | `/classes/:classId?` | ClassesPage |
-| Materi Progress | `/materi-progress` | MateriProgressPage |
-| Tryout Arrears | `/tryout-arrears` | TryoutArrearsPage |
+| Jadwal | `/schedules` | SchedulePage (baru, `features/schedule`) |
+| Tukar & Pindah | `/schedule-swaps` | SwapPage (baru, `features/schedule`) |
+| Kelas | `/classes/:classId?` | ClassesPage (baru, `features/classes`) |
 
 ## Halaman
 
@@ -68,19 +66,10 @@ Sudah versi baru.
 Sudah versi baru. Gambaran umum dulu, rincian setelah dipilih (permintaan user 2026-12-17).
 - Tab Kelas (bawaan) / Kelompok / Booster di samping pencarian (nama atau batch). Per halaman: 4 kelas perwalian, 6 untuk yang lain. Ringkasan hanya dimuat untuk kartu yang tampil.
 - Kelas perwalian: cincin % kehadiran, sebaran peserta (batas 60% dan 80%), 3 peserta terendah. Kartu lain: jumlah peserta dan sesi mentor berikutnya. Semua booster aktif tampil, bukan hanya yang diajar.
-- Kelompok diambil dari jadwal mentor sendiri dan anggotanya dari daftar hadir jadwal itu, karena API kelompok khusus admin; tanpa email dan batch.
-- Rincian: nama & email. Kelas perwalian ditambah rekap dari backend (semua sesi kelas, filter bulan) dan PDF.
+- Kelompok diambil dari jadwal mentor sendiri dan rinciannya dari rekap kelompok (semua sesi, termasuk mentor lain; filter bulan, tanpa PDF), karena API kelompok khusus admin; tanpa batch.
+- Rincian: nama & email. Kelas perwalian punya tab Kehadiran (rekap semua sesi, filter bulan, PDF), Progress Materi, dan Tunggakan Tryout.
 
-**Wajib dijaga**: % kehadiran kelas hanya untuk wali kelas (keputusan user 2026-12-17).
+**Wajib dijaga**: % kehadiran kelas, progress materi, dan tunggakan tryout hanya untuk wali kelas (keputusan user 2026-12-17).
 
-### Tunggakan Tryout
-Pilih kelas/booster → ringkasan (peserta, rata-rata progress, tunggakan) + grafik donat → tabel total soal, dikerjakan, tunggakan, progress. Cari, atur jumlah per halaman.
-
-### Materi Progress
-Pilih kelas (tanpa booster) → ringkasan + grafik donat → tabel total materi, dibuka, belum dibuka, progress. Cari, atur jumlah per halaman.
-
-## Masalah yang ditemukan (belum diperbaiki)
-1. Bahasa menu dan judul di halaman lama campur Inggris/Indonesia.
-2. Pola pilih-kelas + cari + tabel + paginasi ditulis ulang di 2 halaman lama tersisa; kandidat utama untuk disatukan.
-
-Masalah dari sisi data (Materi Progress terpotong 20, dll.): `docs/API.md` bagian C.
+## Masalah yang ditemukan
+Masalah dari sisi data: `docs/API.md` bagian C.
