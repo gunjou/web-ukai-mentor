@@ -1,11 +1,11 @@
 # Progres — web-ukai-mentor
 
 ## Sekarang
-- **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas. Kerja di branch `refactor/3-menu`, bukan `main`; commit lokal belum semuanya di-push (cek `git status -sb`).
+- **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas. Sudah di-merge ke `main` 2026-12-19.
 - Semua menu lulus uji browser dengan API tiruan (laptop & HP). Dengan akun asli baru rekap kelompok di Kelas dan foto "Bukti hadir" di Jadwal; sisanya di Todo.
 - Panel akun, Ubah profil, Ganti password, dan konfirmasi Keluar selesai 2026-12-19, diuji dengan API tiruan di kedua tema.
 - Backend yang dibutuhkan (data menu Kelas `18d9bff`, bukti hadir `37f351b`) sudah di-deploy (info user). Semua PDF dibuat FE; endpoint export backend tidak dipakai lagi.
-- Langkah persis berikutnya: push branch (menunggu izin user), uji dengan akun asli (Jadwal, Hari Ini, dan Tukar & Pindah mengubah data, pakai jadwal uji), lalu deploy FE.
+- Langkah persis berikutnya: uji dengan akun asli (Jadwal, Hari Ini, dan Tukar & Pindah mengubah data, pakai jadwal uji), lalu deploy FE.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
