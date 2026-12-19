@@ -2,7 +2,7 @@
 
 Aplikasi mentor UKAI Syndrome: jadwal, absensi mentor & peserta, tukar/pindah jadwal, kelas (peserta, rekap kehadiran; progress materi & tunggakan tryout khusus wali kelas). Mendukung jadwal & peserta **booster**.
 
-**Refactor 9 menu → 4** (Hari Ini, Jadwal, Tukar & Pindah, Kelas): halaman lama dan struktur lama sudah habis; tersisa uji dengan akun asli dan deploy. Tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`.
+**Refactor 9 menu → 4** (Hari Ini, Jadwal, Tukar & Pindah, Kelas): selesai dan sudah di `main`; tersisa uji dengan akun asli dan deploy. Tampilan mengikuti web-ukai-syndrome. Batasnya di `docs/SCOPE.md`.
 
 ## Arsitektur (kode saat ini)
 - React 19 + CRA, react-router-dom 7, fetch wrapper `src/shared/lib/api.js`, Tailwind, @phosphor-icons/react (ikon), jspdf.

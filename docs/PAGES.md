@@ -1,27 +1,26 @@
-# Halaman & alur saat ini
+# Halaman & alur
 
-Acuan refactor: catatan fitur yang ada, bukan rancangan baru. Menu dan alur boleh berubah; kolom **Wajib dijaga** adalah aturan yang tetap berlaku.
-Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum diuji di browser). Endpoint: `docs/API.md`.
+Alur dan aturan tiap halaman sesuai kode di `main`. Alur boleh berubah; bagian **Wajib dijaga** adalah aturan yang tetap berlaku. Endpoint: `docs/API.md`.
 
 ## Kerangka aplikasi
 - Route dilindungi `ProtectedRoute`: wajib login dan role `mentor`. Alamat tak dikenal kembali ke dashboard/login.
 - Sesi di `localStorage` (`attendance_access_token`, `attendance_user`). Respons 401 → otomatis keluar. Tombol Keluar hanya menghapus sesi lokal.
-- Layout baru: `src/app/layout` (sidebar tetap ≥1280px, di bawahnya laci; notifikasi, tema, akun). Sidebar tidak lagi bisa diciutkan.
+- Layout: `src/app/layout` (sidebar tetap ≥1280px, di bawahnya laci; notifikasi, tema, akun).
 - **Notifikasi**: request tukar/pindah masuk berstatus PENDING, 5 teratas + jumlah total. Dimuat ulang tiap 60 detik, saat jendela fokus, dan saat dibuka. Klik → `/schedule-swaps?request=<id>` langsung memilih permintaan itu.
-- **Profil** (modal): ubah nama & no HP; email, role, status hanya dibaca. Nomor HP yang sudah ada tidak bisa dikosongkan (backend mengabaikan nilai kosong). **Ganti password** (modal), dulu "Pengaturan". **Keluar** lewat konfirmasi; sesi habis tetap keluar otomatis.
+- **Profil** (modal): ubah nama & no HP; email, role, status hanya dibaca. Nomor HP yang sudah ada tidak bisa dikosongkan (backend mengabaikan nilai kosong). **Ganti password** (modal). **Keluar** lewat konfirmasi; sesi habis tetap keluar otomatis.
 
 | Menu | Route | Halaman |
 |---|---|---|
-| – | `/login` | LoginPage (baru, `features/auth`) |
-| Hari Ini | `/dashboard` | TodayPage (baru, `features/today`) |
-| Jadwal | `/schedules` | SchedulePage (baru, `features/schedule`) |
-| Tukar & Pindah | `/schedule-swaps` | SwapPage (baru, `features/schedule`) |
-| Kelas | `/classes/:classId?` | ClassesPage (baru, `features/classes`) |
+| – | `/login` | LoginPage (`features/auth`) |
+| Hari Ini | `/dashboard` | TodayPage (`features/today`) |
+| Jadwal | `/schedules` | SchedulePage (`features/schedule`) |
+| Tukar & Pindah | `/schedule-swaps` | SwapPage (`features/schedule`) |
+| Kelas | `/classes/:classId?` | ClassesPage (`features/classes`) |
 
 ## Halaman
 
 ### Login
-Sudah versi baru. Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
+Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
 
 ### Hari Ini
 Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, materi sesi (lihat bagian Jadwal), dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out mentor: online langsung tercatat, offline lewat modal lokasi + foto (kamera belakang dulu, bisa diganti ke depan; pratinjau dan hasil kamera depan dicerminkan). Aturannya di bagian berikutnya.
@@ -42,7 +41,7 @@ Online langsung tercatat; offline lewat modal lokasi GPS + foto kamera langsung.
 - Percobaan ulang grup melewati jadwal yang sudah berhasil; check-out melewati jadwal yang belum check-in dan menampilkan peringatan.
 
 ### Jadwal
-Sudah versi baru. Kalender bulanan + daftar sesi tanggal terpilih; klik sesi → detail (topik, catatan, jadwal awal, kelas, materi). Filter kelas dan online/offline.
+Kalender bulanan + daftar sesi tanggal terpilih; klik sesi → detail (topik, catatan, jadwal awal, kelas, materi). Filter kelas dan online/offline.
 Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan), sakelar "Jadwal mengajar saya", dan PDF kelas perwalian (filter kelas & tipe ikut berlaku).
 
 - **Jadwalkan Ulang** (modal): tanggal, jam mulai, jam selesai. Sesi online dipindah **sekaligus untuk semua kelasnya** (permintaan user 2026-12-17); kelas offline dipindah satu per satu, kelasnya dipilih di form. Dikirim per kelas karena endpoint satu grup khusus admin; gagal di tengah → disebutkan jumlah yang sudah pindah, Simpan lagi mengirim ulang semuanya.
@@ -54,7 +53,6 @@ Wali kelas: ditambah jadwal kelas perwalian yang diajar mentor lain (per bulan),
 **Wajib dijaga**: wali kelas hanya boleh reschedule dan melampirkan materi pada jadwal yang ia ajar (ditentukan dari `/jadwal/v2/group`, bukan nama); mentor hanya menghapus materi miliknya.
 
 ### Tukar & Pindah
-Sudah versi baru.
 - `SwapChange` (halaman & form): tukar = "Jadwal awal Anda" dan "Jadwal pengganti", dilihat dari mentor yang login; pindah = jadwalnya dan "Mentor pengganti". Istilah lepas/dapat dan angka tanggal besar ditolak user: tidak lazim, terbaca seperti skor.
 - Satu permintaan tampil besar dan dijawab langsung di halaman (`SwapFocus`), daftarnya di samping (HP: digeser di atas). Yang terbuka pertama = yang masih menunggu. Batas jawab = jadwal paling awal dimulai. Ukuran dan susunan halaman tidak berubah untuk filter apa pun, termasuk hasil kosong (permintaan user 2026-12-17).
 - Masuk / Terkirim / Semua, filter status, 20 per halaman.
@@ -64,7 +62,7 @@ Sudah versi baru.
 **Wajib dijaga**: unit yang ditukar adalah satu grup; Terima langsung memindahkan jadwal. Status: PENDING → DITERIMA / DITOLAK / DIBATALKAN / KADALUARSA (kedaluwarsa bila jadwal sudah mulai). Respons 409 → muat ulang daftar & detail.
 
 ### Kelas
-Sudah versi baru. Gambaran umum dulu, rincian setelah dipilih (permintaan user 2026-12-17).
+Gambaran umum dulu, rincian setelah dipilih (permintaan user 2026-12-17).
 - Tab Kelas (bawaan) / Kelompok / Booster di samping pencarian (nama atau batch). Per halaman: 4 kelas perwalian, 6 untuk yang lain. Ringkasan hanya dimuat untuk kartu yang tampil.
 - Kelas perwalian: cincin % kehadiran, sebaran peserta (batas 60% dan 80%), 3 peserta terendah, dan tautan langsung ke tiap tab (`?tab=`) supaya progress materi & tunggakan tryout terlihat dari luar (permintaan user 2026-12-18). Kartu lain: jumlah peserta dan sesi mentor berikutnya; kartu kelompok juga % kehadiran dari semua sesinya dan jumlah peserta di bawah 60% (disetujui user 2026-12-18). Semua booster aktif tampil, bukan hanya yang diajar.
 - Kelompok diambil dari jadwal mentor sendiri dan rinciannya dari rekap kelompok (semua sesi, termasuk mentor lain; filter bulan), karena API kelompok khusus admin; tanpa batch.

@@ -1,6 +1,6 @@
 # Cakupan refactor
 
-Disetujui user 2026-12-16. Dokumen ini **penentu** apa yang dibuat; `PAGES.md` (kondisi lama) dan `API.md` (endpoint) hanya rujukan.
+Disetujui user 2026-12-16. Dokumen ini **penentu** apa yang dibuat; `PAGES.md` (alur tiap halaman) dan `API.md` (endpoint) hanya rujukan.
 
 ## Tujuan
 Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih baik, menu lebih sedikit, kode lebih sederhana.

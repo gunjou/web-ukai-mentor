@@ -1,70 +1,84 @@
-# Getting Started with Create React App
+# Syndrome Ukai — Aplikasi Mentor
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplikasi web untuk mentor UKAI Syndrome: melihat jadwal mengajar, mencatat kehadiran, bertukar jadwal, dan memantau peserta. Hanya akun dengan role `mentor` yang bisa masuk.
 
-## Available Scripts
+## Menu
 
-In the project directory, you can run:
+| Menu | Alamat | Kegunaan |
+|---|---|---|
+| **Hari Ini** | `/dashboard` | Sesi hari ini: check-in/out mentor, kehadiran peserta, dan materi sesi |
+| **Jadwal** | `/schedules` | Kalender bulanan, detail sesi, jadwalkan ulang, materi, kehadiran sesi lampau, dan PDF |
+| **Tukar & Pindah** | `/schedule-swaps` | Mengajukan dan menjawab permintaan tukar atau pindah jadwal |
+| **Kelas** | `/classes` | Peserta per kelas, kelompok, dan booster, beserta rekap kehadirannya |
 
-### `npm start`
+Di kanan atas: notifikasi permintaan jadwal, tema terang/gelap, dan akun (ubah profil, ganti password, keluar).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Khusus wali kelas:** jadwal kelas perwalian yang diajar mentor lain, rekap kehadiran seluruh kelas, progress materi, dan tunggakan tryout.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Alur utama
 
-### `npm test`
+1. **Mengajar.** Buka Hari Ini → check-in saat sesi berlangsung → catat kehadiran peserta → check-out. Sesi online langsung tercatat; sesi offline memerlukan lokasi GPS dan foto.
+2. **Berhalangan, waktu bisa digeser.** Buka sesi di Jadwal → Jadwalkan Ulang.
+3. **Berhalangan, perlu mentor lain.** Ajukan Tukar atau Pindah → mentor tujuan menerima → jadwal langsung berpindah.
+4. **Memantau peserta.** Buka Kelas → pilih kelompok (atau kelas perwalian) → lihat rekap → unduh PDF.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Aturan lengkap tiap halaman ada di [docs/PAGES.md](docs/PAGES.md).
 
-### `npm run build`
+## Menjalankan
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Perlu Node.js dan npm (terakhir diuji dengan Node 22), serta API `api-ukai-syndrome` yang bisa diakses.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Buat file `.env` di folder utama, tanpa garis miring di akhir alamat:
 
-### `npm run eject`
+```
+REACT_APP_API_URL=https://alamat-api-anda
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start                 # http://localhost:3000
+npm test                  # tes, mode pantau
+CI=true npm test          # semua tes, sekali jalan
+npx eslint --ext js,jsx src
+npm run build             # hasil di folder build/
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Saat development ada menu tambahan **UI** (`/ui`) berisi katalog komponen; tidak ikut ke hasil build.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+> Aksi di aplikasi mengubah data di API yang dituju `.env`. Jangan menguji check-in, jadwalkan ulang, atau tukar jadwal pada data asli.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Deploy
 
-## Learn More
+1. Pastikan `REACT_APP_API_URL` benar **sebelum** build, karena nilainya ikut tertanam di hasil build.
+2. Jalankan `npm run build`, lalu sajikan isi `build/` sebagai file statis.
+3. Arahkan semua alamat yang bukan file ke `index.html`, supaya halaman tidak 404 saat dimuat ulang.
+4. Pakai HTTPS: kamera dan GPS untuk check-in offline tidak berfungsi tanpa itu.
+5. Pastikan API mengizinkan domain aplikasi ini (CORS).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Struktur
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+React 19 (Create React App), React Router 7, Tailwind CSS, ikon Phosphor, dan jsPDF.
 
-### Code Splitting
+```
+src/
+├── app/         route dan bingkai aplikasi (menu, notifikasi, akun)
+├── features/    satu folder per fitur: auth, today, schedule, classes, ui-kit
+└── shared/      yang dipakai lintas fitur: ui, components, context, hooks, lib, services
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Fitur tidak saling mengimpor, dan `shared` tidak mengimpor `features`. Tes diletakkan di sebelah file yang diuji.
 
-### Analyzing the Bundle Size
+## Dokumentasi
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Dokumen | Isi |
+|---|---|
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Posisi pekerjaan dan daftar tugas |
+| [docs/SCOPE.md](docs/SCOPE.md) | Batas fitur aplikasi |
+| [docs/PAGES.md](docs/PAGES.md) | Alur dan aturan tiap halaman |
+| [docs/API.md](docs/API.md) | Endpoint yang dipakai |
+| [docs/UI-STYLE.md](docs/UI-STYLE.md) | Aturan tampilan |
+| [docs/log/](docs/log/) | Riwayat perubahan |
+| [CLAUDE.md](CLAUDE.md) | Aturan kerja untuk Claude Code |
