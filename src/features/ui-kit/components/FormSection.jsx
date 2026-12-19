@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import Checkbox from "../../../shared/ui/Checkbox";
 import Field from "../../../shared/ui/Field";
+import PasswordField from "../../../shared/ui/PasswordField";
 import Switch from "../../../shared/ui/Switch";
 import { Sheet, Specimen } from "./Specimen";
 
@@ -30,6 +31,7 @@ export default function FormSection() {
             value={mentor}
             onChange={setMentor}
           />
+          <PasswordField label="Password baru" autoComplete="new-password" />
         </div>
       </Specimen>
 

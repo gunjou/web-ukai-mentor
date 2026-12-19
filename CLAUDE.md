@@ -39,5 +39,5 @@ Handoff "Sekarang" dari PROGRESS sudah tampil otomatis di awal sesi.
 - Cari dulu dengan `grep`, lalu baca barisnya saja. File > 300 baris tidak dibaca utuh. Output perintah dibatasi (`head`, `--stat`).
 - Jangan baca ulang file yang sudah ada di konteks, dan jangan menjalankan subagent kecuali diminta.
 - Satu fakta di satu dokumen; dokumen lain cukup menunjuk. Jangan menulis yang sudah terlihat dari kode atau `git log`.
-- Batas: CLAUDE.md ≤ 60 baris, PROGRESS ≤ 30, dokumen lain ≤ 120, log 1 baris per langkah. Todo yang selesai dihapus setelah dicatat di log.
+- Batas: CLAUDE.md ≤ 60 baris, PROGRESS ≤ 30, dokumen lain ≤ 120, log 1 baris per langkah (tanpa batas jumlah baris). Todo yang selesai dihapus setelah dicatat di log.
 - Satu sesi untuk satu menu/tugas; ganti tugas → perbarui PROGRESS lalu mulai sesi baru.

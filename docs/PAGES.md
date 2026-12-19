@@ -8,7 +8,7 @@ Sumber: kode FE commit `f276511` & backend `ead6eac` (dibaca 2026-12-16, belum d
 - Sesi di `localStorage` (`attendance_access_token`, `attendance_user`). Respons 401 → otomatis keluar. Tombol Keluar hanya menghapus sesi lokal.
 - Layout baru: `src/app/layout` (sidebar tetap ≥1280px, di bawahnya laci; notifikasi, tema, akun). Sidebar tidak lagi bisa diciutkan.
 - **Notifikasi**: request tukar/pindah masuk berstatus PENDING, 5 teratas + jumlah total. Dimuat ulang tiap 60 detik, saat jendela fokus, dan saat dibuka. Klik → `/schedule-swaps?request=<id>` langsung memilih permintaan itu.
-- **Profil** (modal): ubah nama & no HP; email, role, status hanya dibaca. **Ganti password** (modal), dulu "Pengaturan".
+- **Profil** (modal): ubah nama & no HP; email, role, status hanya dibaca. Nomor HP yang sudah ada tidak bisa dikosongkan (backend mengabaikan nilai kosong). **Ganti password** (modal), dulu "Pengaturan". **Keluar** lewat konfirmasi; sesi habis tetap keluar otomatis.
 
 | Menu | Route | Halaman |
 |---|---|---|

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { EyeIcon } from "@phosphor-icons/react";
 
+import Avatar from "../../../shared/ui/Avatar";
 import Badge from "../../../shared/ui/Badge";
 import ClassChips from "../../../shared/ui/ClassChips";
 import DataTable from "../../../shared/ui/DataTable";
@@ -50,6 +51,10 @@ export default function DataSection() {
 
   return (
     <Sheet>
+      <Specimen name="Avatar akun" rule="Inisial nama. Hanya untuk akun yang sedang masuk.">
+        <Avatar name="Mentor Contoh" />
+      </Specimen>
+
       <Specimen
         name="Badge"
         rule="Warna selalu disertai kata, jadi tetap terbaca tanpa melihat warnanya."

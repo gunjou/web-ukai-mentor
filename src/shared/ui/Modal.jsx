@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 
 import { cn } from "../lib/cn";
+import { ReactComponent as Logo } from "../../assets/logo-syndrome.svg";
 
 const SIZES = {
   sm: "max-w-[420px]",
@@ -9,6 +10,8 @@ const SIZES = {
   xl: "max-w-[960px]",
 };
 
+// media: pengganti kotak ikon, mis. <Avatar>.
+// aside: kepala jadi panel brand (di samping mulai 640px) berisi ikon, judul, lalu isi aside.
 // <dialog> bawaan browser: fokus terkunci di dalam dan selalu di lapisan teratas.
 export default function Modal({
   open,
@@ -16,6 +19,8 @@ export default function Modal({
   busy = false,
   size = "md",
   icon: Icon,
+  media,
+  aside,
   eyebrow,
   title,
   description,
@@ -70,33 +75,54 @@ export default function Modal({
       )}
     >
       {open && (
-        <div className="flex min-h-0 w-full flex-col">
-          <header className="flex items-start gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
-            {Icon && (
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-dark">
+        <div className={cn("flex min-h-0 w-full flex-col", aside && "sm:flex-row")}>
+          {aside ? (
+            <header className="relative flex shrink-0 items-start gap-4 overflow-hidden bg-brand p-5 text-white sm:w-60 sm:flex-col sm:p-6">
+              <Logo
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 -right-16 h-52 w-52 opacity-[.07]"
+              />
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-accent">
                 <Icon size={26} weight="duotone" aria-hidden="true" />
               </span>
-            )}
-            <div className="min-w-0">
-              {eyebrow && (
-                <p className="text-[11px] font-bold uppercase tracking-[.14em] text-fg-subtle">
-                  {eyebrow}
-                </p>
+              <div className="relative flex min-w-0 flex-col sm:w-full sm:flex-1">
+                <h2 id={titleId} className="text-xl font-extrabold leading-tight">
+                  {title}
+                </h2>
+                <div className="mt-1 sm:mt-auto sm:pt-8">{aside}</div>
+              </div>
+            </header>
+          ) : (
+            <header className="flex items-start gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+              {media}
+              {Icon && (
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-dark">
+                  <Icon size={26} weight="duotone" aria-hidden="true" />
+                </span>
               )}
-              <h2 id={titleId} className="text-xl font-extrabold leading-tight">
-                {title}
-              </h2>
-              {description && (
-                <p className="mt-1 text-sm text-fg-muted">{description}</p>
-              )}
-            </div>
-          </header>
-          {children && (
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 sm:px-6">
-              {children}
-            </div>
+              <div className="min-w-0">
+                {eyebrow && (
+                  <p className="text-[11px] font-bold uppercase tracking-[.14em] text-fg-subtle">
+                    {eyebrow}
+                  </p>
+                )}
+                <h2 id={titleId} className="text-xl font-extrabold leading-tight">
+                  {title}
+                </h2>
+                {description && (
+                  <div className="mt-1 text-sm text-fg-muted">{description}</div>
+                )}
+              </div>
+            </header>
           )}
-          <footer className="flex flex-wrap justify-end gap-2 p-5 sm:px-6">{footer}</footer>
+          <div className={aside ? "flex min-h-0 min-w-0 flex-1 flex-col" : "contents"}>
+            {children && (
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 sm:px-6">
+                {children}
+              </div>
+            )}
+            <footer className="flex flex-wrap justify-end gap-2 p-5 sm:px-6">{footer}</footer>
+          </div>
         </div>
       )}
     </dialog>
