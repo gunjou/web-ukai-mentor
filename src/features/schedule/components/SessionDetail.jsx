@@ -14,6 +14,7 @@ import {
   isMovedTogether,
 } from "../utils/schedule";
 import SessionAttendance from "./SessionAttendance";
+import SessionProof from "./SessionProof";
 import SessionMaterials from "../../../shared/components/SessionMaterials";
 import StateBadge from "./StateBadge";
 
@@ -114,6 +115,11 @@ export default function SessionDetail({
       {session.isOwn && (
         <Row label="Materi">
           <SessionMaterials session={session} onChanged={onMaterialsChanged} />
+        </Row>
+      )}
+      {session.isOwn && state === "done" && session.type_pertemuan === "OFFLINE" && (
+        <Row label="Bukti hadir">
+          <SessionProof session={session} />
         </Row>
       )}
       {session.isOwn && state !== "upcoming" && (

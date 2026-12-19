@@ -1,6 +1,8 @@
 import { api } from "../../../shared/lib/api";
 import { getMentorAttendanceStatus } from "../../../shared/services/attendanceService";
 import { rescheduleSchedule } from "../../../shared/services/scheduleService";
+import { getClassName } from "../../../shared/lib/session";
+import { groupProofs } from "../utils/proof";
 
 // Jadwal semua kelas perwalian dalam satu bulan ("YYYY-MM"), satu baris per kelas.
 export async function getHomeroomSchedules(month) {
@@ -19,6 +21,18 @@ export async function getSessionCheckIn(session) {
     if (data.check_in_at) return true;
   }
   return classes.length > 0 ? false : null;
+}
+
+// Bukti check-in/out sesi yang diajar sendiri, lihat groupProofs.
+export async function getSessionProofs(session) {
+  const classes = session.classes.filter((item) => !item.id_mentorship);
+  const records = await Promise.all(
+    classes.map(async (item) => {
+      const { data } = await getMentorAttendanceStatus(item.id_jadwal);
+      return { ...data, className: getClassName(item) };
+    })
+  );
+  return groupProofs(records);
 }
 
 /*

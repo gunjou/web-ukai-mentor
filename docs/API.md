@@ -87,6 +87,8 @@ Tidak diperlukan: `PATCH /jadwal/switch-mentor` (sudah ada alur tukar dengan per
 2. **Progress materi & tunggakan tryout khusus wali kelas** (keputusan user 2026-12-17): `GET /materi/progress/monitoring` dan `GET /tryout/tunggakan/monitoring` menerima admin dan wali kelas kelas itu; mentor lain 403. `/tryout/tunggakan/monitoring/booster` tidak berubah.
    - Progress materi dibatasi 20 peserta per halaman, maksimal `limit=100`; FE memuat semua halaman (`getMaterialProgress`).
 
+3. **`GET /absensi/mentor/:id_jadwal/status`** (2026-12-18, sudah di-deploy; dipakai "Bukti hadir" di Jadwal): tambahan `evidence_checkin_url`, `evidence_checkout_url` (null = tanpa foto atau belum check-out). Hanya jadwal milik mentor itu; private tetap 404.
+
 ## E. Data menu Kelas (backend 2026-12-18, sudah di-deploy; FE memakai no. 1–6)
 Semua `?bulan=YYYY-MM` opsional. Akses kelas = wali kelas, kelompok = mentor yang punya jadwal di sana; selain itu 404.
 1. **`/absensi/rekap/kelas/:id`** (+ `/export`) dan **`/absensi/rekap/kelompok/:id`**: tambahan per peserta `email`, `id_kelompok`, `nama_kelompok` (null = belum punya kelompok), dan `belum_dicatat` (juga di `online`/`offline`).
