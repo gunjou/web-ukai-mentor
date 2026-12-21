@@ -16,6 +16,8 @@ Mentor bisa melihat jadwal dan mencatat kehadiran dengan cepat. Tampilan lebih b
 
 Tetap ada di luar menu: login, notifikasi request tukar, profil, ganti password, tema terang/gelap (default terang, pilihan disimpan di `localStorage`; rincian `UI-STYLE.md`).
 
+**Panduan** (`/panduan`, dibuka dari panel akun, disetujui user 2026-12-21): cara memakai aplikasi per tugas, maksimal 6 langkah dan paling banyak 3 gambar per topik, dengan sakelar tampilan Mobile / Desktop (bawaan mengikuti layar, permintaan user 2026-12-21). Gambar dibuat `npm run panduan` dengan akun dan data fiktif serta wajah kartun, tanpa menyentuh server.
+
 Khusus development: menu **UI** (`/ui`), katalog komponen; tidak ikut ke hasil build (permintaan user 2026-12-16).
 
 ## Dihapus

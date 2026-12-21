@@ -33,6 +33,7 @@ export default function AppLayout() {
           <AccountMenu
             onProfile={() => setModal("profile")}
             onPassword={() => setModal("password")}
+            onGuide={() => navigate("/panduan")}
             onLogout={() => setModal("logout")}
           />
         </>

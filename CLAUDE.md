@@ -7,7 +7,7 @@ Aplikasi mentor UKAI Syndrome: jadwal, absensi mentor & peserta, tukar/pindah ja
 ## Arsitektur (kode saat ini)
 - React 19 + CRA, react-router-dom 7, fetch wrapper `src/shared/lib/api.js`, Tailwind, @phosphor-icons/react (ikon), jspdf.
 - Backend: Flask `../api-ukai-syndrome` (jadwal v1, absensi, `/booster/mentor/me`).
-- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes|ui-kit>/{pages,components,hooks,services,utils,context}` `src/shared/{ui,components,lib,hooks,context,services}` untuk yang dipakai lintas fitur (`ui` = komponen dasar tanpa logika bisnis; `components` = komponen domain seperti daftar peserta & materi sesi). Fitur tidak saling mengimpor: yang dipakai dua fitur pindah ke `shared`, dan `src/app/layout` untuk bingkai aplikasi (menu di `navigation.js`). Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`. Komponen baru di `shared/ui` ikut ditampilkan di `features/ui-kit` (`/ui`, hanya development).
+- **Struktur baru (wajib untuk kode baru)**: `src/features/<auth|today|schedule|classes|guide|ui-kit>/{pages,components,hooks,services,utils,context}` `src/shared/{ui,components,lib,hooks,context,services}` untuk yang dipakai lintas fitur (`ui` = komponen dasar tanpa logika bisnis; `components` = komponen domain seperti daftar peserta & materi sesi). Fitur tidak saling mengimpor: yang dipakai dua fitur pindah ke `shared`, dan `src/app/layout` untuk bingkai aplikasi (menu di `navigation.js`). Buat folder hanya bila ada isinya. `shared` tidak mengimpor `features`. Komponen `PascalCase.jsx`, file lain `camelCase.js`, tes di sebelah filenya. Contoh: `features/auth`. Komponen baru di `shared/ui` ikut ditampilkan di `features/ui-kit` (`/ui`, hanya development).
 - Halaman tampil di dalam `shared/ui/PageFrame`; judul & tombolnya lewat `<PageHero>`. Halaman tanpa bingkai (Login) dibungkus kelas `theme-ukai` (fokus, reduced-motion).
 - Booster: `src/shared/lib/target.js` (`getBoosterName` = fallback nama setelah kelas/kelompok, `getClassFilterKey`); picker kelas+booster di `features/classes/services/participantService.js` (id booster berprefix `b`).
 
@@ -21,7 +21,7 @@ Aplikasi mentor UKAI Syndrome: jadwal, absensi mentor & peserta, tukar/pindah ja
 - Setelah tiap tugas: perbarui `docs/PROGRESS.md` (Sekarang + Todo) dan tambah 1 baris ke `docs/log/YYYY-MM.md`.
 
 ## Perintah
-- Jalan: `npm start` (port 3000). Lint: sama seperti web-ukai-syndrome (`eslint-config-react-app`).
+- Jalan: `npm start` (port 3000). Gambar Panduan: `npm run panduan`. Lint: sama seperti web-ukai-syndrome (`eslint-config-react-app`).
 
 ## Dokumen: baca hanya yang dibutuhkan
 Handoff "Sekarang" dari PROGRESS sudah tampil otomatis di awal sesi.

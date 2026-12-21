@@ -44,6 +44,7 @@ npm test                  # tes, mode pantau
 CI=true npm test          # semua tes, sekali jalan
 npx eslint --ext js,jsx src
 npm run build             # hasil di folder build/
+npm run panduan           # buat ulang gambar halaman Panduan (perlu Google Chrome)
 ```
 
 Saat development ada menu tambahan **UI** (`/ui`) berisi katalog komponen; tidak ikut ke hasil build.
@@ -65,7 +66,7 @@ React 19 (Create React App), React Router 7, Tailwind CSS, ikon Phosphor, dan js
 ```
 src/
 ├── app/         route dan bingkai aplikasi (menu, notifikasi, akun)
-├── features/    satu folder per fitur: auth, today, schedule, classes, ui-kit
+├── features/    satu folder per fitur: auth, today, schedule, classes, guide, ui-kit
 └── shared/      yang dipakai lintas fitur: ui, components, context, hooks, lib, services
 ```
 

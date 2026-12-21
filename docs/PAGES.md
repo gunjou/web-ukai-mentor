@@ -16,11 +16,15 @@ Alur dan aturan tiap halaman sesuai kode di `main`. Alur boleh berubah; bagian *
 | Jadwal | `/schedules` | SchedulePage (`features/schedule`) |
 | Tukar & Pindah | `/schedule-swaps` | SwapPage (`features/schedule`) |
 | Kelas | `/classes/:classId?` | ClassesPage (`features/classes`) |
+| – (panel akun) | `/panduan` | GuidePage (`features/guide`) |
 
 ## Halaman
 
 ### Login
 Email + password → simpan sesi → dashboard. Akun selain mentor ditolak; yang sudah login langsung ke dashboard. Kalender minggu berjalan (WIB) hanya tanggal, tanpa data jadwal.
+
+### Panduan
+Isi di `features/guide/data/guides.js`. Hanya bisa dibuka setelah login, dan lupa password belum dibahas (dinilai cukup, user 2026-12-21). Nama tombol di teks harus sama persis dengan di aplikasi: bila tombol atau alur berubah, perbarui teksnya dan jalankan `npm run panduan`.
 
 ### Hari Ini
 Sesi terpilih (jam, kelas, kehadiran mentor, ringkasan peserta), pilihan sesi hari ini, materi sesi (lihat bagian Jadwal), dan daftar peserta untuk dicatat. Tanpa jadwal → jadwal berikutnya. Check-in/out mentor: online langsung tercatat, offline lewat modal lokasi + foto (kamera belakang dulu, bisa diganti ke depan; pratinjau dan hasil kamera depan dicerminkan). Aturannya di bagian berikutnya.

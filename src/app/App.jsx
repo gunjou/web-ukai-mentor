@@ -9,6 +9,7 @@ import LoginPage from "../features/auth/pages/LoginPage";
 import SchedulePage from "../features/schedule/pages/SchedulePage";
 import ClassesPage from "../features/classes/pages/ClassesPage";
 import SwapPage from "../features/schedule/pages/SwapPage";
+import GuidePage from "../features/guide/pages/GuidePage";
 
 import { AuthProvider, useAuth } from "../shared/context/AuthContext";
 
@@ -46,6 +47,7 @@ function AppRoutes() {
           <Route path="/schedules" element={<SchedulePage />} />
           <Route path="/schedule-swaps" element={<SwapPage />} />
           <Route path="/classes/:classId?" element={<ClassesPage />} />
+          <Route path="/panduan" element={<GuidePage />} />
         </Route>
       </Route>
       <Route path="*" element={<RootRedirect />} />

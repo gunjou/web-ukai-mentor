@@ -1,4 +1,4 @@
-import { KeyIcon, SignOutIcon, UserIcon } from "@phosphor-icons/react";
+import { BookOpenIcon, KeyIcon, SignOutIcon, UserIcon } from "@phosphor-icons/react";
 
 import { useAuth } from "../../shared/context/AuthContext";
 import Avatar, { getInitials } from "../../shared/ui/Avatar";
@@ -7,7 +7,7 @@ import Popover from "../../shared/ui/Popover";
 const ITEM =
   "flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-surface focus-visible:!outline-offset-[-2px]";
 
-export default function AccountMenu({ onProfile, onPassword, onLogout }) {
+export default function AccountMenu({ onProfile, onPassword, onGuide, onLogout }) {
   const { user } = useAuth();
   const name = user?.nama?.trim() || "Mentor";
 
@@ -51,6 +51,17 @@ export default function AccountMenu({ onProfile, onPassword, onLogout }) {
             >
               <KeyIcon size={18} className="text-fg-subtle" aria-hidden="true" />
               Ganti password
+            </button>
+            <button
+              type="button"
+              className={ITEM}
+              onClick={() => {
+                close();
+                onGuide();
+              }}
+            >
+              <BookOpenIcon size={18} className="text-fg-subtle" aria-hidden="true" />
+              Panduan
             </button>
           </div>
           <div className="border-t border-line p-2">
