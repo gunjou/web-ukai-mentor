@@ -4,7 +4,7 @@
 - **Refactor 9 menu → 4** (`docs/SCOPE.md`) selesai di kode 2026-12-18: Login, Hari Ini, Jadwal, Tukar & Pindah, Kelas. Sudah di-merge ke `main` 2026-12-19.
 - Semua menu lulus uji browser dengan API tiruan (laptop & HP). Dengan akun asli baru rekap kelompok di Kelas dan foto "Bukti hadir" di Jadwal; sisanya di Todo.
 - Backend yang dibutuhkan (data menu Kelas `18d9bff`, bukti hadir `37f351b`) sudah di-deploy (info user). Semua PDF dibuat FE; endpoint export backend tidak dipakai lagi.
-- **Panduan** (`/panduan`, dari panel akun): Login & Akun (4 topik), Hari Ini (5), Jadwal (4), Tukar & Pindah (4), Kelas (5), Kendala Umum (6) dengan sakelar gambar Mobile / Desktop selesai 2026-12-21 di branch `feat/panduan` (belum di-merge ke `main`), isinya dinilai cukup oleh user. Topik baru: isi `features/guide/data/guides.js`, adegan di `scripts/panduan/screenshot.mjs`, data di `mock.js`, lalu `npm run panduan` (satu halaman saja: `npm run panduan -- /login`).
+- **Panduan** (`/panduan`, dari panel akun): Login & Akun (4 topik), Hari Ini (5), Jadwal (4), Tukar & Pindah (4), Kelas (5), Kendala Umum (6) dengan sakelar gambar Mobile / Desktop selesai dan di-merge ke `main` 2026-12-21, isinya dinilai cukup oleh user. Topik baru: isi `features/guide/data/guides.js`, adegan di `scripts/panduan/screenshot.mjs`, data di `mock.js`, lalu `npm run panduan` (satu halaman saja: `npm run panduan -- /login`).
 - Langkah persis berikutnya: uji dengan akun asli (Jadwal, Hari Ini, dan Tukar & Pindah mengubah data, pakai jadwal uji), lalu deploy FE.
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
