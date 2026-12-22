@@ -22,18 +22,28 @@ export default function useToday() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const saves = useRef(0);
+  const currentDate = useRef(dateKey);
+  currentDate.current = dateKey;
 
   useEffect(() => {
-    const timer = setInterval(() => setClock(readClock()), 15000);
-    return () => clearInterval(timer);
+    const tick = () => setClock(readClock());
+    const timer = setInterval(tick, 15000);
+    // Timer tertunda saat HP terkunci/tab di latar: baca jam lagi begitu halaman terlihat
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, []);
 
   const reload = useCallback(async () => {
     const savesAtStart = saves.current;
     try {
       const today = await getToday(dateKey);
-      // Ada yang disimpan selama memuat: hasil ini sudah basi
-      if (saves.current !== savesAtStart) return;
+      // Ada yang disimpan, atau tanggal berganti, selama memuat: hasil ini sudah basi
+      if (saves.current !== savesAtStart || currentDate.current !== dateKey) return;
       setData({ dateKey, ...today });
       setError("");
     } catch {

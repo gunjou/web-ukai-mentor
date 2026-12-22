@@ -33,6 +33,13 @@ export default function SchedulePage() {
   const [month, setMonth] = useState(today.slice(0, 7));
   // null = belum dipilih di bulan ini
   const [picked, setPicked] = useState(null);
+  // Halaman terbuka melewati tengah malam: kembali ke bulan & tanggal hari ini yang baru
+  const [shownToday, setShownToday] = useState(today);
+  if (shownToday !== today) {
+    setShownToday(today);
+    setMonth(today.slice(0, 7));
+    setPicked(null);
+  }
   const [filters, setFilters] = useState(NO_FILTERS);
   const [detailId, setDetailId] = useState(null);
   const [rescheduling, setRescheduling] = useState(null);
