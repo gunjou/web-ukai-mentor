@@ -9,6 +9,7 @@
 - Sebelum build: pastikan `REACT_APP_API_URL` di `.env` mengarah ke server yang benar.
 
 ## Todo
+- [ ] Deploy FE: celah di atas isi sticky pada modal (`shared/ui/Modal.jsx`, 2026-12-29)
 - [ ] Periksa apakah link foto bukti hadir di CDN bisa dibuka tanpa login (memuat wajah & lokasi GPS)
 - [ ] Segera deploy FE ini: di versi yang masih tayang, Progress Materi & Tunggakan Tryout membalas 403 untuk mentor non-wali
 - [ ] Backend `api/auth.py` belum di-commit (2026-12-18): hanya contoh email & password login di Swagger; pastikan bukan akun asli sebelum commit, atau batalkan

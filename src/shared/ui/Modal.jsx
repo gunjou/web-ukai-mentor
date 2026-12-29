@@ -117,8 +117,9 @@ export default function Modal({
           )}
           <div className={aside ? "flex min-h-0 min-w-0 flex-1 flex-col" : "contents"}>
             {children && (
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 sm:px-6">
-                {children}
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6">
+                {/* Jarak atas di dalam: padding di area gulir menyisakan celah di atas isi sticky */}
+                <div className="pt-5">{children}</div>
               </div>
             )}
             <footer className="flex flex-wrap justify-end gap-2 p-5 sm:px-6">{footer}</footer>
